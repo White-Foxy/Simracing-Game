@@ -1140,7 +1140,7 @@ MonoBehaviour:
   disconnectInactiveConnections: 0
   disconnectInactiveTimeout: 60
   authenticator: {fileID: 0}
-  playerPrefab: {fileID: 0}
+  playerPrefab: {fileID: 2977055947081800308}
   autoCreatePlayer: 1
   playerSpawnMethod: 0
   spawnPrefabs: []
@@ -1453,6 +1453,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b1bd7fddb8ae57f41ba9b9f7f4d733b8, type: 3}
+--- !u!1 &2977055947081800308 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2247314793980488543, guid: b1bd7fddb8ae57f41ba9b9f7f4d733b8, type: 3}
+  m_PrefabInstance: {fileID: 2977055947081800307}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
