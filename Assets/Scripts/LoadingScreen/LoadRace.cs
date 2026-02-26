@@ -11,7 +11,7 @@ public class LoadingScreen : MonoBehaviour
 
     IEnumerator LoadRace()
     {
-        AsyncOperation load = SceneManager.LoadSceneAsync("RaceScene1");
+        AsyncOperation load = SceneManager.LoadSceneAsync("TestMultiplayer");
 
         while (!load.isDone)
         {
