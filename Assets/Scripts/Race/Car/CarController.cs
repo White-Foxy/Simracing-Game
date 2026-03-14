@@ -33,8 +33,6 @@ public class CarController : NetworkBehaviour
     {
         rb = GetComponent<Rigidbody>();
 
-        // Stabileres Fahrverhalten
-        rb.centerOfMass = new Vector3(0, -0.5f, 0);
     }
 
     void Update()
@@ -48,6 +46,11 @@ public class CarController : NetworkBehaviour
 
     void FixedUpdate()
     {
+        
+
+        //Rotation einfrieren
+        rb.rotation = Quaternion.Euler(0, rb.rotation.eulerAngles.y, 0);
+
         //if (!isLocalPlayer) return;
 
         // Motor (Hinterräder)
@@ -73,6 +76,7 @@ public class CarController : NetworkBehaviour
         UpdateWheel(FR, FR_mesh);
         UpdateWheel(RL, RL_mesh);
         UpdateWheel(RR, RR_mesh);
+    
     }
 
     void UpdateWheel(WheelCollider col, Transform mesh)
