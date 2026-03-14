@@ -1,73 +1,88 @@
 using UnityEngine;
+using Mirror;
 
 [RequireComponent(typeof(Rigidbody))]
-public class CarController : MonoBehaviour
+public class CarController : NetworkBehaviour
 {
+    [Header("Wheel Colliders")]
+    public WheelCollider FL;
+    public WheelCollider FR;
+    public WheelCollider RL;
+    public WheelCollider RR;
 
-    // Einstellbare Parameter
-    [Header("Geschwindigkeit")]
-    public float maxSpeed = 18f;
-    public float acceleration = 8f;      
-    public float deceleration = 12f;
+    [Header("Wheel Meshes")]
+    public Transform FL_mesh;
+    public Transform FR_mesh;
+    public Transform RL_mesh;
+    public Transform RR_mesh;
 
-    [Header("Lenken")]
-    public float turnSpeed = 90f;
-    public float minSteerSpeed = 2f;     
+    [Header("Motor")]
+    public float motorForce = 2000f;
+    public float brakeForce = 3000f;
 
-    [Header("Grip")]
-    public float grip = 8f;
+    [Header("Steering")]
+    public float maxSteerAngle = 30f;
 
     Rigidbody rb;
-    float accelInput;
-    float steerInput;
+
+    float throttle;
+    float steer;
+    float brake;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+
+        // Stabileres Fahrverhalten
+        rb.centerOfMass = new Vector3(0, -0.5f, 0);
     }
 
     void Update()
     {
-        accelInput = Input.GetAxis("Vertical");
-        steerInput = Input.GetAxis("Horizontal");
+        //if (!isLocalPlayer) return;
+
+        throttle = Input.GetAxis("Vertical");
+        steer = Input.GetAxis("Horizontal");
+        brake = Input.GetKey(KeyCode.Space) ? 1f : 0f;
     }
 
     void FixedUpdate()
     {
-        Vector3 velocity = rb.linearVelocity;
+        //if (!isLocalPlayer) return;
 
-    
-        // VORWÄRTSGESCHWINDIGKEIT
-        float currentSpeed = Vector3.Dot(velocity, transform.forward);
-        float targetSpeed = accelInput * maxSpeed;
+        // Motor (Hinterräder)
+        RL.motorTorque = throttle * motorForce;
+        RR.motorTorque = throttle * motorForce;
 
-        float accelRate = Mathf.Abs(targetSpeed) > Mathf.Abs(currentSpeed)
-            ? acceleration
-            : deceleration;
+        // Bremsen
+        float brakeTorque = brake * brakeForce;
 
-        float newSpeed = Mathf.MoveTowards(
-            currentSpeed,
-            targetSpeed,
-            accelRate * Time.fixedDeltaTime
-        );
+        FL.brakeTorque = brakeTorque;
+        FR.brakeTorque = brakeTorque;
+        RL.brakeTorque = brakeTorque;
+        RR.brakeTorque = brakeTorque;
 
-        Vector3 forwardVelocity = transform.forward * newSpeed;
+        // Lenken (Vorderräder)
+        float steerAngle = steer * maxSteerAngle;
 
-        
-        // SEITLICHEN DRIFT REDUZIEREN
-        Vector3 lateralVelocity = Vector3.Project(velocity, transform.right);
-        Vector3 correctedVelocity = forwardVelocity + lateralVelocity * (1f - grip * Time.fixedDeltaTime);
+        FL.steerAngle = steerAngle;
+        FR.steerAngle = steerAngle;
 
-        rb.linearVelocity = correctedVelocity;
+        // Rad-Mesh Position aktualisieren
+        UpdateWheel(FL, FL_mesh);
+        UpdateWheel(FR, FR_mesh);
+        UpdateWheel(RL, RL_mesh);
+        UpdateWheel(RR, RR_mesh);
+    }
 
-       
-        // LENKEN (auch im Stand)
-        float steerFactor = Mathf.Max(
-            Mathf.Abs(newSpeed),
-            minSteerSpeed
-        ) / maxSpeed;
+    void UpdateWheel(WheelCollider col, Transform mesh)
+    {
+        Vector3 pos;
+        Quaternion rot;
 
-        float turn = steerInput * turnSpeed * steerFactor * Time.fixedDeltaTime;
-        rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, turn, 0f));
+        col.GetWorldPose(out pos, out rot);
+
+        mesh.position = pos;
+        mesh.rotation = rot;
     }
 }
