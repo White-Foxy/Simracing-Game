@@ -1,156 +1,215 @@
 using UnityEngine;
-using System;
-using System.Collections.Generic;
 
-public class CarController : MonoBehaviour
+[RequireComponent(typeof(Rigidbody))]
+public class AdvancedCarController : MonoBehaviour
 {
-    public enum ControlMode
-    {
-        Keyboard,
-        Buttons
-    };
+    [Header("Wheel Colliders (order: FL, FR, RL, RR)")]
+    public WheelCollider frontLeft;
+    public WheelCollider frontRight;
+    public WheelCollider rearLeft;
+    public WheelCollider rearRight;
 
-    public enum Axel
-    {
-        Front,
-        Rear
-    }
+    [Header("Wheel Models (for visuals)")]
+    public Transform flMesh, frMesh, rlMesh, rrMesh;
 
-    [Serializable]
-    public struct Wheel
-    {
-        public GameObject wheelModel;
-        public WheelCollider wheelCollider;
-        public GameObject wheelEffectObj;
-        public ParticleSystem smokeParticle;
-        public Axel axel;
-    }
+    [Header("Drive / Brake")]
+    public float maxSpeedKmh = 160f;            // km/h
+    public float maxMotorTorque = 2500f;        // base torque
+    public float brakeTorque = 6000f;
+    public float handbrakeTorque = 8000f;
 
-    public ControlMode control;
+    [Header("Steering")]
+    public float maxSteerAngleLowSpeed = 32f;   // at low speed
+    public float maxSteerAngleHighSpeed = 10f;  // at high speed
+    public float steerSmoothTime = 0.08f;       // lower = snappier
 
-    public float maxAcceleration = 30.0f;
-    public float brakeAcceleration = 50.0f;
+    [Header("Traction / Stability")]
+    [Range(0f, 1f)] public float tractionControl = 0.9f; // 1 = no slip reduction, lower = stronger traction control
+    public float slipLimit = 2.5f;              // m/s difference between wheel and vehicle before TC kicks in
+    public float downforce = 120f;
+    public float antiRoll = 5000f;
 
-    public float turnSensitivity = 1.0f;
-    public float maxSteerAngle = 30.0f;
+    [Header("Feel / Responsiveness")]
+    public float accelResponsiveness = 6f;      // how quickly torque approaches target
+    public float steerHelperStrength = 0.6f;    // small yaw correction to stabilize direction (0-1)
 
-    public Vector3 _centerOfMass;
-
-    public List<Wheel> wheels;
-
-    float moveInput;
-    float steerInput;
-
-    private Rigidbody carRb;
-
+    // internals
+    private Rigidbody rb;
+    private float steerVelocity;                // for SmoothDampAngle
+    private float currentSteerAngle = 0f;
+    private float currentMotorTorque = 0f;
 
     void Start()
     {
-        carRb = GetComponent<Rigidbody>();
-        carRb.centerOfMass = _centerOfMass;
-    
+        rb = GetComponent<Rigidbody>();
+        // etwas tieferen Schwerpunkt hilft Stabilität
+        rb.centerOfMass += new Vector3(0, -0.45f, 0);
     }
 
-    void Update()
+    void FixedUpdate()
     {
-        GetInputs();
-        AnimateWheels();
-        WheelEffects();
+        // Input
+        float h = Input.GetAxis("Horizontal");
+        float v = Input.GetAxis("Vertical");
+        bool braking = Input.GetKey(KeyCode.Space);
+        bool handbrake = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+
+        ApplySteering(h);
+        ApplyMotorAndTraction(v);
+        ApplyBrakes(braking, handbrake);
+        SteerHelper();
+        ApplyDownforce();
+        AntiRollBar(frontLeft, frontRight);
+        AntiRollBar(rearLeft, rearRight);
+        UpdateWheelMeshes();
     }
 
-    void LateUpdate()
+    // -------- Steering (speed dependent + smoothing) --------
+    void ApplySteering(float horizontalInput)
     {
-        Move();
-        Steer();
-        Brake();
+        float speedKmh = rb.linearVelocity.magnitude * 3.6f;
+        float t = Mathf.Clamp01(speedKmh / maxSpeedKmh);
+        // Interpoliere maximalen Lenkwinkel abhängig von Geschwindigkeit
+        float maxSteer = Mathf.Lerp(maxSteerAngleLowSpeed, maxSteerAngleHighSpeed, t);
+        float targetSteer = maxSteer * horizontalInput;
+
+        // Glätten der Lenkbewegung
+        currentSteerAngle = Mathf.SmoothDampAngle(currentSteerAngle, targetSteer, ref steerVelocity, steerSmoothTime);
+        frontLeft.steerAngle = currentSteerAngle;
+        frontRight.steerAngle = currentSteerAngle;
     }
 
-    public void MoveInput(float input)
+    // -------- Motor + Traction Control (smooth) --------
+    void ApplyMotorAndTraction(float verticalInput)
     {
-        moveInput = input;
-    }
+        float speedKmh = rb.linearVelocity.magnitude * 3.6f;
+        float speedMs = rb.linearVelocity.magnitude;
 
-    public void SteerInput(float input)
-    {
-        steerInput = input;
-    }
+        // gewünschtes Drehmoment (vor Traction-Control)
+        float desiredTorque = verticalInput * maxMotorTorque;
 
-    void GetInputs()
-    {
-        if(control == ControlMode.Keyboard)
+        // wenn über maxSpeed -> keinen Motor mehr geben (sanft abbremsen via Drag / keine zusätzliche torque)
+        if (speedKmh >= maxSpeedKmh && desiredTorque > 0f)
+            desiredTorque = 0f;
+
+        // einfache Traktionskontrolle: vergleiche reifen-Geschwindigkeit gegen Fahrzeuggeschwindigkeit
+        // nutze rear wheels als angetriebene Räder
+        float reductionFactor = 1f;
+        float rlWheelSpeed = WheelLinearSpeed(rearLeft);
+        float rrWheelSpeed = WheelLinearSpeed(rearRight);
+
+        // wenn Rad viel schneller als Fahrzeug -> reduzieren
+        if (rlWheelSpeed > speedMs + slipLimit || rrWheelSpeed > speedMs + slipLimit)
         {
-            moveInput = Input.GetAxis("Vertical");
-            steerInput = Input.GetAxis("Horizontal");
+            // reduziere Torque proportional zur Überschreitung und TractionControl-Parameter
+            float over = Mathf.Max(rlWheelSpeed - (speedMs + slipLimit), rrWheelSpeed - (speedMs + slipLimit));
+            reductionFactor = Mathf.Clamp01(1f - (over * 0.15f) * (1f - tractionControl));
         }
+
+        // zähm das Drehmoment sanft (Responsiveness)
+        float targetTorque = desiredTorque * reductionFactor;
+        currentMotorTorque = Mathf.Lerp(currentMotorTorque, targetTorque, Time.fixedDeltaTime * accelResponsiveness);
+
+        // auf die angetriebenen Räder anwenden (Hier Rear-Wheel Drive)
+        frontLeft.motorTorque = currentMotorTorque * 0.5f;
+        frontRight.motorTorque = currentMotorTorque * 0.5f;
+
+        rearLeft.motorTorque = currentMotorTorque * 0.5f;
+        rearRight.motorTorque = currentMotorTorque * 0.5f;
     }
 
-    void Move()
+    // Hilfsfunktion: lineare Geschwindigkeit eines Rades in m/s
+    float WheelLinearSpeed(WheelCollider wheel)
     {
-        foreach(var wheel in wheels)
-        {
-            wheel.wheelCollider.motorTorque = moveInput * 600 * maxAcceleration * Time.deltaTime;
-        }
+        // wheel.rpm -> rotations per minute
+        // linearSpeed (m/s) = rpm/60 * 2π * radius
+        return (wheel.rpm / 60f) * Mathf.PI * 2f * wheel.radius;
     }
 
-    void Steer()
+    // -------- Brakes & Handbrake (inkl. Driftverhalten) --------
+    void ApplyBrakes(bool braking, bool handbrake)
     {
-        foreach(var wheel in wheels)
-        {
-            if (wheel.axel == Axel.Front)
-            {
-                var _steerAngle = steerInput * turnSensitivity * maxSteerAngle;
-                wheel.wheelCollider.steerAngle = Mathf.Lerp(wheel.wheelCollider.steerAngle, _steerAngle, 0.6f);
-            }
-        }
-    }
+        float appliedBrake = braking ? brakeTorque : 0f;
 
-    void Brake()
-    {
-        if (Input.GetKey(KeyCode.Space) || moveInput == 0)
-        {
-            foreach (var wheel in wheels)
-            {
-                wheel.wheelCollider.brakeTorque = 300 * brakeAcceleration * Time.deltaTime;
-            }
+        // Normale Bremsen an allen Rädern
+        frontLeft.brakeTorque = appliedBrake;
+        frontRight.brakeTorque = appliedBrake;
 
+        // Handbremse nur auf Hinterräder + verringere seitliche Haftung um Drift zu ermöglichen
+        if (handbrake)
+        {
+            rearLeft.brakeTorque = handbrakeTorque;
+            rearRight.brakeTorque = handbrakeTorque;
+
+            // temporär verringere Seitentraktion der Hinterräder
+            WheelFrictionCurve rlSide = rearLeft.sidewaysFriction;
+            WheelFrictionCurve rrSide = rearRight.sidewaysFriction;
+            rlSide.stiffness = Mathf.Lerp(rlSide.stiffness, rlSide.stiffness * 0.45f, 0.6f);
+            rrSide.stiffness = Mathf.Lerp(rrSide.stiffness, rrSide.stiffness * 0.45f, 0.6f);
+            rearLeft.sidewaysFriction = rlSide;
+            rearRight.sidewaysFriction = rrSide;
         }
         else
         {
-            foreach (var wheel in wheels)
-            {
-                wheel.wheelCollider.brakeTorque = 0;
-            }
-
+            // normale Bremsverteilung für Hinterräder
+            rearLeft.brakeTorque = appliedBrake * 0.85f;
+            rearRight.brakeTorque = appliedBrake * 0.85f;
+            // (Keine dauerhafte Änderung an friction hier — Handbremse setzt temporary)
         }
     }
 
-    void AnimateWheels()
+    // -------- SteerHelper: kleine Stabilisierung der Fahrtrichtung --------
+    void SteerHelper()
     {
-        foreach(var wheel in wheels)
+        // verhindert scharfes Ausbrechen: gleicht Rigidbody-Yaw ein wenig an Rad-Richtung an
+        Vector3 localVelocity = transform.InverseTransformDirection(rb.linearVelocity);
+        float forwardVel = localVelocity.z;
+
+        if (forwardVel > 1.0f)
         {
-            Quaternion rot;
-            Vector3 pos;
-            wheel.wheelCollider.GetWorldPose(out pos, out rot);
-            wheel.wheelModel.transform.position = pos;
-            wheel.wheelModel.transform.rotation = rot;
+            // berechne gewünschte Drehung basierend auf Lenkwinkel
+            float desiredYaw = currentSteerAngle * steerHelperStrength * Time.fixedDeltaTime;
+            Quaternion rot = Quaternion.Euler(0f, desiredYaw, 0f);
+            rb.MoveRotation(rb.rotation * rot);
         }
     }
 
-    void WheelEffects()
+    // -------- Downforce und AntiRoll --------
+    void ApplyDownforce()
     {
-        foreach (var wheel in wheels)
-        {
-            //var dirtParticleMainSettings = wheel.smokeParticle.main;
+        rb.AddForce(-transform.up * downforce * rb.linearVelocity.magnitude);
+    }
 
-            if (Input.GetKey(KeyCode.Space) && wheel.axel == Axel.Rear && wheel.wheelCollider.isGrounded == true && carRb.linearVelocity.magnitude >= 10.0f)
-            {
-                wheel.wheelEffectObj.GetComponentInChildren<TrailRenderer>().emitting = true;
-                wheel.smokeParticle.Emit(1);
-            }
-            else
-            {
-                wheel.wheelEffectObj.GetComponentInChildren<TrailRenderer>().emitting = false;
-            }
-        }
+    void AntiRollBar(WheelCollider left, WheelCollider right)
+    {
+        WheelHit hit;
+        float travelL = 1f, travelR = 1f;
+        bool groundedL = left.GetGroundHit(out hit);
+        if (groundedL) travelL = (-left.transform.InverseTransformPoint(hit.point).y - left.suspensionDistance) / left.suspensionDistance;
+        bool groundedR = right.GetGroundHit(out hit);
+        if (groundedR) travelR = (-right.transform.InverseTransformPoint(hit.point).y - right.suspensionDistance) / right.suspensionDistance;
+
+        float antiRollForce = (travelL - travelR) * antiRoll;
+        if (groundedL) rb.AddForceAtPosition(left.transform.up * -antiRollForce, left.transform.position);
+        if (groundedR) rb.AddForceAtPosition(right.transform.up * antiRollForce, right.transform.position);
+    }
+
+    // -------- Wheel visuals --------
+    void UpdateWheelMeshes()
+    {
+        UpdateWheel(frontLeft, flMesh);
+        UpdateWheel(frontRight, frMesh);
+        UpdateWheel(rearLeft, rlMesh);
+        UpdateWheel(rearRight, rrMesh);
+    }
+
+    void UpdateWheel(WheelCollider col, Transform mesh)
+    {
+        if (mesh == null) return;
+        Vector3 pos;
+        Quaternion rot;
+        col.GetWorldPose(out pos, out rot);
+        mesh.position = pos;
+        mesh.rotation = rot;
     }
 }
