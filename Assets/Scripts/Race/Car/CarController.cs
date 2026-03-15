@@ -17,6 +17,8 @@ public class AdvancedCarController : MonoBehaviour
     public float maxMotorTorque = 2500f;        // base torque
     public float brakeTorque = 6000f;
     public float handbrakeTorque = 8000f;
+    private WheelFrictionCurve rearLeftOriginalFriction;
+    private WheelFrictionCurve rearRightOriginalFriction;
 
     [Header("Steering")]
     public float maxSteerAngleLowSpeed = 32f;   // at low speed
@@ -44,6 +46,11 @@ public class AdvancedCarController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         // etwas tieferen Schwerpunkt hilft Stabilität
         rb.centerOfMass += new Vector3(0, -0.45f, 0);
+
+        rb = GetComponent<Rigidbody>();
+
+        rearLeftOriginalFriction = rearLeft.sidewaysFriction;
+        rearRightOriginalFriction = rearRight.sidewaysFriction;
     }
 
     void FixedUpdate()
@@ -127,37 +134,38 @@ public class AdvancedCarController : MonoBehaviour
     }
 
     // -------- Brakes & Handbrake (inkl. Driftverhalten) --------
-    void ApplyBrakes(bool braking, bool handbrake)
+void ApplyBrakes(bool braking, bool handbrake)
+{
+    float appliedBrake = braking ? brakeTorque : 0f;
+
+    frontLeft.brakeTorque = appliedBrake;
+    frontRight.brakeTorque = appliedBrake;
+
+    if (handbrake)
     {
-        float appliedBrake = braking ? brakeTorque : 0f;
+        rearLeft.brakeTorque = handbrakeTorque;
+        rearRight.brakeTorque = handbrakeTorque;
 
-        // Normale Bremsen an allen Rädern
-        frontLeft.brakeTorque = appliedBrake;
-        frontRight.brakeTorque = appliedBrake;
+        // Grip reduzieren für Drift
+        WheelFrictionCurve rl = rearLeftOriginalFriction;
+        WheelFrictionCurve rr = rearRightOriginalFriction;
 
-        // Handbremse nur auf Hinterräder + verringere seitliche Haftung um Drift zu ermöglichen
-        if (handbrake)
-        {
-            rearLeft.brakeTorque = handbrakeTorque;
-            rearRight.brakeTorque = handbrakeTorque;
+        rl.stiffness *= 0.4f;
+        rr.stiffness *= 0.4f;
 
-            // temporär verringere Seitentraktion der Hinterräder
-            WheelFrictionCurve rlSide = rearLeft.sidewaysFriction;
-            WheelFrictionCurve rrSide = rearRight.sidewaysFriction;
-            rlSide.stiffness = Mathf.Lerp(rlSide.stiffness, rlSide.stiffness * 0.45f, 0.6f);
-            rrSide.stiffness = Mathf.Lerp(rrSide.stiffness, rrSide.stiffness * 0.45f, 0.6f);
-            rearLeft.sidewaysFriction = rlSide;
-            rearRight.sidewaysFriction = rrSide;
-        }
-        else
-        {
-            // normale Bremsverteilung für Hinterräder
-            rearLeft.brakeTorque = appliedBrake * 0.85f;
-            rearRight.brakeTorque = appliedBrake * 0.85f;
-            // (Keine dauerhafte Änderung an friction hier — Handbremse setzt temporary)
-        }
+        rearLeft.sidewaysFriction = rl;
+        rearRight.sidewaysFriction = rr;
     }
+    else
+    {
+        rearLeft.brakeTorque = appliedBrake * 0.85f;
+        rearRight.brakeTorque = appliedBrake * 0.85f;
 
+        // Grip wieder normal herstellen
+        rearLeft.sidewaysFriction = rearLeftOriginalFriction;
+        rearRight.sidewaysFriction = rearRightOriginalFriction;
+    }
+}
     // -------- SteerHelper: kleine Stabilisierung der Fahrtrichtung --------
     void SteerHelper()
     {

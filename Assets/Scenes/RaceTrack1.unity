@@ -1781,11 +1781,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrackManager
   checkpoints:
+  - {fileID: 489731219}
   - {fileID: 1655162262}
-  - {fileID: 0}
+  - {fileID: 2600792402056300156}
   spawnPoints:
   - {fileID: 1702127637}
-  totalLaps: 1
+  totalLaps: 3
 --- !u!4 &598794748
 Transform:
   m_ObjectHideFlags: 0
@@ -4819,7 +4820,7 @@ MonoBehaviour:
   target: {fileID: 8607279508594698336}
   offset: {x: -1.19, y: 0.71, z: 1.99}
   positionSmoothSpeed: 20
-  rotationSmoothSpeed: 14.5
+  rotationSmoothSpeed: 10
   pitchAngle: 25.8
   useDynamicFOV: 1
   baseFOV: 65
@@ -5685,6 +5686,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 148977114}
     m_Modifications:
+    - target: {fileID: 3079068001008933552, guid: 7abc213eb974e8e46a213dea852af4de, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 3079068001008933552, guid: 7abc213eb974e8e46a213dea852af4de, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -12.29
+      objectReference: {fileID: 0}
+    - target: {fileID: 3079068001008933552, guid: 7abc213eb974e8e46a213dea852af4de, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -36.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 3079068001008933552, guid: 7abc213eb974e8e46a213dea852af4de, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9253252
+      objectReference: {fileID: 0}
+    - target: {fileID: 3079068001008933552, guid: 7abc213eb974e8e46a213dea852af4de, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.3791745
+      objectReference: {fileID: 0}
+    - target: {fileID: 3079068001008933552, guid: 7abc213eb974e8e46a213dea852af4de, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -44.565
+      objectReference: {fileID: 0}
     - target: {fileID: 4250439941034897845, guid: 7abc213eb974e8e46a213dea852af4de, type: 3}
       propertyPath: m_Name
       value: CP2
@@ -5815,7 +5840,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1802807202668612943, guid: 97c47db3c9e3249428f05ece54831265, type: 3}
       propertyPath: m_Name
-      value: CP0
+      value: Finish
       objectReference: {fileID: 0}
     - target: {fileID: 8437431672676913161, guid: 97c47db3c9e3249428f05ece54831265, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5909,6 +5934,14 @@ PrefabInstance:
     - target: {fileID: 837972587448753921, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3107113692129600976, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: m_Size.y
+      value: 0.39825147
+      objectReference: {fileID: 0}
+    - target: {fileID: 3107113692129600976, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: m_Center.y
+      value: 0.43790856
       objectReference: {fileID: 0}
     - target: {fileID: 5053429002258497810, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
       propertyPath: m_Name
