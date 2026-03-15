@@ -5914,6 +5914,42 @@ PrefabInstance:
       propertyPath: m_Name
       value: Car
       objectReference: {fileID: 0}
+    - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: downforce
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: slipLimit
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: maxMotorTorque
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: handbrakeTorque
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: steerSmoothTime
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: tractionControl
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: steerHelperStrength
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: maxSteerAngleLowSpeed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: maxSteerAngleHighSpeed
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
