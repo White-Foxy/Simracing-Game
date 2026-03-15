@@ -1,92 +1,75 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using Mirror;
 
-[RequireComponent(typeof(Rigidbody))]
-public class CarController : NetworkBehaviour
+public class CarController : MonoBehaviour
 {
-    [Header("Wheel Colliders")]
-    public WheelCollider FL;
-    public WheelCollider FR;
-    public WheelCollider RL;
-    public WheelCollider RR;
+    private float horizontalInput, verticalInput;
+    private float currentSteerAngle, currentbreakForce;
+    private bool isBreaking;
 
-    [Header("Wheel Meshes")]
-    public Transform FL_mesh;
-    public Transform FR_mesh;
-    public Transform RL_mesh;
-    public Transform RR_mesh;
+    // Settings
+    [SerializeField] private float motorForce, breakForce, maxSteerAngle;
 
-    [Header("Motor")]
-    public float motorForce = 2000f;
-    public float brakeForce = 3000f;
+    // Wheel Colliders
+    [SerializeField] private WheelCollider frontLeftWheelCollider, frontRightWheelCollider;
+    [SerializeField] private WheelCollider rearLeftWheelCollider, rearRightWheelCollider;
 
-    [Header("Steering")]
-    public float maxSteerAngle = 30f;
+    // Wheels
+    [SerializeField] private Transform frontLeftWheelTransform, frontRightWheelTransform;
+    [SerializeField] private Transform rearLeftWheelTransform, rearRightWheelTransform;
 
-    Rigidbody rb;
-
-    float throttle;
-    float steer;
-    float brake;
-
-    void Start()
-    {
-        rb = GetComponent<Rigidbody>();
-
+    private void FixedUpdate() {
+        GetInput();
+        HandleMotor();
+        HandleSteering();
+        UpdateWheels();
     }
 
-    void Update()
-    {
-        //if (!isLocalPlayer) return;
+    private void GetInput() {
+        // Steering Input
+        horizontalInput = Input.GetAxis("Horizontal");
 
-        throttle = Input.GetAxis("Vertical");
-        steer = Input.GetAxis("Horizontal");
-        brake = Input.GetKey(KeyCode.Space) ? 1f : 0f;
+        // Acceleration Input
+        verticalInput = Input.GetAxis("Vertical");
+
+        // Breaking Input
+        isBreaking = Input.GetKey(KeyCode.Space);
     }
 
-    void FixedUpdate()
-    {
-        
-
-        //Rotation einfrieren
-        rb.rotation = Quaternion.Euler(0, rb.rotation.eulerAngles.y, 0);
-
-        //if (!isLocalPlayer) return;
-
-        // Motor (Hinterräder)
-        RL.motorTorque = throttle * motorForce;
-        RR.motorTorque = throttle * motorForce;
-
-        // Bremsen
-        float brakeTorque = brake * brakeForce;
-
-        FL.brakeTorque = brakeTorque;
-        FR.brakeTorque = brakeTorque;
-        RL.brakeTorque = brakeTorque;
-        RR.brakeTorque = brakeTorque;
-
-        // Lenken (Vorderräder)
-        float steerAngle = steer * maxSteerAngle;
-
-        FL.steerAngle = steerAngle;
-        FR.steerAngle = steerAngle;
-
-        // Rad-Mesh Position aktualisieren
-        UpdateWheel(FL, FL_mesh);
-        UpdateWheel(FR, FR_mesh);
-        UpdateWheel(RL, RL_mesh);
-        UpdateWheel(RR, RR_mesh);
-    
+    private void HandleMotor() {
+        frontLeftWheelCollider.motorTorque = verticalInput * motorForce;
+        frontRightWheelCollider.motorTorque = verticalInput * motorForce;
+        currentbreakForce = isBreaking ? breakForce : 0f;
+        ApplyBreaking();
     }
 
-    void UpdateWheel(WheelCollider col, Transform mesh)
-    {
+    private void ApplyBreaking() {
+        frontRightWheelCollider.brakeTorque = currentbreakForce;
+        frontLeftWheelCollider.brakeTorque = currentbreakForce;
+        rearLeftWheelCollider.brakeTorque = currentbreakForce;
+        rearRightWheelCollider.brakeTorque = currentbreakForce;
+    }
+
+    private void HandleSteering() {
+        currentSteerAngle = maxSteerAngle * horizontalInput;
+        frontLeftWheelCollider.steerAngle = currentSteerAngle;
+        frontRightWheelCollider.steerAngle = currentSteerAngle;
+    }
+
+    private void UpdateWheels() {
+        UpdateSingleWheel(frontLeftWheelCollider, frontLeftWheelTransform);
+        UpdateSingleWheel(frontRightWheelCollider, frontRightWheelTransform);
+        UpdateSingleWheel(rearRightWheelCollider, rearRightWheelTransform);
+        UpdateSingleWheel(rearLeftWheelCollider, rearLeftWheelTransform);
+    }
+
+    private void UpdateSingleWheel(WheelCollider wheelCollider, Transform wheelTransform) {
         Vector3 pos;
-        Quaternion rot;
-
-        col.GetWorldPose(out pos, out rot);
-
-        mesh.position = pos;
-        mesh.rotation = rot;
+        Quaternion rot; 
+        wheelCollider.GetWorldPose(out pos, out rot);
+        wheelTransform.rotation = rot;
+        wheelTransform.position = pos;
     }
 }
