@@ -5953,11 +5953,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
       propertyPath: slipLimit
-      value: 0
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
+      propertyPath: maxSpeedKmh
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
       propertyPath: maxMotorTorque
-      value: 500
+      value: 670
       objectReference: {fileID: 0}
     - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
       propertyPath: handbrakeTorque
@@ -5965,7 +5969,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
       propertyPath: steerSmoothTime
-      value: 0
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
       propertyPath: tractionControl
@@ -5977,7 +5981,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
       propertyPath: maxSteerAngleLowSpeed
-      value: 8
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 5580532665972336959, guid: 011e5f56c902d2b418a80614957245d8, type: 3}
       propertyPath: maxSteerAngleHighSpeed
