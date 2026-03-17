@@ -257,6 +257,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (25)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -331,6 +335,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ba8a231274fe0e84288847ddd0e930ac, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -401,6 +409,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8038603652106302899, guid: 9a1b155179cf0484aaee5b7e29f2df9d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     - target: {fileID: 919132149155446097, guid: 9a1b155179cf0484aaee5b7e29f2df9d, type: 3}
       propertyPath: m_Name
       value: Ragebait vs John (3)
@@ -623,6 +635,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8038603652106302899, guid: 9a1b155179cf0484aaee5b7e29f2df9d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     - target: {fileID: 919132149155446097, guid: 9a1b155179cf0484aaee5b7e29f2df9d, type: 3}
       propertyPath: m_Name
       value: Ragebait vs John (1)
@@ -701,6 +717,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1148,6 +1168,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8038603652106302899, guid: 9a1b155179cf0484aaee5b7e29f2df9d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     - target: {fileID: 919132149155446097, guid: 9a1b155179cf0484aaee5b7e29f2df9d, type: 3}
       propertyPath: m_Name
       value: Ragebait vs John
@@ -1526,6 +1550,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wolkenkratzer (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 1385445914338389553, guid: 68f5329d1d1525248b1f18b53a7e16f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1896,6 +1924,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wolkenkratzer (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 1385445914338389553, guid: 68f5329d1d1525248b1f18b53a7e16f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1970,6 +2002,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ba8a231274fe0e84288847ddd0e930ac, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2640,6 +2676,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2862,6 +2902,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2932,6 +2976,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (17)
@@ -3084,6 +3132,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ba8a231274fe0e84288847ddd0e930ac, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3454,6 +3506,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (24)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3528,6 +3584,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wolkenkratzer (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1385445914338389553, guid: 68f5329d1d1525248b1f18b53a7e16f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ba8a231274fe0e84288847ddd0e930ac, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3598,6 +3658,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (12)
@@ -3750,6 +3814,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (27)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3894,6 +3962,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (11)
@@ -3968,6 +4040,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (14)
@@ -4116,6 +4192,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (13)
@@ -4342,6 +4422,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4638,6 +4722,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ba8a231274fe0e84288847ddd0e930ac, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4934,6 +5022,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (32)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5382,6 +5474,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (30)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5452,6 +5548,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3aff5b8a228eae544b01a32aa726f19b, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (7)
@@ -5900,6 +6000,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ba8a231274fe0e84288847ddd0e930ac, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5974,6 +6078,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (22)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6196,6 +6304,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (34)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6344,6 +6456,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ba8a231274fe0e84288847ddd0e930ac, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6566,6 +6682,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (29)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6733,6 +6853,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6803,6 +6927,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3aff5b8a228eae544b01a32aa726f19b, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (6)
@@ -7201,6 +7329,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (16)
@@ -7497,6 +7629,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (15)
@@ -7645,6 +7781,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ba8a231274fe0e84288847ddd0e930ac, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (2)
@@ -8097,6 +8237,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (24)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8171,6 +8315,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (36)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8393,6 +8541,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3aff5b8a228eae544b01a32aa726f19b, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (8)
@@ -8697,6 +8849,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (20)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8775,6 +8931,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8038603652106302899, guid: 9a1b155179cf0484aaee5b7e29f2df9d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     - target: {fileID: 919132149155446097, guid: 9a1b155179cf0484aaee5b7e29f2df9d, type: 3}
       propertyPath: m_Name
       value: Ragebait vs John (2)
@@ -8853,6 +9013,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wohnungsblock (21)
       objectReference: {fileID: 0}
+    - target: {fileID: 4331020623600725846, guid: 28725a3ebca401847b9746d7b16468e8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9071,6 +9235,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase
@@ -9371,6 +9539,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06c971d39f164e74b889438588f04c06, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9667,6 +9839,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (26)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9741,6 +9917,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (33)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9815,6 +9995,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (28)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10107,6 +10291,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4199130057587255333, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3aff5b8a228eae544b01a32aa726f19b, type: 2}
     - target: {fileID: 919132149155446097, guid: 2d2338c11dc1107428efa26169c8ca12, type: 3}
       propertyPath: m_Name
       value: Hochhaus mit Fase (9)
@@ -10259,6 +10447,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (35)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10481,6 +10673,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hochhaus (31)
       objectReference: {fileID: 0}
+    - target: {fileID: 2397253344497647408, guid: 02a6446571564994a8b4d5ec804a3672, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3df727ac24c8a1b4fbf514bb8240e879, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10629,6 +10825,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wolkenkratzer (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 1385445914338389553, guid: 68f5329d1d1525248b1f18b53a7e16f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10925,6 +11125,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wolkenkratzer (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1385445914338389553, guid: 68f5329d1d1525248b1f18b53a7e16f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eae11dc505c4597498572fbde3d484b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

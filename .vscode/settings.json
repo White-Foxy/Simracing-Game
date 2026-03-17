@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Simracing Game.slnx"
+    "dotnet.defaultSolution": "SimRacing Game.slnx"
 }
