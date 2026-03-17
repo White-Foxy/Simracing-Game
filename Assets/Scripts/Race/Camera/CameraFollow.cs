@@ -1,113 +1,126 @@
 using UnityEngine;
+using Unity.Netcode;
 
 /// <summary>
-/// Smooth camera follow script for a car racing game.
-/// Attach this script to the Camera GameObject.
+/// Smooth camera follow script for a car racing game (Multiplayer).
+/// Attach this script to the root Prefab GameObject.
+/// Hierarchy: CarPrefab (this script) > Camera, Car
 /// </summary>
-public class CameraFollow : MonoBehaviour
+public class CameraFollow : NetworkBehaviour
 {
     [Header("Target")]
-    [Tooltip("The car transform to follow")]
+    [Tooltip("Das Auto-Child hier reinziehen")]
     public Transform target;
 
+    [Header("Kamera")]
+    [Tooltip("Die Kamera aus dem Prefab hier reinziehen")]
+    public Camera playerCamera;
+
     [Header("Position Settings")]
-    [Tooltip("Offset behind and above the car")]
+    [Tooltip("Offset hinter und über dem Auto")]
     public Vector3 offset = new Vector3(0f, 4f, -8f);
 
-    [Tooltip("How smoothly the camera follows position (lower = smoother)")]
+    [Tooltip("Wie smooth die Kamera folgt (kleiner = smoother)")]
     [Range(1f, 20f)]
     public float positionSmoothSpeed = 6f;
 
     [Header("Rotation Settings")]
-    [Tooltip("How smoothly the camera rotates to match car direction")]
+    [Tooltip("Wie smooth die Kamera rotiert")]
     [Range(1f, 20f)]
     public float rotationSmoothSpeed = 5f;
 
-    [Tooltip("Extra downward tilt angle in degrees")]
+    [Tooltip("Neigungswinkel nach unten in Grad")]
     [Range(0f, 30f)]
     public float pitchAngle = 8f;
 
     [Header("Speed-based FOV")]
-    [Tooltip("Enable dynamic FOV based on car speed")]
+    [Tooltip("Dynamisches FOV basierend auf Geschwindigkeit")]
     public bool useDynamicFOV = true;
 
-    [Tooltip("FOV at rest")]
+    [Tooltip("FOV im Stillstand")]
     public float baseFOV = 65f;
 
-    [Tooltip("Max additional FOV at high speed")]
+    [Tooltip("Maximales Extra-FOV bei Höchstgeschwindigkeit")]
     public float maxExtraFOV = 15f;
 
-    [Tooltip("Speed at which max extra FOV is reached")]
+    [Tooltip("Geschwindigkeit bei der max FOV erreicht wird (km/h)")]
     public float maxSpeedForFOV = 100f;
 
-    [Tooltip("How smoothly FOV transitions")]
+    [Tooltip("Wie smooth das FOV wechselt")]
     [Range(1f, 10f)]
     public float fovSmoothSpeed = 3f;
 
-    // Private references
-    private Camera cam;
+    // Private
     private Rigidbody carRigidbody;
     private Vector3 currentVelocity;
     private float currentRotationVelocity;
     private float currentFOVVelocity;
-
-    // Smoothed yaw rotation
     private float smoothedYaw;
 
-    void Start()
+    public override void OnNetworkSpawn()
     {
-        cam = GetComponent<Camera>();
-
+        // Fallback falls Target nicht gesetzt
         if (target == null)
+            target = this.transform;
+
+        carRigidbody = target.GetComponent<Rigidbody>();
+        smoothedYaw = target.eulerAngles.y;
+
+        if (!IsOwner)
         {
-            Debug.LogWarning("[CameraFollow] No target assigned! Please assign the car Transform.");
+            // Fremder Spieler → Kamera deaktivieren, Script stoppen
+            if (playerCamera != null)
+                playerCamera.gameObject.SetActive(false);
+
+            enabled = false;
             return;
         }
 
-        // Try to get Rigidbody for speed-based FOV
-        carRigidbody = target.GetComponent<Rigidbody>();
-
-        // Initialize camera position instantly (no lerp on start)
-        Vector3 desiredPosition = GetDesiredPosition();
-        transform.position = desiredPosition;
-        smoothedYaw = target.eulerAngles.y;
-
-        if (cam != null)
-            cam.fieldOfView = baseFOV;
+        // Eigener Spieler → Kamera aktivieren und initialisieren
+        if (playerCamera != null)
+        {
+            playerCamera.gameObject.SetActive(true);
+            playerCamera.fieldOfView = baseFOV;
+            playerCamera.transform.position = GetDesiredPosition();
+            playerCamera.transform.rotation = Quaternion.Euler(pitchAngle, smoothedYaw, 0f);
+        }
+        else
+        {
+            Debug.LogWarning("[CameraFollow] Keine Kamera zugewiesen! Bitte im Inspector setzen.");
+        }
     }
 
     void LateUpdate()
     {
-        if (target == null) return;
+        if (!IsOwner || target == null || playerCamera == null) return;
 
         UpdatePosition();
         UpdateRotation();
 
-        if (useDynamicFOV && cam != null)
+        if (useDynamicFOV)
             UpdateFOV();
     }
 
     /// <summary>
-    /// Smoothly moves camera to the desired position behind/above the car.
+    /// Bewegt die Kamera smooth zur gewünschten Position hinter dem Auto.
     /// </summary>
     void UpdatePosition()
     {
-        Vector3 desiredPosition = GetDesiredPosition();
+        Vector3 desired = GetDesiredPosition();
 
-        transform.position = Vector3.SmoothDamp(
-            transform.position,
-            desiredPosition,
+        playerCamera.transform.position = Vector3.SmoothDamp(
+            playerCamera.transform.position,
+            desired,
             ref currentVelocity,
             1f / positionSmoothSpeed
         );
     }
 
     /// <summary>
-    /// Smoothly rotates the camera to look at the car with a slight downward tilt.
+    /// Rotiert die Kamera smooth in Fahrtrichtung mit leichter Neigung nach unten.
     /// </summary>
     void UpdateRotation()
     {
-        // Smooth the yaw so the camera doesn't snap when car turns quickly
         smoothedYaw = Mathf.SmoothDampAngle(
             smoothedYaw,
             target.eulerAngles.y,
@@ -115,26 +128,23 @@ public class CameraFollow : MonoBehaviour
             1f / rotationSmoothSpeed
         );
 
-        // Build look rotation toward the car + pitch offset
-        Quaternion targetRotation = Quaternion.Euler(pitchAngle, smoothedYaw, 0f);
-        transform.rotation = targetRotation;
+        playerCamera.transform.rotation = Quaternion.Euler(pitchAngle, smoothedYaw, 0f);
     }
 
     /// <summary>
-    /// Adjusts FOV based on car speed for a sense of velocity.
+    /// Passt das FOV basierend auf der Fahrgeschwindigkeit an.
     /// </summary>
     void UpdateFOV()
     {
         float speed = 0f;
 
         if (carRigidbody != null)
-            speed = carRigidbody.linearVelocity.magnitude * 3.6f; // convert m/s to km/h
+            speed = carRigidbody.linearVelocity.magnitude * 3.6f; // m/s → km/h
 
-        float speedFraction = Mathf.Clamp01(speed / maxSpeedForFOV);
-        float targetFOV = baseFOV + speedFraction * maxExtraFOV;
+        float targetFOV = baseFOV + Mathf.Clamp01(speed / maxSpeedForFOV) * maxExtraFOV;
 
-        cam.fieldOfView = Mathf.SmoothDamp(
-            cam.fieldOfView,
+        playerCamera.fieldOfView = Mathf.SmoothDamp(
+            playerCamera.fieldOfView,
             targetFOV,
             ref currentFOVVelocity,
             1f / fovSmoothSpeed
@@ -142,17 +152,14 @@ public class CameraFollow : MonoBehaviour
     }
 
     /// <summary>
-    /// Calculates the desired world-space camera position using the car's rotation.
+    /// Berechnet die gewünschte Kameraposition hinter dem Auto.
     /// </summary>
     Vector3 GetDesiredPosition()
     {
-        // Rotate the offset by the smoothed yaw so camera stays behind the car
         Quaternion yawRotation = Quaternion.Euler(0f, smoothedYaw, 0f);
-        Vector3 rotatedOffset = yawRotation * offset;
-        return target.position + rotatedOffset;
+        return target.position + yawRotation * offset;
     }
 
-    // Draw gizmo in editor so you can visualize the camera offset
     void OnDrawGizmosSelected()
     {
         if (target == null) return;

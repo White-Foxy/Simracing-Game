@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TestMultiplayer.unity
     guid: 1d791c495631ed544bd81ee8051abf05
+  - enabled: 1
+    path: Assets/Scenes/RaceTrack1.unity
+    guid: c1e931268b080c748a03e1a4e5a8c3d8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
