@@ -562,6 +562,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6734058926782846774, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+    - {fileID: 3257924780239486853, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1262534110270500738, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
@@ -574,6 +575,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6630738264940556689, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1716345741567419776}
+    - targetCorrespondingSourceObject: {fileID: 6630738264940556689, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 289951776119920897}
+    - targetCorrespondingSourceObject: {fileID: 6630738264940556689, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5123197338065384688}
+    - targetCorrespondingSourceObject: {fileID: 6630738264940556689, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6835421775050465758}
   m_SourcePrefab: {fileID: 100100000, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
 --- !u!4 &223886195421360937 stripped
 Transform:
@@ -608,6 +618,46 @@ MonoBehaviour:
   trailColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.85}
   trailWidth: 0.12
   trailTime: 8
+--- !u!114 &289951776119920897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5664145185787325754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89c2b5533d257574b81ddaaa40979e21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TriggerRelay
+--- !u!114 &5123197338065384688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5664145185787325754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e15235674651ca848b480bc7e707ce93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLapController
+  ShowTopMostFoldoutHeaderGroup: 1
+  currentCheckpoint: 0
+  currentLap: 0
+--- !u!114 &6835421775050465758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5664145185787325754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd1daf1ff8d6a4f4aab0e58587188130, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RaceTimer
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!146 &6866647654537875924 stripped
 WheelCollider:
   m_CorrespondingSourceObject: {fileID: 5608442728463945087, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
