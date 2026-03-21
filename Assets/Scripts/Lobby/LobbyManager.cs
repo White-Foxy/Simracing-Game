@@ -7,6 +7,12 @@ using System.Net.Sockets;
 public class LobbyManager : MonoBehaviour
 {
     public LobbyBroadcaster broadcaster;
+    LobbyClient lobbyClient;
+
+    void Start()
+    {
+        lobbyClient = GetComponent<LobbyClient>();
+    }
 
     public void CreateLobby()
     {
@@ -20,6 +26,26 @@ public class LobbyManager : MonoBehaviour
         Debug.Log("Lobby erstellt auf Port: " + port);
 
         broadcaster.StartBroadcast(port);
+
+        // Liste verstecken wenn man Host ist
+        lobbyClient.HideLobbyList();
+    }
+
+    public void CloseLobby()
+    {
+        if (!NetworkManager.Singleton.IsHost)
+        {
+            Debug.LogWarning("Nur der Host kann die Lobby beenden!");
+            return;
+        }
+
+        broadcaster.StopBroadcast();
+        NetworkManager.Singleton.Shutdown();
+
+        Debug.Log("Lobby beendet.");
+
+        // Liste wieder anzeigen
+        lobbyClient.ShowLobbyList();
     }
 
     int GetFreePort()
