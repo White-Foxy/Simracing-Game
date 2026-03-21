@@ -12,10 +12,11 @@ public class LobbyClient : MonoBehaviour
 {
     UdpClient udp;
     public List<string> lobbies = new List<string>();
-
+    public GameObject connectedPanel;
     public Transform lobbyListContainer;
     public GameObject lobbyButtonPrefab;
     public TMP_Text noLobbiesText;
+    public GameObject createLobbyButton;
 
     void Start()
     {
@@ -124,6 +125,39 @@ public class LobbyClient : MonoBehaviour
         UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
         transport.SetConnectionData(ip, port);
         NetworkManager.Singleton.StartClient();
+
+        HideLobbyList();
+        ShowConnectedUI();
+
+        // Lobby erstellen Button verstecken
+        if (createLobbyButton != null)
+            createLobbyButton.SetActive(false);
+    }
+
+  
+
+    public void ShowConnectedUI()
+    {
+        if (connectedPanel != null)
+            connectedPanel.SetActive(true);
+    }
+
+    public void HideConnectedUI()
+    {
+        if (connectedPanel != null)
+            connectedPanel.SetActive(false);
+    }
+
+    public void Leavelobby()
+    {
+       NetworkManager.Singleton.Shutdown();
+       Debug.Log("Lobby verlassen.");
+
+        HideConnectedUI();
+        ShowLobbyList();
+
+        if (createLobbyButton != null)
+        createLobbyButton.SetActive(true);
     }
 
     public void HideLobbyList()

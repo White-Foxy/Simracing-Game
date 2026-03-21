@@ -3,19 +3,33 @@ using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using System.Net;
 using System.Net.Sockets;
+using UnityEngine.UI;
 
 public class LobbyManager : MonoBehaviour
 {
     public LobbyBroadcaster broadcaster;
+    public GameObject createLobbyButton;  // "Lobby erstellen" Button
+    public GameObject endHostButton;      // "end Host" Button
     LobbyClient lobbyClient;
 
     void Start()
     {
         lobbyClient = GetComponent<LobbyClient>();
+
+        // Start-Zustand
+        createLobbyButton.SetActive(true);
+        endHostButton.SetActive(false);
     }
 
     public void CreateLobby()
     {
+        // Blockieren wenn man bereits Client ist
+        if (NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsHost)
+        {
+            Debug.LogWarning("Du bist bereits einer Lobby beigetreten!");
+            return;
+        }
+
         int port = GetFreePort();
 
         UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
@@ -27,8 +41,11 @@ public class LobbyManager : MonoBehaviour
 
         broadcaster.StartBroadcast(port);
 
-        // Liste verstecken wenn man Host ist
         lobbyClient.HideLobbyList();
+
+        // Buttons tauschen
+        createLobbyButton.SetActive(false);
+        endHostButton.SetActive(true);
     }
 
     public void CloseLobby()
@@ -44,8 +61,11 @@ public class LobbyManager : MonoBehaviour
 
         Debug.Log("Lobby beendet.");
 
-        // Liste wieder anzeigen
         lobbyClient.ShowLobbyList();
+
+        // Buttons tauschen
+        createLobbyButton.SetActive(true);
+        endHostButton.SetActive(false);
     }
 
     int GetFreePort()
