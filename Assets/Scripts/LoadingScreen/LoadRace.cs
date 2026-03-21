@@ -1,22 +1,21 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Unity.Netcode;
 using System.Collections;
 
-public class LoadingScreen : MonoBehaviour
+public class LoadingScreenManager : NetworkBehaviour
 {
-    void Start()
+    public override void OnNetworkSpawn()
     {
-        StartCoroutine(LoadRace());
+        if (IsHost)
+            StartCoroutine(LoadMap());
     }
 
-    IEnumerator LoadRace()
+    IEnumerator LoadMap()
     {
-        AsyncOperation load = SceneManager.LoadSceneAsync("TestMultiplayer");
+        yield return new WaitForSeconds(2f); // Loading Screen Zeit
 
-        while (!load.isDone)
-        {
-            // hier später Ladebalken setzen
-            yield return null;
-        }
+        string map = PlayerPrefs.GetString("SelectedMap", "Forest");
+        NetworkManager.Singleton.SceneManager.LoadScene(map, LoadSceneMode.Single);
     }
 }
