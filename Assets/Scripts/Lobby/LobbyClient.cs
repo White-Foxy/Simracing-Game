@@ -103,6 +103,15 @@ public class LobbyClient : MonoBehaviour
         }
     }
 
+    void OnConnectedToLobby(ulong clientId)
+    {
+    if (clientId == NetworkManager.Singleton.LocalClientId)
+    {
+        LobbyUI_Players.Instance?.OnJoinedLobby();
+        NetworkManager.Singleton.OnClientConnectedCallback -= OnConnectedToLobby;
+    }
+    }
+
     void JoinLobby(string lobby)
     {
         if (NetworkManager.Singleton.IsHost)
@@ -132,6 +141,8 @@ public class LobbyClient : MonoBehaviour
         // Lobby erstellen Button verstecken
         if (createLobbyButton != null)
             createLobbyButton.SetActive(false);
+        
+        NetworkManager.Singleton.OnClientConnectedCallback += OnConnectedToLobby;
     }
 
   

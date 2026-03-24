@@ -43,6 +43,8 @@ public class LobbyManager : MonoBehaviour
 
         lobbyClient.HideLobbyList();
 
+        LobbyUI_Players.Instance?.OnJoinedLobby();
+
         // Buttons tauschen
         createLobbyButton.SetActive(false);
         endHostButton.SetActive(true);

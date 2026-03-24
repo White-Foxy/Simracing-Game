@@ -1,0 +1,88 @@
+using UnityEngine;
+using Unity.Netcode;
+using Unity.Collections;
+
+public class LobbyPlayerManager : NetworkBehaviour
+{
+    public static LobbyPlayerManager Instance;
+    NetworkList<PlayerData> players;
+
+    void Awake()
+    {
+        Instance = this;
+        players = new NetworkList<PlayerData>();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        players.OnListChanged += OnPlayersChanged;
+
+        if (IsServer)
+            NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
+    }
+
+    void OnClientConnected(ulong clientId)
+    {
+        PlayerData data = new PlayerData
+        {
+            clientId = clientId,
+            playerName = "Spieler",
+            isReady = false
+        };
+        players.Add(data);
+    }
+
+    void OnPlayersChanged(NetworkListEvent<PlayerData> changeEvent)
+    {
+        LobbyUI_Players.Instance?.UpdatePlayerList();
+        CheckAllReady();
+    }
+
+    void CheckAllReady()
+    {
+        if (players.Count == 0) return;
+        foreach (PlayerData p in players)
+            if (!p.isReady) return;
+        Debug.Log("Alle Spieler sind bereit! Start!");
+    }
+
+    [Rpc(SendTo.Server)]
+    public void SetPlayerNameServerRpc(string name, RpcParams rpcParams = default)
+    {
+        ulong clientId = rpcParams.Receive.SenderClientId;
+        for (int i = 0; i < players.Count; i++)
+        {
+            if (players[i].clientId == clientId)
+            {
+                PlayerData data = players[i];
+                data.playerName = name;
+                players[i] = data;
+                return;
+            }
+        }
+    }
+
+    [Rpc(SendTo.Server)]
+    public void SetReadyServerRpc(bool ready, RpcParams rpcParams = default)
+    {
+        ulong clientId = rpcParams.Receive.SenderClientId;
+        for (int i = 0; i < players.Count; i++)
+        {
+            if (players[i].clientId == clientId)
+            {
+                PlayerData data = players[i];
+                data.isReady = ready;
+                players[i] = data;
+                return;
+            }
+        }
+    }
+
+    public NetworkList<PlayerData> GetPlayers() => players;
+
+    public override void OnDestroy()
+    {
+        if (IsServer && NetworkManager.Singleton != null)
+            NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
+    }
+}
