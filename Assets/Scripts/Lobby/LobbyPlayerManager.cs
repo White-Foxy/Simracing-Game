@@ -18,18 +18,32 @@ public class LobbyPlayerManager : NetworkBehaviour
         players.OnListChanged += OnPlayersChanged;
 
         if (IsServer)
+        {
             NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
+            NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
+        }
     }
 
     void OnClientConnected(ulong clientId)
     {
-        PlayerData data = new PlayerData
+        players.Add(new PlayerData
         {
             clientId = clientId,
             playerName = "Spieler",
             isReady = false
-        };
-        players.Add(data);
+        });
+    }
+
+    void OnClientDisconnected(ulong clientId)
+    {
+        for (int i = 0; i < players.Count; i++)
+        {
+            if (players[i].clientId == clientId)
+            {
+                players.RemoveAt(i);
+                return;
+            }
+        }
     }
 
     void OnPlayersChanged(NetworkListEvent<PlayerData> changeEvent)
@@ -83,6 +97,9 @@ public class LobbyPlayerManager : NetworkBehaviour
     public override void OnDestroy()
     {
         if (IsServer && NetworkManager.Singleton != null)
+        {
             NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
+            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+        }
     }
 }

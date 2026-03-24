@@ -106,10 +106,10 @@ public class LobbyClient : MonoBehaviour
     void OnConnectedToLobby(ulong clientId)
     {
     if (clientId == NetworkManager.Singleton.LocalClientId)
-    {
+        {
         LobbyUI_Players.Instance?.OnJoinedLobby();
         NetworkManager.Singleton.OnClientConnectedCallback -= OnConnectedToLobby;
-    }
+        }
     }
 
     void JoinLobby(string lobby)
@@ -166,6 +166,9 @@ public class LobbyClient : MonoBehaviour
 
         HideConnectedUI();
         ShowLobbyList();
+
+        if (LobbyUI_Players.Instance != null)
+        LobbyUI_Players.Instance.ResetReady();
 
         if (createLobbyButton != null)
         createLobbyButton.SetActive(true);

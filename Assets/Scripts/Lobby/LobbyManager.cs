@@ -60,10 +60,10 @@ public class LobbyManager : MonoBehaviour
 
         broadcaster.StopBroadcast();
         NetworkManager.Singleton.Shutdown();
-
         Debug.Log("Lobby beendet.");
 
         lobbyClient.ShowLobbyList();
+        LobbyUI_Players.Instance?.ResetReady();
 
         // Buttons tauschen
         createLobbyButton.SetActive(true);

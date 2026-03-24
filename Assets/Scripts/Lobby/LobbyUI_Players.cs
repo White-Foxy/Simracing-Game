@@ -24,7 +24,6 @@ public class LobbyUI_Players : MonoBehaviour
         nameInputField.onEndEdit.AddListener(OnNameChanged);
         readyButton.onClick.AddListener(ToggleReady);
 
-        // Gespeicherten Namen laden
         string savedName = PlayerPrefs.GetString("PlayerName", "");
         if (!string.IsNullOrEmpty(savedName))
             nameInputField.text = savedName;
@@ -39,7 +38,6 @@ public class LobbyUI_Players : MonoBehaviour
             LobbyPlayerManager.Instance.SetPlayerNameServerRpc(name);
     }
 
-    // Wird aufgerufen sobald man der Lobby beigetreten ist
     public void OnJoinedLobby()
     {
         string name = nameInputField.text;
@@ -52,6 +50,16 @@ public class LobbyUI_Players : MonoBehaviour
         isReady = !isReady;
         readyButton.GetComponentInChildren<TMP_Text>().text = isReady ? "Bereit" : "Nicht bereit";
         LobbyPlayerManager.Instance?.SetReadyServerRpc(isReady);
+    }
+
+    public void ResetReady()
+    {
+        isReady = false;
+        if (readyButton != null)
+            readyButton.GetComponentInChildren<TMP_Text>().text = "Nicht bereit";
+
+        foreach (Transform child in playerListContainer)
+            Destroy(child.gameObject);
     }
 
     public void UpdatePlayerList()
