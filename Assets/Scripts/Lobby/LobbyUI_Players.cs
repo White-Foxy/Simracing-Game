@@ -43,6 +43,10 @@ public class LobbyUI_Players : MonoBehaviour
         string name = nameInputField.text;
         if (!string.IsNullOrEmpty(name))
             LobbyPlayerManager.Instance?.SetPlayerNameServerRpc(name);
+        
+        // Auto senden
+        string car = FindObjectsByType<CarSelector>(FindObjectsSortMode.None)[0]?.GetSelectedCar() ?? "Aventador";
+        LobbyPlayerManager.Instance?.SetSelectedCarServerRpc(car);
     }
 
     void ToggleReady()

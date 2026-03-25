@@ -1,41 +1,71 @@
 using UnityEngine;
 using Unity.Netcode;
-using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class PlayerSpawner : NetworkBehaviour
 {
-    public GameObject[] carPrefabs; // Aventador etc. im Inspector zuweisen
-    public string[] carNames;       // gleiche Reihenfolge wie carPrefabs
+    public GameObject[] carPrefabs;
+    public string[] carPrefabNames; // gleiche Reihenfolge wie carPrefabs
 
     public override void OnNetworkSpawn()
     {
-        if (IsServer)
-        {
-            NetworkManager.Singleton.OnClientConnectedCallback += SpawnCarForClient;
-            SpawnCarForClient(NetworkManager.Singleton.LocalClientId);
-        }
+        if (!IsServer) return;
+
+        NetworkManager.Singleton.OnClientConnectedCallback += SpawnCarForClient;
+
+        // Host selbst spawnen
+        SpawnCarForClient(NetworkManager.Singleton.LocalClientId);
     }
 
     void SpawnCarForClient(ulong clientId)
     {
-        string carName = PlayerPrefs.GetString("SelectedCar", "Aventador");
-
-        int carIndex = 0;
-        for (int i = 0; i < carNames.Length; i++)
+        // Auto-Name aus PlayerData holen
+        string carName = "Aventador";
+        foreach (PlayerData p in LobbyPlayerManager.Instance.GetPlayers())
         {
-            if (carNames[i] == carName)
+            if (p.clientId == clientId)
             {
-                carIndex = i;
+                carName = p.selectedCar.ToString();
                 break;
             }
         }
+        
 
-        // Spawnpunkt finden
-        GameObject spawnPoint = GameObject.FindWithTag("SpawnPoint");
-        Vector3 spawnPos = spawnPoint != null ? spawnPoint.transform.position : Vector3.zero;
+        int spawnIndex = GetSpawnIndex(clientId);
+        GameObject spawnPoint = GameObject.Find("SP" + spawnIndex);
 
-        GameObject car = Instantiate(carPrefabs[carIndex], spawnPos, Quaternion.identity);
+        if (spawnPoint == null)
+        {
+           Debug.LogWarning("Kein Spawnpunkt SP" + spawnIndex + " gefunden!");
+            return;
+        }
+
+        GameObject prefab = GetCarPrefab(carName);
+        GameObject car = Instantiate(prefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
         car.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+
+        Debug.Log($"Client {clientId} gespawnt auf SP{spawnIndex} mit {carName}");
+    }
+
+    int GetSpawnIndex(ulong clientId)
+    {
+        int index = 0;
+        foreach (ulong id in NetworkManager.Singleton.ConnectedClientsIds)
+        {
+            if (id == clientId) return index;
+            index++;
+        }
+        return 0;
+    }
+
+    GameObject GetCarPrefab(string name)
+    {
+        for (int i = 0; i < carPrefabNames.Length; i++)
+        {
+            if (carPrefabNames[i] == name)
+                return carPrefabs[i];
+        }
+        return carPrefabs[0]; // Fallback
     }
 
     public override void OnDestroy()

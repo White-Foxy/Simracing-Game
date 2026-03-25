@@ -54,10 +54,13 @@ public class LobbyPlayerManager : NetworkBehaviour
 
     void CheckAllReady()
     {
-        if (players.Count == 0) return;
-        foreach (PlayerData p in players)
-            if (!p.isReady) return;
-        Debug.Log("Alle Spieler sind bereit! Start!");
+    if (players.Count == 0) return;
+    foreach (PlayerData p in players)
+        if (!p.isReady) return;
+
+    Debug.Log("Alle bereit — Spiel wird gestartet!");
+    if (IsHost)
+        FindObjectsByType<GameStarter>(FindObjectsSortMode.None)[0]?.StartGame();
     }
 
     [Rpc(SendTo.Server)]
@@ -92,6 +95,23 @@ public class LobbyPlayerManager : NetworkBehaviour
         }
     }
 
+
+    [Rpc(SendTo.Server)]
+    public void SetSelectedCarServerRpc(string car, RpcParams rpcParams = default)
+    {
+       ulong clientId = rpcParams.Receive.SenderClientId;
+       for (int i = 0; i < players.Count; i++)
+        {
+            if (players[i].clientId == clientId)
+            {
+                PlayerData data = players[i];
+                data.selectedCar = car;
+                players[i] = data;
+                return;
+            }
+        }
+    }
+    
     public NetworkList<PlayerData> GetPlayers() => players;
 
     public override void OnDestroy()
