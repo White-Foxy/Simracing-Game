@@ -19,7 +19,7 @@ PrefabInstance:
     - target: {fileID: 37190265673813891, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: -3116884623832282884, guid: 1c6604255cf250c41bdce86e991bdd2d, type: 3}
+      objectReference: {fileID: 2100000, guid: 6138bc4db4bd59e42a67b980e3b4fdac, type: 2}
     - target: {fileID: 37190265673813891, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -166,7 +166,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5546023640280023975, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 327412716
+      value: 3411637013
       objectReference: {fileID: 0}
     - target: {fileID: 5546023640280023975, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
