@@ -11,6 +11,7 @@ public class LobbyPlayerManager : NetworkBehaviour
     {
         Instance = this;
         players = new NetworkList<PlayerData>();
+        DontDestroyOnLoad(gameObject);
     }
 
     public override void OnNetworkSpawn()
@@ -50,6 +51,26 @@ public class LobbyPlayerManager : NetworkBehaviour
     {
         LobbyUI_Players.Instance?.UpdatePlayerList();
         CheckAllReady();
+    }
+
+    [Rpc(SendTo.Server)]
+    public void SetSelectedCarServerRpc(string car, RpcParams rpcParams = default)
+    {
+        ulong clientId = rpcParams.Receive.SenderClientId;
+        Debug.Log($"Server empfängt Auto '{car}' von Client {clientId}");
+
+        for (int i = 0; i < players.Count; i++)
+        {
+            if (players[i].clientId == clientId)
+            {
+             PlayerData data = players[i];
+                data.selectedCar = car;
+                players[i] = data;
+                Debug.Log($"Auto gesetzt: {car} für Client {clientId}");
+                return;
+            }
+        }
+        Debug.LogWarning($"Client {clientId} nicht in der Liste gefunden!");
     }
 
     void CheckAllReady()
@@ -96,21 +117,7 @@ public class LobbyPlayerManager : NetworkBehaviour
     }
 
 
-    [Rpc(SendTo.Server)]
-    public void SetSelectedCarServerRpc(string car, RpcParams rpcParams = default)
-    {
-       ulong clientId = rpcParams.Receive.SenderClientId;
-       for (int i = 0; i < players.Count; i++)
-        {
-            if (players[i].clientId == clientId)
-            {
-                PlayerData data = players[i];
-                data.selectedCar = car;
-                players[i] = data;
-                return;
-            }
-        }
-    }
+    
     
     public NetworkList<PlayerData> GetPlayers() => players;
 

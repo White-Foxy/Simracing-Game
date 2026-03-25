@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
+using Unity.Netcode;
 
 public class LoadingScreenPercent : MonoBehaviour
 {
@@ -9,22 +10,22 @@ public class LoadingScreenPercent : MonoBehaviour
 
     void Start()
     {
-        StartCoroutine(LoadRaceMap());
+        StartCoroutine(ShowProgress());
     }
 
-    IEnumerator LoadRaceMap()
+    IEnumerator ShowProgress()
     {
-        AsyncOperation load = SceneManager.LoadSceneAsync("RaceScene1");
-        load.allowSceneActivation = false;
+        float timer = 0f;
+        float duration = 2f; // Loading Screen Dauer
 
-        while (load.progress < 0.9f)
+        while (timer < duration)
         {
-            float percent = load.progress / 0.9f * 100f;
+            timer += Time.deltaTime;
+            float percent = timer / duration * 100f;
             percentText.text = Mathf.RoundToInt(percent) + " %";
             yield return null;
         }
 
         percentText.text = "100 %";
-        load.allowSceneActivation = true;
     }
 }

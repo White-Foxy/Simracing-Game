@@ -539,9 +539,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1090274403}
+  - component: {fileID: 1090274405}
   - component: {fileID: 1090274402}
   - component: {fileID: 1090274404}
-  - component: {fileID: 1090274405}
   m_Layer: 0
   m_Name: LoadingScreen
   m_TagString: Untagged

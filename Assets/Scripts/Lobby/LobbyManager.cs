@@ -23,7 +23,6 @@ public class LobbyManager : MonoBehaviour
 
     public void CreateLobby()
     {
-        // Blockieren wenn man bereits Client ist
         if (NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsHost)
         {
             Debug.LogWarning("Du bist bereits einer Lobby beigetreten!");
@@ -40,14 +39,20 @@ public class LobbyManager : MonoBehaviour
         Debug.Log("Lobby erstellt auf Port: " + port);
 
         broadcaster.StartBroadcast(port);
-
         lobbyClient.HideLobbyList();
-
-        LobbyUI_Players.Instance?.OnJoinedLobby();
-
-        // Buttons tauschen
         createLobbyButton.SetActive(false);
         endHostButton.SetActive(true);
+
+        // Verzögert senden damit Host zuerst in players Liste ist
+        StartCoroutine(SendHostDataDelayed());
+    }
+
+    System.Collections.IEnumerator SendHostDataDelayed()
+    {
+        yield return null;
+        yield return null;
+        LobbyUI_Players.Instance?.OnJoinedLobby();
+        Debug.Log("Host Daten gesendet");
     }
 
     public void CloseLobby()

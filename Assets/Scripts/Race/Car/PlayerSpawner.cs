@@ -1,76 +1,82 @@
 using UnityEngine;
 using Unity.Netcode;
-using System.Collections.Generic;
+using System.Collections;
 
 public class PlayerSpawner : NetworkBehaviour
 {
     public GameObject[] carPrefabs;
-    public string[] carPrefabNames; // gleiche Reihenfolge wie carPrefabs
+    public string[] carPrefabNames;
 
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
-
-        NetworkManager.Singleton.OnClientConnectedCallback += SpawnCarForClient;
-
-        // Host selbst spawnen
-        SpawnCarForClient(NetworkManager.Singleton.LocalClientId);
+        StartCoroutine(WaitAndSpawn());
     }
 
-    void SpawnCarForClient(ulong clientId)
+    IEnumerator WaitAndSpawn()
     {
-        // Auto-Name aus PlayerData holen
-        string carName = "Aventador";
-        foreach (PlayerData p in LobbyPlayerManager.Instance.GetPlayers())
+        // Warten bis alle Spieler ihr Auto gesetzt haben
+        float timeout = 5f;
+        float elapsed = 0f;
+
+        while (elapsed < timeout)
         {
-            if (p.clientId == clientId)
-            {
-                carName = p.selectedCar.ToString();
+            if (AllPlayersHaveCar())
                 break;
-            }
-        }
-        
 
-        int spawnIndex = GetSpawnIndex(clientId);
-        GameObject spawnPoint = GameObject.Find("SP" + spawnIndex);
-
-        if (spawnPoint == null)
-        {
-           Debug.LogWarning("Kein Spawnpunkt SP" + spawnIndex + " gefunden!");
-            return;
+            elapsed += Time.deltaTime;
+            yield return null;
         }
 
-        GameObject prefab = GetCarPrefab(carName);
-        GameObject car = Instantiate(prefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
-        car.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
-
-        Debug.Log($"Client {clientId} gespawnt auf SP{spawnIndex} mit {carName}");
+        SpawnAllPlayers();
     }
 
-    int GetSpawnIndex(ulong clientId)
+    bool AllPlayersHaveCar()
     {
-        int index = 0;
-        foreach (ulong id in NetworkManager.Singleton.ConnectedClientsIds)
+        if (LobbyPlayerManager.Instance == null) return false;
+        var players = LobbyPlayerManager.Instance.GetPlayers();
+        if (players.Count == 0) return false;
+
+        foreach (PlayerData p in players)
         {
-            if (id == clientId) return index;
-            index++;
+            if (string.IsNullOrEmpty(p.selectedCar.ToString()))
+                return false;
         }
-        return 0;
+        return true;
+    }
+
+    void SpawnAllPlayers()
+    {
+        int spawnIndex = 0;
+        foreach (PlayerData player in LobbyPlayerManager.Instance.GetPlayers())
+        {
+            string carName = player.selectedCar.ToString();
+            Debug.Log($"Spawne {carName} für Client {player.clientId}");
+
+            GameObject spawnPoint = GameObject.Find("SP" + spawnIndex);
+            if (spawnPoint == null)
+            {
+                Debug.LogWarning("Kein Spawnpunkt SP" + spawnIndex);
+                spawnIndex++;
+                continue;
+            }
+
+            GameObject prefab = GetCarPrefab(carName);
+            GameObject car = Instantiate(prefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
+            car.GetComponent<NetworkObject>().SpawnAsPlayerObject(player.clientId);
+
+            Debug.Log($"Gespawnt: {carName} für Client {player.clientId} auf SP{spawnIndex}");
+            spawnIndex++;
+        }
     }
 
     GameObject GetCarPrefab(string name)
     {
         for (int i = 0; i < carPrefabNames.Length; i++)
-        {
             if (carPrefabNames[i] == name)
                 return carPrefabs[i];
-        }
-        return carPrefabs[0]; // Fallback
-    }
 
-    public override void OnDestroy()
-    {
-        if (IsServer && NetworkManager.Singleton != null)
-            NetworkManager.Singleton.OnClientConnectedCallback -= SpawnCarForClient;
+        Debug.LogWarning("Fallback auf: " + carPrefabNames[0]);
+        return carPrefabs[0];
     }
 }

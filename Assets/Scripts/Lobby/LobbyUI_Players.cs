@@ -40,13 +40,26 @@ public class LobbyUI_Players : MonoBehaviour
 
     public void OnJoinedLobby()
     {
+    StartCoroutine(SendPlayerDataDelayed());
+    }
+
+    System.Collections.IEnumerator SendPlayerDataDelayed()
+    {
+        // 2 Frames warten, damit alle LobbyPlayer-Instanzen erstellt und verbunden sind
+        yield return null;
+        yield return null;
+
         string name = nameInputField.text;
         if (!string.IsNullOrEmpty(name))
+        {
             LobbyPlayerManager.Instance?.SetPlayerNameServerRpc(name);
-        
-        // Auto senden
+        }
+
         string car = FindObjectsByType<CarSelector>(FindObjectsSortMode.None)[0]?.GetSelectedCar() ?? "Aventador";
+        Debug.Log("Sende Auto: " + car);
         LobbyPlayerManager.Instance?.SetSelectedCarServerRpc(car);
+
+        Debug.Log("Auto gesendet: " + car);
     }
 
     void ToggleReady()
