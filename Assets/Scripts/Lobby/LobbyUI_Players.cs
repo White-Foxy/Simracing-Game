@@ -81,15 +81,20 @@ public class LobbyUI_Players : MonoBehaviour
 
     public void UpdatePlayerList()
     {
+        if (playerListContainer == null) return;
+
         foreach (Transform child in playerListContainer)
             Destroy(child.gameObject);
 
+        if (LobbyPlayerManager.Instance == null) return;
+
         foreach (PlayerData player in LobbyPlayerManager.Instance.GetPlayers())
-        {
-            GameObject entry = Instantiate(playerEntryPrefab, playerListContainer);
-            TMP_Text[] texts = entry.GetComponentsInChildren<TMP_Text>();
-            texts[0].text = player.playerName.ToString();
-            texts[1].text = player.isReady ? "Bereit" : "Nicht bereit";
-        }
+            {
+            if (playerEntryPrefab == null || playerListContainer == null) return;
+                GameObject entry = Instantiate(playerEntryPrefab, playerListContainer);
+                TMP_Text[] texts = entry.GetComponentsInChildren<TMP_Text>();
+                texts[0].text = player.playerName.ToString();
+                texts[1].text = player.isReady ? "Bereit" : "Nicht bereit";
+            }
     }
 }

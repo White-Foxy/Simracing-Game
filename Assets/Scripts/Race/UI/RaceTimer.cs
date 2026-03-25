@@ -21,14 +21,22 @@ public class RaceTimerUI : MonoBehaviour
 
         if (raceTimer.IsFinished)
         {
-            timerText.text     = raceTimer.FormatTime(raceTimer.FinalTime);
-            finalTimeText.text = $"Finale Zeit: {raceTimer.FormatTime(raceTimer.FinalTime)}";
-            finalTimeText.gameObject.SetActive(true);
+            if (timerText != null)
+                timerText.text = raceTimer.FormatTime(raceTimer.FinalTime);
+
+            if (finalTimeText != null)
+            {
+                finalTimeText.text = $"Finale Zeit: {raceTimer.FormatTime(raceTimer.FinalTime)}";
+                finalTimeText.gameObject.SetActive(true);
+            }
             return;
         }
 
-        timerText.text = raceTimer.FormatTime(raceTimer.ElapsedTime);
-        finalTimeText.gameObject.SetActive(false);
+        if (timerText != null)
+            timerText.text = raceTimer.FormatTime(raceTimer.ElapsedTime);
+
+        if (finalTimeText != null)
+            finalTimeText.gameObject.SetActive(false);
     }
 
     private void FindLocalTimer()

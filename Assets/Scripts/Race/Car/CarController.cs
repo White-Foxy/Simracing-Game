@@ -41,6 +41,12 @@ public class AdvancedCarController : NetworkBehaviour
     private float steerVelocity;
     private float currentSteerAngle = 0f;
     private float currentMotorTorque = 0f;
+    private bool inputEnabled = false;
+
+    public void SetInputEnabled(bool enabled)
+    {
+        inputEnabled = enabled;
+    }
 
     public override void OnNetworkSpawn()
     {
@@ -66,6 +72,7 @@ public class AdvancedCarController : NetworkBehaviour
         // ueber die NetworkTransform-Komponente (automatische Sync).
         // -------------------------------------------------------
         if (!IsOwner) return;
+        if (!inputEnabled) return;
 
         float h = Input.GetAxis("Horizontal");
         float v = Input.GetAxis("Vertical");

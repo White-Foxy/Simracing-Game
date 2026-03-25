@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using Unity.Netcode;
 
 public class CarSelector : MonoBehaviour
 {
@@ -65,6 +66,13 @@ public class CarSelector : MonoBehaviour
         Debug.Log("Auto gewählt: " + confirmedCar);
         UpdateSelectedCarText();
         CloseCarSelect();
+
+        // Sofort ans Netzwerk senden wenn bereits in Lobby
+        if (LobbyPlayerManager.Instance != null && NetworkManager.Singleton.IsConnectedClient)
+        {
+            LobbyPlayerManager.Instance.SetSelectedCarServerRpc(confirmedCar);
+            Debug.Log("Auto sofort gesendet: " + confirmedCar);
+        }
     }
 
     void UpdateDisplay()

@@ -834,7 +834,6 @@ MonoBehaviour:
   carSelectPanel: {fileID: 870106848}
   hideOnCarSelect:
   - {fileID: 1500651052}
-  - {fileID: 378658024}
   - {fileID: 1909555255}
 --- !u!114 &147536922
 MonoBehaviour:
@@ -2025,7 +2024,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 4.3950195, y: -21.975708}
+  m_AnchoredPosition: {x: 4.3950195, y: -21.975769}
   m_SizeDelta: {x: 278.35, y: 79.11}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &378658026
