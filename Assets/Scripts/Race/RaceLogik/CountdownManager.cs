@@ -10,34 +10,49 @@ public class CountdownManager : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         if (IsHost)
-            StartCoroutine(StartCountdown());
+            StartCoroutine(WaitForPlayersAndStart());
+    }
+
+    IEnumerator WaitForPlayersAndStart()
+    {
+        // Warten bis alle Spieler gespawnt sind
+        int expectedPlayers = LobbyPlayerManager.Instance?.GetPlayers().Count ?? 1;
+
+        float timeout = 10f;
+        float elapsed = 0f;
+
+        while (elapsed < timeout)
+        {
+            AdvancedCarController[] cars = FindObjectsByType<AdvancedCarController>(FindObjectsSortMode.None);
+            if (cars.Length >= expectedPlayers)
+                break;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        StartCoroutine(StartCountdown());
     }
 
     IEnumerator StartCountdown()
     {
-        // Inputs sperren
         SetInputsClientRpc(false);
-        countdownText.text = "";
+        ShowCountdownClientRpc("");
 
         yield return new WaitForSeconds(1f);
 
-        // 3
         ShowCountdownClientRpc("3");
         yield return new WaitForSeconds(1f);
 
-        // 2
         ShowCountdownClientRpc("2");
         yield return new WaitForSeconds(1f);
 
-        // 1
         ShowCountdownClientRpc("1");
         yield return new WaitForSeconds(1f);
 
-        // GO
         ShowCountdownClientRpc("GO!");
         yield return new WaitForSeconds(0.5f);
 
-        // Inputs freigeben + Text leeren
         ShowCountdownClientRpc("");
         SetInputsClientRpc(true);
     }
@@ -45,7 +60,8 @@ public class CountdownManager : NetworkBehaviour
     [ClientRpc]
     void ShowCountdownClientRpc(string text)
     {
-        countdownText.text = text;
+        if (countdownText != null)
+            countdownText.text = text;
     }
 
     [ClientRpc]

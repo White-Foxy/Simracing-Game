@@ -10,7 +10,6 @@ public class PlayerLapController : NetworkBehaviour
     private bool lapStarted = false;
     private bool raceFinished = false;
 
-  
     public event System.Action OnRaceStarted;
     public event System.Action OnRaceFinished;
 
@@ -42,6 +41,16 @@ public class PlayerLapController : NetworkBehaviour
     {
         if (!IsOwner || raceFinished) return;
 
+        // TrackManager nochmals suchen falls null
+        if (trackManager == null)
+            trackManager = Object.FindFirstObjectByType<TrackManager>();
+
+        if (trackManager == null)
+        {
+            Debug.LogWarning("[PlayerLapController] TrackManager nicht gefunden!");
+            return;
+        }
+
         CheckpointZone cp = other.GetComponent<CheckpointZone>();
         if (cp == null) return;
 
@@ -52,19 +61,17 @@ public class PlayerLapController : NetworkBehaviour
             {
                 lapStarted = true;
                 currentCheckpoint = 0;
-                OnRaceStarted?.Invoke(); // ✅ Timer startet
+                OnRaceStarted?.Invoke();
                 Debug.Log("[PlayerLapController] Start! Runde läuft.");
                 return;
             }
 
-            // Finish nur gültig wenn ALLE normalen Checkpoints abgefahren
             if (currentCheckpoint < trackManager.totalCheckpoints)
             {
                 Debug.Log($"[PlayerLapController] Finish ignoriert – noch {trackManager.totalCheckpoints - currentCheckpoint} Checkpoints offen.");
                 return;
             }
 
-            // Runde abgeschlossen
             currentLap++;
             currentCheckpoint = 0;
 
@@ -74,7 +81,7 @@ public class PlayerLapController : NetworkBehaviour
             if (currentLap >= trackManager.totalLaps)
             {
                 raceFinished = true;
-                OnRaceFinished?.Invoke(); // ✅ Timer stoppt
+                OnRaceFinished?.Invoke();
                 Debug.Log("[PlayerLapController] Alle Runden fertig!");
                 ReportFinishedServerRpc();
                 return;

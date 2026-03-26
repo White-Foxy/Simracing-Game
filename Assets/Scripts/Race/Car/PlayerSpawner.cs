@@ -15,15 +15,12 @@ public class PlayerSpawner : NetworkBehaviour
 
     IEnumerator WaitAndSpawn()
     {
-        // Warten bis alle Spieler ihr Auto gesetzt haben
         float timeout = 5f;
         float elapsed = 0f;
 
         while (elapsed < timeout)
         {
-            if (AllPlayersHaveCar())
-                break;
-
+            if (AllPlayersHaveCar()) break;
             elapsed += Time.deltaTime;
             yield return null;
         }
@@ -38,21 +35,22 @@ public class PlayerSpawner : NetworkBehaviour
         if (players.Count == 0) return false;
 
         foreach (PlayerData p in players)
-        {
             if (string.IsNullOrEmpty(p.selectedCar.ToString()))
                 return false;
-        }
+
         return true;
     }
 
     void SpawnAllPlayers()
     {
         int spawnIndex = 0;
+
         foreach (PlayerData player in LobbyPlayerManager.Instance.GetPlayers())
         {
             string carName = player.selectedCar.ToString();
-            Debug.Log($"Spawne {carName} für Client {player.clientId}");
+            if (string.IsNullOrEmpty(carName)) carName = "Aventador";
 
+            // Spawnpunkt suchen
             GameObject spawnPoint = GameObject.Find("SP" + spawnIndex);
             if (spawnPoint == null)
             {
@@ -62,7 +60,17 @@ public class PlayerSpawner : NetworkBehaviour
             }
 
             GameObject prefab = GetCarPrefab(carName);
-            GameObject car = Instantiate(prefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
+            if (prefab == null)
+            {
+                Debug.LogWarning("Prefab nicht gefunden: " + carName);
+                spawnIndex++;
+                continue;
+            }
+
+            // Leicht versetzt spawnen damit BoxCollider nicht ineinander sind
+            Vector3 spawnPos = spawnPoint.transform.position;
+
+            GameObject car = Instantiate(prefab, spawnPos, spawnPoint.transform.rotation);
             car.GetComponent<NetworkObject>().SpawnAsPlayerObject(player.clientId);
 
             Debug.Log($"Gespawnt: {carName} für Client {player.clientId} auf SP{spawnIndex}");

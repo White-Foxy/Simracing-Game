@@ -28,11 +28,14 @@ public class CarSelector : MonoBehaviour
 
     public void OpenCarSelect()
     {
+        Debug.Log("OpenCarSelect aufgerufen. CarSelectPanel: " + carSelectPanel);
+        Debug.Log("CarSelectPanel aktiv: " + carSelectPanel?.activeSelf);
         wasActive.Clear();
         foreach (GameObject obj in hideOnCarSelect)
         {
+            Debug.Log("Objekt: " + obj?.name + " aktiv: " + obj?.activeSelf);
             if (obj.activeSelf)
-            {
+           {
                 wasActive.Add(obj);
                 obj.SetActive(false);
             }
