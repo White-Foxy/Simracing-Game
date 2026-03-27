@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Unity.Netcode;
+using UnityEngine.SceneManagement;
 
 public class TrackManager : NetworkBehaviour
 {
@@ -23,12 +24,14 @@ public class TrackManager : NetworkBehaviour
         totalPlayerCount = NetworkManager.Singleton.ConnectedClientsIds.Count;
     }
 
-    public void PlayerFinished(ulong clientId)
+    public void PlayerFinished(ulong clientId, float time)
     {
         if (!IsServer || raceFinished) return;
 
         finishedPlayerCount++;
         Debug.Log($"[TrackManager] Spieler {clientId} fertig. ({finishedPlayerCount}/{totalPlayerCount})");
+
+        RaceResultManager.Instance?.AddResult(clientId, time);
 
         if (finishedPlayerCount >= totalPlayerCount)
         {
@@ -64,6 +67,13 @@ public class TrackManager : NetworkBehaviour
         raceFinished = true;
         Debug.Log("[TrackManager] Rennen beendet!");
         RaceFinishedClientRpc();
+        StartCoroutine(ShowLobbyButtonDelayed());
+    }
+
+    private IEnumerator ShowLobbyButtonDelayed()
+    {
+        yield return new WaitForSeconds(5f);
+        ShowLobbyButtonClientRpc();
     }
 
     [ClientRpc]
@@ -82,5 +92,25 @@ public class TrackManager : NetworkBehaviour
     private void RaceFinishedClientRpc()
     {
         RaceUI.Instance?.ShowEndPanel();
+    }
+
+    [ClientRpc]
+    private void ShowLobbyButtonClientRpc()
+    {
+        if (IsHost)
+            RaceUI.Instance?.ShowLobbyButton();
+    }
+
+    public void ReturnToLobby()
+    {
+       if (!IsHost) return;
+        ResetReadyStatusClientRpc();
+        NetworkManager.Singleton.SceneManager.LoadScene("Lobby2D", LoadSceneMode.Single);
+    }
+    
+    [ClientRpc]
+    void ResetReadyStatusClientRpc()
+    {
+        LobbyUI_Players.Instance?.ResetReadyOnly();
     }
 }

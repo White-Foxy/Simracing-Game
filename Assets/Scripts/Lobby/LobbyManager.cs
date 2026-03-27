@@ -16,9 +16,40 @@ public class LobbyManager : MonoBehaviour
     {
         lobbyClient = GetComponent<LobbyClient>();
 
-        // Start-Zustand
-        createLobbyButton.SetActive(true);
-        endHostButton.SetActive(false);
+        if (NetworkManager.Singleton.IsHost)
+        {
+            // Bereits Host — Buttons entsprechend setzen
+            createLobbyButton.SetActive(false);
+            endHostButton.SetActive(true);
+            lobbyClient.HideLobbyList();
+
+            // Ready Status der Spieler zurücksetzen
+            ResetAllPlayersReady();
+        }
+        else if (NetworkManager.Singleton.IsClient)
+        {
+            // Bereits Client
+            createLobbyButton.SetActive(false);
+            lobbyClient.HideLobbyList();
+            lobbyClient.ShowConnectedUI();
+        }
+        else
+        {
+            createLobbyButton.SetActive(true);
+            endHostButton.SetActive(false);
+        }
+    }
+
+    void ResetAllPlayersReady()
+    {
+        if (LobbyPlayerManager.Instance == null) return;
+        var players = LobbyPlayerManager.Instance.GetPlayers();
+        for (int i = 0; i < players.Count; i++)
+        {
+            PlayerData data = players[i];
+            data.isReady = false;
+            players[i] = data;
+        }
     }
 
     public void CreateLobby()

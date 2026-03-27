@@ -15,8 +15,8 @@ public class CountdownManager : NetworkBehaviour
 
     IEnumerator WaitForPlayersAndStart()
     {
-        // Warten bis alle Spieler gespawnt sind
         int expectedPlayers = LobbyPlayerManager.Instance?.GetPlayers().Count ?? 1;
+        Debug.Log("Erwarte " + expectedPlayers + " Spieler");
 
         float timeout = 10f;
         float elapsed = 0f;
@@ -24,6 +24,7 @@ public class CountdownManager : NetworkBehaviour
         while (elapsed < timeout)
         {
             AdvancedCarController[] cars = FindObjectsByType<AdvancedCarController>(FindObjectsSortMode.None);
+            Debug.Log("Gefundene Autos: " + cars.Length);
             if (cars.Length >= expectedPlayers)
                 break;
 
@@ -31,6 +32,7 @@ public class CountdownManager : NetworkBehaviour
             yield return null;
         }
 
+        Debug.Log("Starte Countdown");
         StartCoroutine(StartCountdown());
     }
 
@@ -60,8 +62,29 @@ public class CountdownManager : NetworkBehaviour
     [ClientRpc]
     void ShowCountdownClientRpc(string text)
     {
+        if (countdownText == null)
+        {
+            TMP_Text[] allTexts = FindObjectsByType<TMP_Text>(FindObjectsSortMode.None);
+            Debug.Log("Suche Countdown_Text, gefundene TMP_Texts: " + allTexts.Length);
+            foreach (TMP_Text t in allTexts)
+            {
+                Debug.Log("TMP_Text gefunden: " + t.gameObject.name);
+                if (t.gameObject.name == "Countdown_Text")
+                {
+                    countdownText = t;
+                    Debug.Log("Countdown_Text zugewiesen!");
+                    break;
+                }
+            }
+        }
+
         if (countdownText != null)
+        {
+            Debug.Log("Setze Text: " + text);
             countdownText.text = text;
+        }
+        else
+            Debug.LogWarning("Countdown_Text nicht gefunden!");
     }
 
     [ClientRpc]

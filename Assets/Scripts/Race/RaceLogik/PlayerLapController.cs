@@ -83,7 +83,7 @@ public class PlayerLapController : NetworkBehaviour
                 raceFinished = true;
                 OnRaceFinished?.Invoke();
                 Debug.Log("[PlayerLapController] Alle Runden fertig!");
-                ReportFinishedServerRpc();
+                ReportFinishedServerRpc(GetComponent<RaceTimer>().ElapsedTime);
                 return;
             }
 
@@ -110,8 +110,8 @@ public class PlayerLapController : NetworkBehaviour
     }
 
     [ServerRpc]
-    private void ReportFinishedServerRpc()
+    private void ReportFinishedServerRpc(float time)
     {
-        trackManager.PlayerFinished(OwnerClientId);
+        trackManager.PlayerFinished(OwnerClientId, time);
     }
 }

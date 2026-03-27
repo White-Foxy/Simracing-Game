@@ -62,11 +62,38 @@ public class LobbyUI_Players : MonoBehaviour
         Debug.Log("Auto gesendet: " + car);
     }
 
-    void ToggleReady()
+   void ToggleReady()
     {
+        // Wenn nicht in einer Lobby → automatisch lokale Lobby starten
+        if (!NetworkManager.Singleton.IsConnectedClient)
+        {
+            StartLocalLobby();
+            return;
+        }
+
         isReady = !isReady;
         readyButton.GetComponentInChildren<TMP_Text>().text = isReady ? "Bereit" : "Nicht bereit";
         LobbyPlayerManager.Instance?.SetReadyServerRpc(isReady);
+    }
+
+    void StartLocalLobby()
+    {
+        // Lokale Lobby mit Loopback-Adresse starten
+        Unity.Netcode.Transports.UTP.UnityTransport transport =
+            NetworkManager.Singleton.GetComponent<Unity.Netcode.Transports.UTP.UnityTransport>();
+
+        transport.SetConnectionData("127.0.0.1", 7777);
+        NetworkManager.Singleton.StartHost();
+
+        Debug.Log("Lokale Lobby gestartet auf 127.0.0.1:7777");
+
+        // Daten senden
+        LobbyUI_Players.Instance?.OnJoinedLobby();
+
+        // Direkt bereit setzen
+        isReady = true;
+        readyButton.GetComponentInChildren<TMP_Text>().text = "Bereit";
+        LobbyPlayerManager.Instance?.SetReadyServerRpc(true);
     }
 
     public void ResetReady()
@@ -96,5 +123,12 @@ public class LobbyUI_Players : MonoBehaviour
                 texts[0].text = player.playerName.ToString();
                 texts[1].text = player.isReady ? "Bereit" : "Nicht bereit";
             }
+    }
+
+    public void ResetReadyOnly()
+    {
+        isReady = false;
+        if (readyButton != null)
+            readyButton.GetComponentInChildren<TMP_Text>().text = "Nicht bereit";
     }
 }
