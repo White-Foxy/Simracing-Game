@@ -45,12 +45,20 @@ public class PlayerSpawner : NetworkBehaviour
     {
         int spawnIndex = 0;
 
-        foreach (PlayerData player in LobbyPlayerManager.Instance.GetPlayers())
+        foreach (ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
         {
-            string carName = player.selectedCar.ToString();
-            if (string.IsNullOrEmpty(carName)) carName = "Aventador";
+            string carName = "Aventador";
 
-            // Spawnpunkt suchen
+            foreach (PlayerData p in LobbyPlayerManager.Instance.GetPlayers())
+            {
+                if (p.clientId == clientId)
+                {
+                    carName = p.selectedCar.ToString();
+                    if (string.IsNullOrEmpty(carName)) carName = "Aventador";
+                    break;
+                }
+            }
+
             GameObject spawnPoint = GameObject.Find("SP" + spawnIndex);
             if (spawnPoint == null)
             {
@@ -67,13 +75,10 @@ public class PlayerSpawner : NetworkBehaviour
                 continue;
             }
 
-            // Leicht versetzt spawnen damit BoxCollider nicht ineinander sind
-            Vector3 spawnPos = spawnPoint.transform.position;
+            GameObject car = Instantiate(prefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
+            car.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
 
-            GameObject car = Instantiate(prefab, spawnPos, spawnPoint.transform.rotation);
-            car.GetComponent<NetworkObject>().SpawnAsPlayerObject(player.clientId);
-
-            Debug.Log($"Gespawnt: {carName} für Client {player.clientId} auf SP{spawnIndex}");
+            Debug.Log($"Gespawnt: {carName} für Client {clientId} auf SP{spawnIndex}");
             spawnIndex++;
         }
     }

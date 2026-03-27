@@ -48,6 +48,16 @@ public class RaceUI : MonoBehaviour
             lastTimeText.text = $"Verbleibende Zeit: {secondsLeft}s";
     }
 
+    public void ShowEndPanelWithoutResults()
+    {
+        if (lastTimeText != null)
+            lastTimeText.gameObject.SetActive(false);
+        if (endPanel != null)
+            endPanel.SetActive(true);
+        if (resultListContainer != null)
+            resultListContainer.gameObject.SetActive(false); // neu
+    }
+
     public void ShowEndPanel()
     {
         if (lastTimeText != null)

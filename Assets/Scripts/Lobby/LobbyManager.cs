@@ -18,18 +18,15 @@ public class LobbyManager : MonoBehaviour
 
         if (NetworkManager.Singleton.IsHost)
         {
-            // Bereits Host — Buttons entsprechend setzen
             createLobbyButton.SetActive(false);
             endHostButton.SetActive(true);
             lobbyClient.HideLobbyList();
-
-            // Ready Status der Spieler zurücksetzen
             ResetAllPlayersReady();
         }
         else if (NetworkManager.Singleton.IsClient)
         {
-            // Bereits Client
             createLobbyButton.SetActive(false);
+            endHostButton.SetActive(false);
             lobbyClient.HideLobbyList();
             lobbyClient.ShowConnectedUI();
         }

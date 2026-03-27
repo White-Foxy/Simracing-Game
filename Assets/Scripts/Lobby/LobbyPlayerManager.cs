@@ -28,6 +28,13 @@ public class LobbyPlayerManager : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         players.OnListChanged -= OnPlayersChanged;
+
+        if (IsServer)
+        {
+            NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
+            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+        }
+        // players.Clear() NICHT aufrufen!
     }
 
     void OnClientConnected(ulong clientId)

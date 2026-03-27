@@ -33,6 +33,9 @@ public class TrackManager : NetworkBehaviour
 
         RaceResultManager.Instance?.AddResult(clientId, time);
 
+        // Nur dem fertigen Spieler EndPanel zeigen
+        ShowEndPanelForClientRpc(clientId);
+
         if (finishedPlayerCount >= totalPlayerCount)
         {
             EndRace();
@@ -77,6 +80,13 @@ public class TrackManager : NetworkBehaviour
     }
 
     [ClientRpc]
+    private void ShowEndPanelForClientRpc(ulong clientId)
+    {
+        if (NetworkManager.Singleton.LocalClientId == clientId)
+            RaceUI.Instance?.ShowEndPanelWithoutResults();
+    }
+
+    [ClientRpc]
     private void NotifyCountdownStartClientRpc(float duration)
     {
         RaceUI.Instance?.ShowLastTimeCountdown(duration);
@@ -103,13 +113,13 @@ public class TrackManager : NetworkBehaviour
 
     public void ReturnToLobby()
     {
-       if (!IsHost) return;
+        if (!IsHost) return;
         ResetReadyStatusClientRpc();
         NetworkManager.Singleton.SceneManager.LoadScene("Lobby2D", LoadSceneMode.Single);
     }
-    
+
     [ClientRpc]
-    void ResetReadyStatusClientRpc()
+    private void ResetReadyStatusClientRpc()
     {
         LobbyUI_Players.Instance?.ResetReadyOnly();
     }
