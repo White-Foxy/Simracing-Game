@@ -26,11 +26,17 @@ public class RaceUI : MonoBehaviour
         if (lobbyButton != null)
             lobbyButton.gameObject.SetActive(false);
         if (resultListContainer != null)
-            resultListContainer.gameObject.SetActive(false); // neu
+            resultListContainer.gameObject.SetActive(false);
 
         if (lobbyButton != null)
-            lobbyButton.onClick.AddListener(() =>
-                FindObjectsByType<TrackManager>(FindObjectsSortMode.None)[0]?.ReturnToLobby());
+            lobbyButton.onClick.AddListener(OnLobbyButtonClicked);
+    }
+
+    void OnLobbyButtonClicked()
+    {
+        TrackManager[] managers = FindObjectsByType<TrackManager>(FindObjectsSortMode.None);
+        if (managers.Length > 0)
+            managers[0].ReturnToLobby();
     }
 
     public void ShowLastTimeCountdown(float duration)
@@ -55,7 +61,7 @@ public class RaceUI : MonoBehaviour
         if (endPanel != null)
             endPanel.SetActive(true);
         if (resultListContainer != null)
-            resultListContainer.gameObject.SetActive(false); // neu
+            resultListContainer.gameObject.SetActive(false);
     }
 
     public void ShowEndPanel()
@@ -65,18 +71,32 @@ public class RaceUI : MonoBehaviour
         if (endPanel != null)
             endPanel.SetActive(true);
         if (resultListContainer != null)
-            resultListContainer.gameObject.SetActive(true); // neu
+            resultListContainer.gameObject.SetActive(true);
+
+        // Ergebnisse aus RaceResultManager laden
+        if (RaceResultManager.Instance == null) return;
+
+        var results = RaceResultManager.Instance.GetResults();
+        for (int i = 0; i < results.Count; i++)
+            AddResultEntry(i + 1, results[i].playerName, results[i].time);
     }
 
     public void AddResultEntry(int place, string playerName, float time)
     {
         if (resultListContainer == null || resultEntryPrefab == null) return;
 
+        // Alte Eintraege loeschen bevor neue hinzugefuegt werden
+        foreach (Transform child in resultListContainer)
+            Destroy(child.gameObject);
+
         GameObject entry = Instantiate(resultEntryPrefab, resultListContainer);
         TMP_Text[] texts = entry.GetComponentsInChildren<TMP_Text>();
-        texts[0].text = place + ".";
-        texts[1].text = playerName;
-        texts[2].text = FormatTime(time);
+        if (texts.Length >= 3)
+        {
+            texts[0].text = place + ".";
+            texts[1].text = playerName;
+            texts[2].text = FormatTime(time);
+        }
     }
 
     public void ShowLobbyButton()

@@ -6,17 +6,22 @@ public class RaceResultManager : NetworkBehaviour
 {
     public static RaceResultManager Instance;
 
-    private List<RaceResult> results = new List<RaceResult>();
-
     public struct RaceResult
     {
         public string playerName;
-        public float finishTime;
+        public float time;
         public int place;
     }
 
+    private List<RaceResult> results = new List<RaceResult>();
+
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
         Instance = this;
     }
 
@@ -35,14 +40,27 @@ public class RaceResultManager : NetworkBehaviour
         }
 
         int place = results.Count + 1;
-        results.Add(new RaceResult { playerName = playerName, finishTime = time, place = place });
+        results.Add(new RaceResult { playerName = playerName, time = time, place = place });
 
         AddResultClientRpc(place, playerName, time);
+    }
+
+    public List<RaceResult> GetResults() => results;
+
+    public void ClearResults()
+    {
+        results.Clear();
     }
 
     [ClientRpc]
     void AddResultClientRpc(int place, string playerName, float time)
     {
         RaceUI.Instance?.AddResultEntry(place, playerName, time);
+    }
+
+    public override void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }

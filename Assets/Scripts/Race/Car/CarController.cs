@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Unity.Netcode;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -20,6 +21,7 @@ public class AdvancedCarController : NetworkBehaviour
     public float handbrakeTorque = 8000f;
     private WheelFrictionCurve rearLeftOriginalFriction;
     private WheelFrictionCurve rearRightOriginalFriction;
+    private Keyboard keyboard;
 
     [Header("Steering")]
     public float maxSteerAngleLowSpeed = 32f;
@@ -43,6 +45,12 @@ public class AdvancedCarController : NetworkBehaviour
     private float currentMotorTorque = 0f;
     private bool inputEnabled = false;
 
+    // New Input System
+    private PlayerInput playerInput;
+    private InputAction driveAction;
+    private InputAction brakeAction;
+    private InputAction handbrakeAction;
+
     public void SetInputEnabled(bool enabled)
     {
         inputEnabled = enabled;
@@ -56,28 +64,35 @@ public class AdvancedCarController : NetworkBehaviour
         rearLeftOriginalFriction = rearLeft.sidewaysFriction;
         rearRightOriginalFriction = rearRight.sidewaysFriction;
 
-        // Physik nur beim Owner aktiv lassen.
-        // Nicht-Owner bekommen ihre Transform-Daten via NetworkTransform.
         if (!IsOwner)
         {
             rb.isKinematic = true;
+            return;
         }
+
+        keyboard = Keyboard.current;
+        inputEnabled = true; // temporär
     }
+
 
     void FixedUpdate()
     {
-        // -------------------------------------------------------
-        // Nur der Owner liest Input und steuert das Fahrzeug.
-        // Alle anderen Clients bewegen das Auto ausschliesslich
-        // ueber die NetworkTransform-Komponente (automatische Sync).
-        // -------------------------------------------------------
         if (!IsOwner) return;
         if (!inputEnabled) return;
 
-        float h = Input.GetAxis("Horizontal");
-        float v = Input.GetAxis("Vertical");
-        bool braking  = Input.GetKey(KeyCode.Space);
-        bool handbrake = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+        keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        float h = 0f;
+        float v = 0f;
+
+        if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) h = -1f;
+        if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) h = 1f;
+        if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) v = 1f;
+        if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) v = -1f;
+
+        bool braking   = keyboard.spaceKey.isPressed;
+        bool handbrake = keyboard.leftShiftKey.isPressed;
 
         ApplySteering(h);
         ApplyMotorAndTraction(v);

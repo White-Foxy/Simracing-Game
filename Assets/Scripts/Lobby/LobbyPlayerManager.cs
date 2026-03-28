@@ -9,17 +9,31 @@ public class LobbyPlayerManager : NetworkBehaviour
 
     void Awake()
     {
+        // Immer zuerst players initialisieren — BEVOR Singleton-Check
+        if (players == null)
+            players = new NetworkList<PlayerData>();
+
+        if (Instance != null && Instance != this)
+        {
+            // Altes Objekt behalten, neues zerstören
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
-        players = new NetworkList<PlayerData>();
         DontDestroyOnLoad(gameObject);
     }
 
     public override void OnNetworkSpawn()
     {
+        if (players == null)
+            players = new NetworkList<PlayerData>();
+
         players.OnListChanged += OnPlayersChanged;
 
         if (IsServer)
         {
+            players.Clear();
             NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
             NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
         }
@@ -27,28 +41,41 @@ public class LobbyPlayerManager : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
-        players.OnListChanged -= OnPlayersChanged;
+        if (players != null)
+            players.OnListChanged -= OnPlayersChanged;
 
         if (IsServer)
         {
-            NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
-            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+            players?.Clear();
+
+            if (NetworkManager.Singleton != null)
+            {
+                NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
+                NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+            }
         }
-        // players.Clear() NICHT aufrufen!
     }
 
     void OnClientConnected(ulong clientId)
     {
+        if (players == null) return;
+
+        string savedName = PlayerPrefs.GetString("PlayerName", "Spieler");
+        string savedCar = PlayerPrefs.GetString("SelectedCar", "Aventador");
+
         players.Add(new PlayerData
         {
             clientId = clientId,
-            playerName = "Spieler",
-            isReady = false
+            playerName = savedName,
+            isReady = false,
+            selectedCar = savedCar
         });
     }
 
     void OnClientDisconnected(ulong clientId)
     {
+        if (players == null) return;
+
         for (int i = 0; i < players.Count; i++)
         {
             if (players[i].clientId == clientId)
@@ -65,41 +92,25 @@ public class LobbyPlayerManager : NetworkBehaviour
         CheckAllReady();
     }
 
-    [Rpc(SendTo.Server)]
-    public void SetSelectedCarServerRpc(string car, RpcParams rpcParams = default)
+    public void ResetReadyStates()
     {
-        ulong clientId = rpcParams.Receive.SenderClientId;
-        Debug.Log($"Server empfängt Auto '{car}' von Client {clientId}");
+        if (!IsServer || players == null) return;
 
         for (int i = 0; i < players.Count; i++)
         {
-            if (players[i].clientId == clientId)
-            {
-             PlayerData data = players[i];
-                data.selectedCar = car;
-                players[i] = data;
-                Debug.Log($"Auto gesetzt: {car} für Client {clientId}");
-                return;
-            }
+            PlayerData data = players[i];
+            data.isReady = false;
+            players[i] = data;
         }
-        Debug.LogWarning($"Client {clientId} nicht in der Liste gefunden!");
-    }
-
-    void CheckAllReady()
-    {
-    if (players.Count == 0) return;
-    foreach (PlayerData p in players)
-        if (!p.isReady) return;
-
-    Debug.Log("Alle bereit — Spiel wird gestartet!");
-    if (IsHost)
-        FindObjectsByType<GameStarter>(FindObjectsSortMode.None)[0]?.StartGame();
     }
 
     [Rpc(SendTo.Server)]
     public void SetPlayerNameServerRpc(string name, RpcParams rpcParams = default)
     {
+        if (players == null) return;
         ulong clientId = rpcParams.Receive.SenderClientId;
+        PlayerPrefs.SetString("PlayerName", name);
+
         for (int i = 0; i < players.Count; i++)
         {
             if (players[i].clientId == clientId)
@@ -113,9 +124,31 @@ public class LobbyPlayerManager : NetworkBehaviour
     }
 
     [Rpc(SendTo.Server)]
+    public void SetSelectedCarServerRpc(string car, RpcParams rpcParams = default)
+    {
+        if (players == null) return;
+        ulong clientId = rpcParams.Receive.SenderClientId;
+        PlayerPrefs.SetString("SelectedCar", car);
+
+        for (int i = 0; i < players.Count; i++)
+        {
+            if (players[i].clientId == clientId)
+            {
+                PlayerData data = players[i];
+                data.selectedCar = car;
+                players[i] = data;
+                return;
+            }
+        }
+        Debug.LogWarning($"Client {clientId} nicht in der Liste gefunden!");
+    }
+
+    [Rpc(SendTo.Server)]
     public void SetReadyServerRpc(bool ready, RpcParams rpcParams = default)
     {
+        if (players == null) return;
         ulong clientId = rpcParams.Receive.SenderClientId;
+
         for (int i = 0; i < players.Count; i++)
         {
             if (players[i].clientId == clientId)
@@ -128,14 +161,26 @@ public class LobbyPlayerManager : NetworkBehaviour
         }
     }
 
+    void CheckAllReady()
+    {
+        if (players == null || players.Count == 0) return;
+        foreach (PlayerData p in players)
+            if (!p.isReady) return;
 
-    
-    
+        Debug.Log("Alle bereit — Spiel wird gestartet!");
+        if (IsHost)
+            FindObjectsByType<GameStarter>(FindObjectsSortMode.None)[0]?.StartGame();
+    }
+
     public NetworkList<PlayerData> GetPlayers() => players;
 
     public override void OnDestroy()
     {
         players?.Clear();
+
+        if (Instance == this)
+            Instance = null;
+
         if (IsServer && NetworkManager.Singleton != null)
         {
             NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;

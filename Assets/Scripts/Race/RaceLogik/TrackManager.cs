@@ -114,7 +114,10 @@ public class TrackManager : NetworkBehaviour
     public void ReturnToLobby()
     {
         if (!IsHost) return;
-        ResetReadyStatusClientRpc();
+    
+        // Ready states zuruecksetzen, Auto und Name bleiben
+        LobbyPlayerManager.Instance?.ResetReadyStates();
+    
         NetworkManager.Singleton.SceneManager.LoadScene("Lobby2D", LoadSceneMode.Single);
     }
 

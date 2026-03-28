@@ -16,12 +16,20 @@ public class LobbyManager : MonoBehaviour
     {
         lobbyClient = GetComponent<LobbyClient>();
 
+        // Kurz warten bis NetworkManager State stabil ist
+        StartCoroutine(InitDelayed());
+    }
+
+    System.Collections.IEnumerator InitDelayed()
+    {
+        yield return null;
+        yield return null;
+
         if (NetworkManager.Singleton.IsHost)
         {
             createLobbyButton.SetActive(false);
             endHostButton.SetActive(true);
             lobbyClient.HideLobbyList();
-            ResetAllPlayersReady();
         }
         else if (NetworkManager.Singleton.IsClient)
         {

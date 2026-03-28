@@ -678,7 +678,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2385309592
+  GlobalObjectIdHash: 2601758001
   InScenePlacedSourceGlobalObjectIdHash: 2142974076
   DeferredDespawnTick: 0
   Ownership: 1
@@ -912,6 +912,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6630738264940556689, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6835421775050465758}
+    - targetCorrespondingSourceObject: {fileID: 6630738264940556689, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 503886953074412968}
   m_SourcePrefab: {fileID: 100100000, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
 --- !u!4 &223886195421360937 stripped
 Transform:
@@ -986,6 +989,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaceTimer
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &503886953074412968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5664145185787325754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: 746619e11d98dbf40870ad3fd6716168, type: 3}
+  m_NotificationBehavior: 2
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: 6d999b60-ca93-4131-8b4b-7340188112aa
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!146 &6866647654537875924 stripped
 WheelCollider:
   m_CorrespondingSourceObject: {fileID: 5608442728463945087, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
