@@ -44,16 +44,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 974d9c9de783dfc448747d1fa694cf60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarAudioController
-  ShowTopMostFoldoutHeaderGroup: 1
   engineAudioSource: {fileID: 3174179559243671493}
   collisionAudioSource: {fileID: 6811010537464664132}
-  idleClip: {fileID: 8300000, guid: 28266aba91e8ed6449c96471c44e13f7, type: 3}
-  accelerateClip: {fileID: 8300000, guid: 28266aba91e8ed6449c96471c44e13f7, type: 3}
+  idleClip: {fileID: 8300000, guid: a40d5d8aa1d677a4dad1f36ee028f4cf, type: 3}
+  accelerateClip: {fileID: 0}
   collisionClip: {fileID: 8300000, guid: 2b3c871993c605c44a5a0b56641dd32a, type: 3}
   minPitch: 0.8
-  maxPitch: 2.5
+  maxPitch: 8
   minVolume: 0.3
   maxVolume: 1
+  minImpactForce: 1
+  maxImpactForce: 20
 --- !u!1 &3463539481035545480
 GameObject:
   m_ObjectHideFlags: 0
@@ -543,9 +544,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 28266aba91e8ed6449c96471c44e13f7, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0
+  m_Resource: {fileID: 8300000, guid: a40d5d8aa1d677a4dad1f36ee028f4cf, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -735,8 +736,8 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 2b3c871993c605c44a5a0b56641dd32a, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0
+  m_PlayOnAwake: 0
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1013,10 +1014,22 @@ MonoBehaviour:
   m_ControlsChangedEvent:
     m_PersistentCalls:
       m_Calls: []
-  m_ActionEvents: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: c8bfb750-b17d-473b-8f8a-4513fcbdd7d0
+    m_ActionName: 'Player/Drive[/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 5429b1c2-775e-4324-9935-916c4aa2365d
+    m_ActionName: 'Player/Brake[/Keyboard/space]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: f062c495-ebd3-4bf2-be18-781dad345df0
+    m_ActionName: 'Player/HandBrake[/Keyboard/leftShift]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: 6d999b60-ca93-4131-8b4b-7340188112aa
+  m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!146 &6866647654537875924 stripped

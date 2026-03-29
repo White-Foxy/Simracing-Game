@@ -38,7 +38,11 @@ public class RaceUI : MonoBehaviour
             bool solo = NetworkManager.Singleton.ConnectedClientsIds.Count <= 1;
             returnToLobbyButton.gameObject.SetActive(solo);
             returnToLobbyButton.onClick.AddListener(() =>
-                FindObjectsByType<TrackManager>(FindObjectsSortMode.None)[0]?.ReturnToLobby());
+            {
+                TrackManager[] managers = FindObjectsByType<TrackManager>(FindObjectsSortMode.None);
+                if (managers.Length > 0)
+                    managers[0].ReturnToLobby();
+            });
         }
     }
 

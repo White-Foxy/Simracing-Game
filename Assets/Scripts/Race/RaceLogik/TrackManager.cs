@@ -114,10 +114,28 @@ public class TrackManager : NetworkBehaviour
     public void ReturnToLobby()
     {
         if (!IsHost) return;
-    
-        // Ready states zuruecksetzen, Auto und Name bleiben
+        StartCoroutine(ReturnToLobbyCoroutine());
+    }
+
+    private IEnumerator ReturnToLobbyCoroutine()
+    {
+        List<NetworkObject> toDestroy = new List<NetworkObject>();
+        foreach (var obj in FindObjectsByType<NetworkObject>(FindObjectsSortMode.None))
+        {
+            if (obj.GetComponent<NetworkManager>() != null) continue;
+            if (obj.IsSceneObject.HasValue && obj.IsSceneObject.Value) continue;
+            toDestroy.Add(obj);
+        }
+
+        foreach (var obj in toDestroy)
+        {
+            if (obj != null && obj.IsSpawned)
+                obj.Despawn(true);
+        }
+
+        yield return new WaitForSeconds(0.2f);
+
         LobbyPlayerManager.Instance?.ResetReadyStates();
-    
         NetworkManager.Singleton.SceneManager.LoadScene("Lobby2D", LoadSceneMode.Single);
     }
 

@@ -1072,8 +1072,8 @@ RectTransform:
   - {fileID: 900197316}
   - {fileID: 70529194}
   - {fileID: 1405479607}
-  - {fileID: 588029393}
   - {fileID: 1908024702}
+  - {fileID: 588029393}
   - {fileID: 67653018}
   - {fileID: 1949140303}
   m_Father: {fileID: 0}
