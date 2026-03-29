@@ -96,10 +96,32 @@ public class LobbyUI_Players : MonoBehaviour
 
         Debug.Log("Lokale Lobby gestartet auf 127.0.0.1:7777");
 
-        LobbyUI_Players.Instance?.OnJoinedLobby();
-
         isReady = true;
         readyButton.GetComponentInChildren<TMP_Text>().text = "Bereit";
+
+        // Alles in einem Coroutine damit Reihenfolge stimmt
+        StartCoroutine(SendDataThenReady());
+    }
+
+    System.Collections.IEnumerator SendDataThenReady()
+    {
+        yield return null;
+        yield return null;
+
+        // Zuerst Name und Auto senden
+        string name = nameInputField.text;
+        if (!string.IsNullOrEmpty(name))
+            LobbyPlayerManager.Instance?.SetPlayerNameServerRpc(name);
+
+        CarSelector[] selectors = FindObjectsByType<CarSelector>(FindObjectsSortMode.None);
+        string car = selectors.Length > 0 ? selectors[0].GetSelectedCar() : "Avendator";
+        LobbyPlayerManager.Instance?.SetSelectedCarServerRpc(car);
+
+        yield return null;
+        yield return null;
+        yield return null;
+
+        // Dann erst Ready senden
         LobbyPlayerManager.Instance?.SetReadyServerRpc(true);
     }
 

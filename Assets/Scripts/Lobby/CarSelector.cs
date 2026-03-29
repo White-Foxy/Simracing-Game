@@ -14,9 +14,9 @@ public class CarSelector : MonoBehaviour
     public GameObject carSelectPanel;
     public GameObject[] hideOnCarSelect;
 
-    string[] carNames = { "Aventador", "Drift Car", "Formula 1" };
+    string[] carNames = { "Avendator", "Drift Car", "Formula X Car" };
     int currentIndex = 0;
-    string confirmedCar = "Aventador";
+    string confirmedCar = "Avendator";
 
     List<GameObject> wasActive = new List<GameObject>();
 

@@ -47,14 +47,14 @@ public class PlayerSpawner : NetworkBehaviour
 
         foreach (ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
         {
-            string carName = "Aventador";
+            string carName = "Avendator";
 
             foreach (PlayerData p in LobbyPlayerManager.Instance.GetPlayers())
             {
                 if (p.clientId == clientId)
                 {
                     carName = p.selectedCar.ToString();
-                    if (string.IsNullOrEmpty(carName)) carName = "Aventador";
+                    if (string.IsNullOrEmpty(carName)) carName = "Avendator";
                     break;
                 }
             }

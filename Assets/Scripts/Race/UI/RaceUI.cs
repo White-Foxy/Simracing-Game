@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using Unity.Netcode;
 
 public class RaceUI : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class RaceUI : MonoBehaviour
     public Transform resultListContainer;
     public GameObject resultEntryPrefab;
     public Button lobbyButton;
+    public Button returnToLobbyButton;
 
     void Awake()
     {
@@ -30,6 +32,14 @@ public class RaceUI : MonoBehaviour
 
         if (lobbyButton != null)
             lobbyButton.onClick.AddListener(OnLobbyButtonClicked);
+
+        if (returnToLobbyButton != null)
+        {
+            bool solo = NetworkManager.Singleton.ConnectedClientsIds.Count <= 1;
+            returnToLobbyButton.gameObject.SetActive(solo);
+            returnToLobbyButton.onClick.AddListener(() =>
+                FindObjectsByType<TrackManager>(FindObjectsSortMode.None)[0]?.ReturnToLobby());
+        }
     }
 
     void OnLobbyButtonClicked()

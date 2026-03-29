@@ -640,7 +640,7 @@ GameObject:
   - component: {fileID: 8198473688852759001}
   - component: {fileID: 5546023640280023975}
   m_Layer: 0
-  m_Name: Aventador
+  m_Name: Avendator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
