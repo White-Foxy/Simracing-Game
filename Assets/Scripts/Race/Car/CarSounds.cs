@@ -6,11 +6,13 @@ public class CarAudioController : MonoBehaviour
     [Header("Audio Sources")]
     public AudioSource engineAudioSource;
     public AudioSource collisionAudioSource;
+    public AudioSource driftAudioSource;
 
     [Header("Audio Clips")]
     public AudioClip idleClip;
     public AudioClip accelerateClip;
     public AudioClip collisionClip;
+    public AudioClip driftClip;
 
     [Header("Engine Settings")]
     public float minPitch = 0.8f;
@@ -22,10 +24,14 @@ public class CarAudioController : MonoBehaviour
     public float minImpactForce = 3f;
     public float maxImpactForce = 20f;
 
+    [Header("Drift Settings")]
+    public float driftFadeSpeed = 3f;
+
     private Rigidbody rb;
     private bool isOwner = false;
     private bool usingAccelerateClip = false;
     private CollisionReporter reporter;
+    private DriftTrails driftTrails;
 
     void Start()
     {
@@ -36,7 +42,6 @@ public class CarAudioController : MonoBehaviour
     {
         yield return new WaitForSeconds(0.3f);
 
-        // NetworkObject vom Parent (Avendator) oder Sibling (Car) finden
         Unity.Netcode.NetworkObject netObj = GetComponentInParent<Unity.Netcode.NetworkObject>();
         if (netObj == null)
         {
@@ -50,10 +55,10 @@ public class CarAudioController : MonoBehaviour
         {
             if (engineAudioSource != null) engineAudioSource.enabled = false;
             if (collisionAudioSource != null) collisionAudioSource.enabled = false;
+            if (driftAudioSource != null) driftAudioSource.enabled = false;
             yield break;
         }
 
-        // Rigidbody über gemeinsamen Parent suchen (Car ist Sibling)
         rb = transform.parent.GetComponentInChildren<Rigidbody>();
         if (rb == null)
         {
@@ -71,11 +76,23 @@ public class CarAudioController : MonoBehaviour
             engineAudioSource.Play();
         }
 
-        // CollisionReporter auf Car-Objekt (mit Rigidbody) registrieren
+        // CollisionReporter auf Car-Objekt registrieren
         reporter = rb.gameObject.GetComponent<CollisionReporter>();
         if (reporter == null)
             reporter = rb.gameObject.AddComponent<CollisionReporter>();
         reporter.OnCollisionEnterEvent += HandleCollision;
+
+        // DriftTrails Referenz holen
+        driftTrails = transform.parent.GetComponentInChildren<DriftTrails>();
+
+        // Drift Sound vorbereiten
+        if (driftAudioSource != null && driftClip != null)
+        {
+            driftAudioSource.clip = driftClip;
+            driftAudioSource.loop = true;
+            driftAudioSource.volume = 0f;
+            driftAudioSource.Play();
+        }
 
         Debug.Log("[Audio] Erfolgreich initialisiert!");
     }
@@ -83,27 +100,24 @@ public class CarAudioController : MonoBehaviour
     void Update()
     {
         if (!isOwner || rb == null) return;
-        // Wenn Objekt deaktiviert wird, sofort stoppen
         if (!gameObject.activeInHierarchy) return;
-
 
         float currentSpeed = rb.linearVelocity.magnitude;
         float speedRatio = Mathf.Clamp01(currentSpeed / 44f);
 
-        // Input genauso wie AdvancedCarController
         Keyboard keyboard = Keyboard.current;
         bool isAccelerating = keyboard != null &&
             (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ||
              keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed);
 
         UpdateEngineSound(speedRatio, isAccelerating);
+        UpdateDriftSound();
     }
 
     void UpdateEngineSound(float speedRatio, bool isAccelerating)
     {
         if (engineAudioSource == null) return;
 
-        // Clip wechseln nur wenn nötig
         if (isAccelerating && accelerateClip != null && !usingAccelerateClip)
         {
             engineAudioSource.clip = accelerateClip;
@@ -119,9 +133,17 @@ public class CarAudioController : MonoBehaviour
             usingAccelerateClip = false;
         }
 
-        // Pitch und Volume immer aktualisieren
         engineAudioSource.pitch = Mathf.Lerp(minPitch, maxPitch, speedRatio);
         engineAudioSource.volume = Mathf.Lerp(minVolume, maxVolume, speedRatio);
+    }
+
+    void UpdateDriftSound()
+    {
+        if (driftAudioSource == null || driftTrails == null) return;
+
+        float targetVolume = driftTrails.IsDrifting ? driftTrails.DriftIntensity : 0f;
+        driftAudioSource.volume = Mathf.MoveTowards(
+            driftAudioSource.volume, targetVolume, Time.deltaTime * driftFadeSpeed);
     }
 
     void HandleCollision(Collision collision)
@@ -138,15 +160,8 @@ public class CarAudioController : MonoBehaviour
         }
     }
 
-    void OnDestroy()
-    {
-        if (reporter != null)
-            reporter.OnCollisionEnterEvent -= HandleCollision;
-    }
-
     void OnEnable()
     {
-        // Scene-Wechsel erkennen
         UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -165,10 +180,18 @@ public class CarAudioController : MonoBehaviour
         }
         if (collisionAudioSource != null)
             collisionAudioSource.Stop();
+        if (driftAudioSource != null)
+            driftAudioSource.Stop();
     }
 
     void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
     {
         StopAllSounds();
+    }
+
+    void OnDestroy()
+    {
+        if (reporter != null)
+            reporter.OnCollisionEnterEvent -= HandleCollision;
     }
 }
