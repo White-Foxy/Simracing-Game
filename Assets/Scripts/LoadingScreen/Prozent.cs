@@ -16,7 +16,7 @@ public class LoadingScreenPercent : MonoBehaviour
     IEnumerator ShowProgress()
     {
         float timer = 0f;
-        float duration = 2f; // Loading Screen Dauer
+        float duration = 10f; // Loading Screen Dauer
 
         while (timer < duration)
         {

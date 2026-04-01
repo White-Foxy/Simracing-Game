@@ -13,7 +13,7 @@ public class LoadingScreenManager : NetworkBehaviour
 
     IEnumerator LoadMap()
     {
-        yield return new WaitForSeconds(2f); // Loading Screen Zeit
+        yield return new WaitForSeconds(10f); // Loading Screen Zeit
 
         string map = PlayerPrefs.GetString("SelectedMap", "Forest");
         NetworkManager.Singleton.SceneManager.LoadScene(map, LoadSceneMode.Single);

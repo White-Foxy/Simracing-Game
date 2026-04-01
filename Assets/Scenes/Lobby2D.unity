@@ -2081,7 +2081,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 4.3950195, y: -21.976105}
+  m_AnchoredPosition: {x: 4.3950195, y: -21.976074}
   m_SizeDelta: {x: 278.35, y: 79.11}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &378658026
@@ -4276,6 +4276,9 @@ MonoBehaviour:
   LobbyTracks:
   - {fileID: 8300000, guid: 0139dde3ecb96364283c180e7a08656f, type: 3}
   - {fileID: 8300000, guid: 8029dbe98a3bef549923ade6f8b2b1d1, type: 3}
+  - {fileID: 8300000, guid: 313b7d2cb6614e046b719fb7159cd910, type: 3}
+  - {fileID: 8300000, guid: 29eeaa7a7e49b84458b7dd792a50f716, type: 3}
+  - {fileID: 8300000, guid: 720d81f11ed691d4e9e592f9c2c4c3a0, type: 3}
 --- !u!4 &1307384150
 Transform:
   m_ObjectHideFlags: 0
