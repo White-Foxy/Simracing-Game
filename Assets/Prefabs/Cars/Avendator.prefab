@@ -964,7 +964,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 803833266117724975, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.84
+      value: -1.86
       objectReference: {fileID: 0}
     - target: {fileID: 1262534110270500738, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1016,11 +1016,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3646563931621386594, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.901
+      value: -2.915
+      objectReference: {fileID: 0}
+    - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      propertyPath: slipLimit
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: steerSmoothTime
-      value: 0.05
+      value: 0.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      propertyPath: tractionControl
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: accelResponsiveness
@@ -1032,7 +1040,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: steerInputRampSpeed
-      value: 5
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: steerInputDecaySpeed
@@ -1040,11 +1048,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: maxSteerAngleLowSpeed
-      value: 10
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: maxSteerAngleHighSpeed
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6450342119063678392, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_LocalPosition.x
