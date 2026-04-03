@@ -33,7 +33,6 @@ public class TrackManager : NetworkBehaviour
 
         RaceResultManager.Instance?.AddResult(clientId, time);
 
-        // Nur dem fertigen Spieler EndPanel zeigen
         ShowEndPanelForClientRpc(clientId);
 
         if (finishedPlayerCount >= totalPlayerCount)
@@ -83,7 +82,10 @@ public class TrackManager : NetworkBehaviour
     private void ShowEndPanelForClientRpc(ulong clientId)
     {
         if (NetworkManager.Singleton.LocalClientId == clientId)
+        {
             RaceUI.Instance?.ShowEndPanelWithoutResults();
+            ApplyFinishStateToLocalCar();
+        }
     }
 
     [ClientRpc]
@@ -102,6 +104,7 @@ public class TrackManager : NetworkBehaviour
     private void RaceFinishedClientRpc()
     {
         RaceUI.Instance?.ShowEndPanel();
+        ApplyFinishStateToLocalCar();
     }
 
     [ClientRpc]
@@ -109,6 +112,34 @@ public class TrackManager : NetworkBehaviour
     {
         if (IsHost)
             RaceUI.Instance?.ShowLobbyButton();
+    }
+
+    private void ApplyFinishStateToLocalCar()
+    {
+        var playerObj = NetworkManager.Singleton.LocalClient?.PlayerObject;
+        if (playerObj == null) return;
+
+        // Steuerung blockieren
+        var controller = playerObj.GetComponent<AdvancedCarController>();
+        if (controller != null) controller.enabled = false;
+
+        // BoxCollider deaktivieren
+        var col = playerObj.GetComponent<BoxCollider>();
+        if (col != null) col.enabled = false;
+
+        // Halbtransparent machen
+        foreach (Renderer r in playerObj.GetComponentsInChildren<Renderer>())
+        {
+            foreach (Material mat in r.materials)
+            {
+                mat.SetFloat("_Surface", 1);
+                mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                mat.renderQueue = 3000;
+                Color c = mat.color;
+                c.a = 0.35f;
+                mat.color = c;
+            }
+        }
     }
 
     public void ReturnToLobby()

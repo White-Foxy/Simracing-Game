@@ -13,28 +13,37 @@ public class MapSelector : NetworkBehaviour
     public Color defaultColor = Color.white;
 
     private const string PrefKey = "LastSelectedMapIndex";
+    private bool _userHasSelected = false;
 
     void Start()
     {
-        forestButton.onClick.AddListener(() => SelectMap(0));
-        cityButton.onClick.AddListener(() => SelectMap(1));
+        forestButton.onClick.AddListener(() => OnUserSelectMap(0));
+        cityButton.onClick.AddListener(() => OnUserSelectMap(1));
+
+        // Gespeicherte Map sofort setzen bevor Netzwerk bereit ist
+        int savedIndex = PlayerPrefs.GetInt(PrefKey, 0);
+        if (MapManager.Instance != null)
+            MapManager.Instance.SelectMap(savedIndex);
+
         UpdateUI();
     }
 
     public override void OnNetworkSpawn()
     {
-        // Erst HIER laden – Netzwerk ist jetzt bereit
-        if (IsHost)
+        // Nur Host, nur wenn User noch nichts manuell geändert hat
+        if (IsHost && !_userHasSelected)
         {
             int savedIndex = PlayerPrefs.GetInt(PrefKey, 0);
             MapManager.Instance.SelectMap(savedIndex);
         }
+
         UpdateUI();
     }
 
-    void SelectMap(int index)
+    void OnUserSelectMap(int index)
     {
         if (MapManager.Instance == null || !MapManager.Instance.CanSelectMap()) return;
+        _userHasSelected = true;
         MapManager.Instance.SelectMap(index);
         PlayerPrefs.SetInt(PrefKey, index);
         PlayerPrefs.Save();
