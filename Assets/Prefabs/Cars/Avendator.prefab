@@ -964,7 +964,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 803833266117724975, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.86
+      value: -1.861
       objectReference: {fileID: 0}
     - target: {fileID: 1262534110270500738, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1016,7 +1016,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3646563931621386594, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.915
+      value: -2.914
       objectReference: {fileID: 0}
     - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: slipLimit

@@ -31,7 +31,7 @@ public class LobbyUI_Players : MonoBehaviour
 
         // Ready Button zuruecksetzen
         isReady = false;
-        readyButton.GetComponentInChildren<TMP_Text>().text = "Nicht bereit";
+        readyButton.GetComponentInChildren<TMP_Text>().text = "Not Ready";
 
         // Liste sofort aufbauen falls Spieler bereits vorhanden (z.B. nach Rückkehr)
         StartCoroutine(RefreshDelayed());
@@ -68,7 +68,7 @@ public class LobbyUI_Players : MonoBehaviour
             LobbyPlayerManager.Instance?.SetPlayerNameServerRpc(name);
 
         CarSelector[] selectors = FindObjectsByType<CarSelector>(FindObjectsSortMode.None);
-        string car = selectors.Length > 0 ? selectors[0].GetSelectedCar() : "Aventador";
+        string car = selectors.Length > 0 ? selectors[0].GetSelectedCar() : "Avendator";
         Debug.Log("Sende Auto: " + car);
         LobbyPlayerManager.Instance?.SetSelectedCarServerRpc(car);
     }
@@ -82,7 +82,7 @@ public class LobbyUI_Players : MonoBehaviour
         }
 
         isReady = !isReady;
-        readyButton.GetComponentInChildren<TMP_Text>().text = isReady ? "Bereit" : "Nicht bereit";
+        readyButton.GetComponentInChildren<TMP_Text>().text = isReady ? "Ready" : "Not Ready";
         LobbyPlayerManager.Instance?.SetReadyServerRpc(isReady);
     }
 
@@ -97,7 +97,7 @@ public class LobbyUI_Players : MonoBehaviour
         Debug.Log("Lokale Lobby gestartet auf 127.0.0.1:7777");
 
         isReady = true;
-        readyButton.GetComponentInChildren<TMP_Text>().text = "Bereit";
+        readyButton.GetComponentInChildren<TMP_Text>().text = "Ready";
 
         // Alles in einem Coroutine damit Reihenfolge stimmt
         StartCoroutine(SendDataThenReady());
@@ -142,7 +142,7 @@ public class LobbyUI_Players : MonoBehaviour
             if (texts.Length >= 2)
             {
                 texts[0].text = player.playerName.ToString();
-                texts[1].text = player.isReady ? "Bereit" : "Nicht bereit";
+                texts[1].text = player.isReady ? "Ready" : "Not Ready";
             }
         }
     }
@@ -152,7 +152,7 @@ public class LobbyUI_Players : MonoBehaviour
     {
         isReady = false;
         if (readyButton != null)
-            readyButton.GetComponentInChildren<TMP_Text>().text = "Nicht bereit";
+            readyButton.GetComponentInChildren<TMP_Text>().text = "Not Ready";
     }
 
     // Alles zuruecksetzen — wird beim manuellen Beenden der Lobby aufgerufen
@@ -160,7 +160,7 @@ public class LobbyUI_Players : MonoBehaviour
     {
         isReady = false;
         if (readyButton != null)
-            readyButton.GetComponentInChildren<TMP_Text>().text = "Nicht bereit";
+            readyButton.GetComponentInChildren<TMP_Text>().text = "Not Ready";
 
         if (playerListContainer != null)
             foreach (Transform child in playerListContainer)

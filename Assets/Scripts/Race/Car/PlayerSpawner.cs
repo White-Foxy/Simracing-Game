@@ -6,6 +6,7 @@ public class PlayerSpawner : NetworkBehaviour
 {
     public GameObject[] carPrefabs;
     public string[] carPrefabNames;
+    public float carScale = 1f;
 
     public override void OnNetworkSpawn()
     {
@@ -76,6 +77,7 @@ public class PlayerSpawner : NetworkBehaviour
             }
 
             GameObject car = Instantiate(prefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
+            car.transform.localScale = Vector3.one * carScale;
             car.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
 
             Debug.Log($"Gespawnt: {carName} für Client {clientId} auf SP{spawnIndex}");

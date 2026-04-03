@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1853725218483099524, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.885
+      value: -1.867
       objectReference: {fileID: 0}
     - target: {fileID: 1853725218483099524, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalPosition.y
@@ -70,7 +70,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2307313915929032137, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.9
+      value: -2.913
       objectReference: {fileID: 0}
     - target: {fileID: 2307313915929032137, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalPosition.y
@@ -90,7 +90,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3973664510111517025, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 3973664510111517025, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalRotation.w
@@ -178,7 +178,7 @@ PrefabInstance:
       objectReference: {fileID: -8849623128070449534, guid: 81e83db7ddb378c4fb6273af8636958f, type: 3}
     - target: {fileID: 6166387632553594417, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_Name
-      value: Formula 1 Variant
+      value: Formula X Car
       objectReference: {fileID: 0}
     - target: {fileID: 6378490966714233540, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

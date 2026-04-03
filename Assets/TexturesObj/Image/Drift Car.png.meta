@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 37b079283cee07846a6b289079a8b7e9
+guid: 0f024382479040e4482f71b35e6566f3
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -97,13 +97,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: DriftCar_Image
+      name: Drift Car_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1854
-        height: 896
+        width: 828
+        height: 621
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -112,8 +112,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b33d3f84d5b557d4aa89d26c76d5e942
-      internalID: -1994389321
+      spriteID: 4070d4f0cfb7a9a46af4897bd0505464
+      internalID: 1717760571
       vertices: []
       indices: 
       edges: []
@@ -122,7 +122,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: b9c79b71c4d0cac42b74cccbbb85ca68
+    spriteID: 414c384502270ba44823d9562196958f
     internalID: 0
     vertices: []
     indices: 
@@ -132,7 +132,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      DriftCar_Image: -1994389321
+      Drift Car_0: 1717760571
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

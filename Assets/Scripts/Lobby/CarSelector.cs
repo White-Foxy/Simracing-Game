@@ -91,7 +91,7 @@ public class CarSelector : MonoBehaviour
     void UpdateSelectedCarText()
     {
         if (selectedCarText != null)
-            selectedCarText.text = "Auto: " + confirmedCar;
+            selectedCarText.text = "Car: " + confirmedCar;
     }
 
     public string GetSelectedCar()

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 984cf5e2e187ec846ac834ff3379ca15
+guid: 66a8a73d7134d1c4ba4c83855d34b252
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -97,13 +97,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Aventador_Image
+      name: Avendator_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1854
-        height: 898
+        width: 826
+        height: 620
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -112,8 +112,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6deac19fba23404ca18adb6ca1b6137
-      internalID: 465283270
+      spriteID: 33dd2ae40528cf9489b2af530cb25603
+      internalID: -2104770073
       vertices: []
       indices: 
       edges: []
@@ -122,7 +122,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 23da25ecad9ab9a41988de46708ddb9d
+    spriteID: 0915461aa3d07ce4cac95de7e60a3d30
     internalID: 0
     vertices: []
     indices: 
@@ -132,7 +132,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Aventador_Image: 465283270
+      Avendator_0: -2104770073
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

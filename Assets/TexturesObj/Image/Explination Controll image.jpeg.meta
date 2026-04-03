@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 75f5f004e172f3543bbca7438892198c
+guid: 4a4be1b689c4200439e0b8abcd806c0e
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -97,13 +97,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Formula1_Image
+      name: Explination Controll image_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1853
-        height: 891
+        width: 1600
+        height: 1009
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -112,8 +112,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84f9cd3033df1154aa5c512a26a192ef
-      internalID: 947975059
+      spriteID: eccab65242510064c9f936d989490dd7
+      internalID: 461375654
       vertices: []
       indices: 
       edges: []
@@ -122,7 +122,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8162c5b99a9f73248b29417e6eee82e8
+    spriteID: 61a2692edc270d240af0e1f0f0beb99f
     internalID: 0
     vertices: []
     indices: 
@@ -132,7 +132,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Formula1_Image: 947975059
+      Explination Controll image_0: 461375654
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
