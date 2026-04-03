@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement;
 
 public class GameStarter : NetworkBehaviour
 {
-    public MapSelector mapSelector;
     public CarSelector carSelector;
 
     public void StartGame()
@@ -18,7 +17,7 @@ public class GameStarter : NetworkBehaviour
         string selectedCar = carSelector.GetSelectedCar();
         PlayerPrefs.SetString("SelectedCar", selectedCar);
 
-        string selectedMap = mapSelector.GetSelectedMap();
+        string selectedMap = MapManager.Instance.GetSelectedSceneName();
         StartGameServerRpc(selectedMap);
     }
 

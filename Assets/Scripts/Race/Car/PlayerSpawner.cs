@@ -4,9 +4,15 @@ using System.Collections;
 
 public class PlayerSpawner : NetworkBehaviour
 {
-    public GameObject[] carPrefabs;
-    public string[] carPrefabNames;
-    public float carScale = 1f;
+    [System.Serializable]
+    public class CarPrefabSet
+    {
+        public string carName;
+        public GameObject forestPrefab;
+        public GameObject cityPrefab;
+    }
+
+    public CarPrefabSet[] carPrefabs;
 
     public override void OnNetworkSpawn()
     {
@@ -44,6 +50,9 @@ public class PlayerSpawner : NetworkBehaviour
 
     void SpawnAllPlayers()
     {
+        bool isCity = MapManager.Instance != null &&
+                      MapManager.Instance.GetSelectedSceneName() == "City";
+
         int spawnIndex = 0;
 
         foreach (ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
@@ -68,7 +77,7 @@ public class PlayerSpawner : NetworkBehaviour
                 continue;
             }
 
-            GameObject prefab = GetCarPrefab(carName);
+            GameObject prefab = GetCarPrefab(carName, isCity);
             if (prefab == null)
             {
                 Debug.LogWarning("Prefab nicht gefunden: " + carName);
@@ -77,21 +86,22 @@ public class PlayerSpawner : NetworkBehaviour
             }
 
             GameObject car = Instantiate(prefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
-            car.transform.localScale = Vector3.one * carScale;
             car.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
 
-            Debug.Log($"Gespawnt: {carName} für Client {clientId} auf SP{spawnIndex}");
+            Debug.Log($"Gespawnt: {carName} ({(isCity ? "City" : "Forest")}) für Client {clientId} auf SP{spawnIndex}");
             spawnIndex++;
         }
     }
 
-    GameObject GetCarPrefab(string name)
+    GameObject GetCarPrefab(string name, bool isCity)
     {
-        for (int i = 0; i < carPrefabNames.Length; i++)
-            if (carPrefabNames[i] == name)
-                return carPrefabs[i];
+        foreach (CarPrefabSet set in carPrefabs)
+        {
+            if (set.carName == name)
+                return isCity ? set.cityPrefab : set.forestPrefab;
+        }
 
-        Debug.LogWarning("Fallback auf: " + carPrefabNames[0]);
-        return carPrefabs[0];
+        Debug.LogWarning("Fallback auf: " + carPrefabs[0].carName);
+        return isCity ? carPrefabs[0].cityPrefab : carPrefabs[0].forestPrefab;
     }
 }

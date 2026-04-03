@@ -1,58 +1,63 @@
 using UnityEngine;
+using UnityEngine.UI;
 using Unity.Netcode;
-using TMPro;
-using System.Collections.Generic;
 
 public class MapSelector : NetworkBehaviour
 {
-    public TMP_Dropdown mapDropdown;
+    [Header("Map Buttons")]
+    public Button forestButton;
+    public Button cityButton;
 
-    private NetworkVariable<int> selectedMap = new NetworkVariable<int>(
-        0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    [Header("Farben")]
+    public Color selectedColor = new Color(1f, 0.5f, 0f);
+    public Color defaultColor = Color.white;
 
-    string[] mapNames = { "Forest", "City" };
+    private const string PrefKey = "LastSelectedMapIndex";
 
-    void Awake()
+    void Start()
     {
-        // Awake statt Start damit es früher läuft
-        mapDropdown.ClearOptions();
-        var options = new List<TMP_Dropdown.OptionData>();
-        foreach (string name in mapNames)
-            options.Add(new TMP_Dropdown.OptionData(name));
-        mapDropdown.AddOptions(options);
-        mapDropdown.interactable = false;
-        mapDropdown.onValueChanged.AddListener(OnDropdownChanged);
-        Debug.Log("MapDropdown befüllt mit " + mapNames.Length + " Maps");
+        forestButton.onClick.AddListener(() => SelectMap(0));
+        cityButton.onClick.AddListener(() => SelectMap(1));
+        UpdateUI();
     }
 
     public override void OnNetworkSpawn()
     {
-        selectedMap.OnValueChanged += OnMapChanged;
-        mapDropdown.value = selectedMap.Value;
-        mapDropdown.interactable = IsHost;
-        mapDropdown.RefreshShownValue();
+        // Erst HIER laden – Netzwerk ist jetzt bereit
+        if (IsHost)
+        {
+            int savedIndex = PlayerPrefs.GetInt(PrefKey, 0);
+            MapManager.Instance.SelectMap(savedIndex);
+        }
+        UpdateUI();
     }
 
-    void OnDropdownChanged(int index)
+    void SelectMap(int index)
     {
-        if (IsSpawned && IsHost)
-            SetMapServerRpc(index);
+        if (MapManager.Instance == null || !MapManager.Instance.CanSelectMap()) return;
+        MapManager.Instance.SelectMap(index);
+        PlayerPrefs.SetInt(PrefKey, index);
+        PlayerPrefs.Save();
+        UpdateUI();
     }
 
-    [ServerRpc]
-    void SetMapServerRpc(int index)
+    void UpdateUI()
     {
-        selectedMap.Value = index;
+        if (MapManager.Instance == null) return;
+
+        bool canSelect = MapManager.Instance.CanSelectMap();
+        int selected = MapManager.Instance.GetSelectedIndex();
+
+        forestButton.interactable = canSelect;
+        cityButton.interactable = canSelect;
+
+        forestButton.GetComponent<Image>().color = (selected == 0) ? selectedColor : defaultColor;
+        cityButton.GetComponent<Image>().color = (selected == 1) ? selectedColor : defaultColor;
     }
 
-    void OnMapChanged(int oldVal, int newVal)
+    void Update()
     {
-        mapDropdown.value = newVal;
-        mapDropdown.RefreshShownValue();
-    }
-
-    public string GetSelectedMap()
-    {
-        return mapNames[selectedMap.Value];
+        if (IsSpawned && !IsHost)
+            UpdateUI();
     }
 }
