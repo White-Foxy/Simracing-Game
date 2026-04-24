@@ -24,23 +24,25 @@ public class LobbyUI_Players : MonoBehaviour
         nameInputField.onEndEdit.AddListener(OnNameChanged);
         readyButton.onClick.AddListener(ToggleReady);
 
-        // Gespeicherten Namen laden
         string savedName = PlayerPrefs.GetString("PlayerName", "");
         if (!string.IsNullOrEmpty(savedName))
             nameInputField.text = savedName;
 
-        // Ready Button zuruecksetzen
         isReady = false;
         readyButton.GetComponentInChildren<TMP_Text>().text = "Not Ready";
 
-        // Liste sofort aufbauen falls Spieler bereits vorhanden (z.B. nach Rückkehr)
-        StartCoroutine(RefreshDelayed());
+        StartCoroutine(ResetReadyOnReturn());
     }
 
-    System.Collections.IEnumerator RefreshDelayed()
+    private System.Collections.IEnumerator ResetReadyOnReturn()
     {
-        yield return null;
-        yield return null;
+        // Warten bis NGO vollständig stabil ist nach Scene-Reload
+        yield return new WaitUntil(() => 
+            NetworkManager.Singleton != null && 
+            NetworkManager.Singleton.IsListening &&
+            LobbyPlayerManager.Instance != null);
+
+        LobbyPlayerManager.Instance.SetReadyServerRpc(false);
         UpdatePlayerList();
     }
 
@@ -69,7 +71,6 @@ public class LobbyUI_Players : MonoBehaviour
 
         CarSelector[] selectors = FindObjectsByType<CarSelector>(FindObjectsSortMode.None);
         string car = selectors.Length > 0 ? selectors[0].GetSelectedCar() : "Avendator";
-        Debug.Log("Sende Auto: " + car);
         LobbyPlayerManager.Instance?.SetSelectedCarServerRpc(car);
     }
 
@@ -94,12 +95,9 @@ public class LobbyUI_Players : MonoBehaviour
         transport.SetConnectionData("127.0.0.1", 7777);
         NetworkManager.Singleton.StartHost();
 
-        Debug.Log("Lokale Lobby gestartet auf 127.0.0.1:7777");
-
         isReady = true;
         readyButton.GetComponentInChildren<TMP_Text>().text = "Ready";
 
-        // Alles in einem Coroutine damit Reihenfolge stimmt
         StartCoroutine(SendDataThenReady());
     }
 
@@ -108,7 +106,6 @@ public class LobbyUI_Players : MonoBehaviour
         yield return null;
         yield return null;
 
-        // Zuerst Name und Auto senden
         string name = nameInputField.text;
         if (!string.IsNullOrEmpty(name))
             LobbyPlayerManager.Instance?.SetPlayerNameServerRpc(name);
@@ -121,7 +118,6 @@ public class LobbyUI_Players : MonoBehaviour
         yield return null;
         yield return null;
 
-        // Dann erst Ready senden
         LobbyPlayerManager.Instance?.SetReadyServerRpc(true);
     }
 
@@ -147,15 +143,16 @@ public class LobbyUI_Players : MonoBehaviour
         }
     }
 
-    // Nur Ready-Status zuruecksetzen — wird nach Rennende aufgerufen
     public void ResetReadyOnly()
     {
         isReady = false;
         if (readyButton != null)
             readyButton.GetComponentInChildren<TMP_Text>().text = "Not Ready";
+
+        if (NetworkManager.Singleton.IsConnectedClient)
+            LobbyPlayerManager.Instance?.SetReadyServerRpc(false);
     }
 
-    // Alles zuruecksetzen — wird beim manuellen Beenden der Lobby aufgerufen
     public void ResetReady()
     {
         isReady = false;

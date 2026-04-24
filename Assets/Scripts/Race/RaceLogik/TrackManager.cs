@@ -144,8 +144,24 @@ public class TrackManager : NetworkBehaviour
 
     public void ReturnToLobby()
     {
-        if (!IsHost) return;
-        StartCoroutine(ReturnToLobbyCoroutine());
+        // NetworkManager.Singleton.IsHost ist zuverlässiger als IsHost auf dem NetworkBehaviour
+        if (!NetworkManager.Singleton.IsHost) return;
+
+        bool isSolo = NetworkManager.Singleton.ConnectedClientsIds.Count <= 1;
+        if (isSolo)
+            StartCoroutine(ReturnToLobbySolo());
+        else
+            StartCoroutine(ReturnToLobbyCoroutine());
+    }
+
+    private IEnumerator ReturnToLobbySolo()
+    {
+        // Ready States serverseitig zurücksetzen
+        LobbyPlayerManager.Instance?.ResetReadyStates();
+    
+        yield return new WaitForSeconds(0.1f); // sicherstellen dass Reset durch ist
+    
+        NetworkManager.Singleton.SceneManager.LoadScene("Lobby2D", LoadSceneMode.Single);
     }
 
     private IEnumerator ReturnToLobbyCoroutine()

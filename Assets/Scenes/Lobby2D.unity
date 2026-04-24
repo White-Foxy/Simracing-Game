@@ -908,6 +908,10 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   forestButton: {fileID: 542162567}
   cityButton: {fileID: 1264558365}
+  backgroundImage: {fileID: 78973340}
+  mapBackgrounds:
+  - {fileID: 2800000, guid: dd459bc72c75a224faf1c953a096985c, type: 3}
+  - {fileID: 2800000, guid: c55edd5f95d49cd47bf53dc1550c598f, type: 3}
   selectedColor: {r: 1, g: 0.5, b: 0, a: 1}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!4 &147536918
@@ -1008,6 +1012,11 @@ MonoBehaviour:
     sceneName: Forest
   - displayName: City
     sceneName: City
+  _selectedIndex:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
 --- !u!1 &154918947
 GameObject:
   m_ObjectHideFlags: 0
@@ -2163,7 +2172,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 4.3950195, y: -21.976105}
+  m_AnchoredPosition: {x: 4.3950195, y: -21.976074}
   m_SizeDelta: {x: 278.35, y: 79.11}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &378658026

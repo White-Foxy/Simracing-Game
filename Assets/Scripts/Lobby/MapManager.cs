@@ -15,7 +15,7 @@ public class MapManager : NetworkBehaviour
 
     public MapOption[] maps;
 
-    private NetworkVariable<int> _selectedIndex = new NetworkVariable<int>(
+    public NetworkVariable<int> _selectedIndex = new NetworkVariable<int>(
         0,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server
@@ -44,6 +44,10 @@ public class MapManager : NetworkBehaviour
     {
         if (!CanSelectMap()) return;
         if (index < 0 || index >= maps.Length) return;
+
+        // Immer in PlayerPrefs sichern als Backup
+        PlayerPrefs.SetInt("LastSelectedMapIndex", index);
+        PlayerPrefs.Save();
 
         if (IsNetworked && IsServer)
             _selectedIndex.Value = index;

@@ -17,7 +17,11 @@ public class GameStarter : NetworkBehaviour
         string selectedCar = carSelector.GetSelectedCar();
         PlayerPrefs.SetString("SelectedCar", selectedCar);
 
-        string selectedMap = MapManager.Instance.GetSelectedSceneName();
+        // Direkt aus PlayerPrefs lesen – zuverlässiger als NetworkVariable
+        int mapIndex = PlayerPrefs.GetInt("LastSelectedMapIndex", 0);
+        string selectedMap = MapManager.Instance.maps[mapIndex].sceneName;
+
+        Debug.Log($"Starte mit Map: {selectedMap} (Index {mapIndex})");
         StartGameServerRpc(selectedMap);
     }
 

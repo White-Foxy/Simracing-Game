@@ -97,11 +97,12 @@ public class PlayerSpawner : NetworkBehaviour
     {
         foreach (CarPrefabSet set in carPrefabs)
         {
+            Debug.Log($"Vergleiche: '{set.carName}' mit '{name}' → {set.carName == name}");
             if (set.carName == name)
                 return isCity ? set.cityPrefab : set.forestPrefab;
         }
 
-        Debug.LogWarning("Fallback auf: " + carPrefabs[0].carName);
+        Debug.LogWarning($"Fallback! '{name}' nicht gefunden. Verfügbar: {string.Join(", ", System.Array.ConvertAll(carPrefabs, c => c.carName))}");
         return isCity ? carPrefabs[0].cityPrefab : carPrefabs[0].forestPrefab;
     }
 }

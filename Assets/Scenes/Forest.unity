@@ -704,13 +704,13 @@ MonoBehaviour:
   carPrefabs:
   - carName: Avendator
     forestPrefab: {fileID: 6166387632553594417, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
-    cityPrefab: {fileID: 0}
+    cityPrefab: {fileID: 6166387632553594417, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
   - carName: Drift Car
     forestPrefab: {fileID: 8318380564767615303, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
-    cityPrefab: {fileID: 0}
-  - carName: FormulaX Car
+    cityPrefab: {fileID: 8318380564767615303, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
+  - carName: Formula X Car
     forestPrefab: {fileID: 6204553703803572816, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
-    cityPrefab: {fileID: 0}
+    cityPrefab: {fileID: 6204553703803572816, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
 --- !u!4 &423197110
 Transform:
   m_ObjectHideFlags: 0

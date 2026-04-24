@@ -22,6 +22,12 @@ public class CarSelector : MonoBehaviour
 
     void Start()
     {
+        confirmedCar = PlayerPrefs.GetString("SelectedCar", "Avendator");
+    
+        // currentIndex auf gespeichertes Auto setzen
+        for (int i = 0; i < carNames.Length; i++)
+            if (carNames[i] == confirmedCar) { currentIndex = i; break; }
+
         UpdateDisplay();
         UpdateSelectedCarText();
     }
@@ -66,11 +72,12 @@ public class CarSelector : MonoBehaviour
     public void SelectCar()
     {
         confirmedCar = carNames[currentIndex];
+        PlayerPrefs.SetString("SelectedCar", confirmedCar);
+        PlayerPrefs.Save();
         Debug.Log("Auto gewählt: " + confirmedCar);
         UpdateSelectedCarText();
         CloseCarSelect();
 
-        // Sofort ans Netzwerk senden wenn bereits in Lobby
         if (LobbyPlayerManager.Instance != null && NetworkManager.Singleton.IsConnectedClient)
         {
             LobbyPlayerManager.Instance.SetSelectedCarServerRpc(confirmedCar);
