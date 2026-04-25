@@ -8,16 +8,21 @@ public class GameStarter : NetworkBehaviour
 
     public void StartGame()
     {
-        if (!IsHost)
+        if (!IsHost) return;
+
+        // Automatisch finden falls Referenz verloren
+        if (carSelector == null)
+            carSelector = FindObjectsByType<CarSelector>(FindObjectsSortMode.None)[0];
+
+        if (carSelector == null)
         {
-            Debug.LogWarning("Nur der Host kann das Spiel starten!");
+            Debug.LogError("CarSelector nicht gefunden!");
             return;
         }
 
         string selectedCar = carSelector.GetSelectedCar();
         PlayerPrefs.SetString("SelectedCar", selectedCar);
 
-        // Direkt aus PlayerPrefs lesen – zuverlässiger als NetworkVariable
         int mapIndex = PlayerPrefs.GetInt("LastSelectedMapIndex", 0);
         string selectedMap = MapManager.Instance.maps[mapIndex].sceneName;
 

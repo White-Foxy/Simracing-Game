@@ -931,7 +931,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStarter
   ShowTopMostFoldoutHeaderGroup: 1
-  carSelector: {fileID: 0}
+  carSelector: {fileID: 1987987985}
 --- !u!114 &147536923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6155,7 +6155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyUI_Players
   nameInputField: {fileID: 1323869139}
   playerListContainer: {fileID: 142379972}
-  playerEntryPrefab: {fileID: 1460359483}
+  playerEntryPrefab: {fileID: 8706004574591137743, guid: c66847acbcc0ed440bed62da3425f63c, type: 3}
   readyButton: {fileID: 191064804}
 --- !u!4 &1987987984
 Transform:
