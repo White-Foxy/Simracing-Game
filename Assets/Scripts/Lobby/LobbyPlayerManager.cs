@@ -1,6 +1,7 @@
 using UnityEngine;
 using Unity.Netcode;
 using Unity.Collections;
+using System.Collections;
 
 public class LobbyPlayerManager : NetworkBehaviour
 {
@@ -36,6 +37,9 @@ public class LobbyPlayerManager : NetworkBehaviour
             players.Clear();
             NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
             NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
+
+            // Bereits verbundene Clients manuell hinzufügen (nach Scene-Reload)
+            StartCoroutine(AddConnectedPlayersDelayed());
         }
     }
 
@@ -56,12 +60,17 @@ public class LobbyPlayerManager : NetworkBehaviour
         }
     }
 
+    // Verhindert Duplikate
     void OnClientConnected(ulong clientId)
     {
         if (players == null) return;
 
+        // Bereits in Liste? Überspringen
+        foreach (PlayerData p in players)
+            if (p.clientId == clientId) return;
+
         string savedName = PlayerPrefs.GetString("PlayerName", "Spieler");
-        string savedCar = PlayerPrefs.GetString("SelectedCar", "Aventador");
+        string savedCar = PlayerPrefs.GetString("SelectedCar", "Avendator");
 
         players.Add(new PlayerData
         {
@@ -70,6 +79,20 @@ public class LobbyPlayerManager : NetworkBehaviour
             isReady = false,
             selectedCar = savedCar
         });
+    }
+
+
+    // bereits verbundene Clients nach Scene-Reload eintragen
+    private IEnumerator AddConnectedPlayersDelayed()
+    {
+        yield return null;
+
+        Debug.Log($"[LobbyPlayerManager] ConnectedClients: {NetworkManager.Singleton.ConnectedClientsIds.Count}, Players: {players.Count}");
+
+        foreach (ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
+            OnClientConnected(clientId);
+
+        Debug.Log($"[LobbyPlayerManager] Nach Add – Players: {players.Count}");
     }
 
     void OnClientDisconnected(ulong clientId)

@@ -17,10 +17,20 @@ public class LobbyUI_Players : MonoBehaviour
     void Awake()
     {
         Instance = this;
+
+        if (nameInputField == null)
+            nameInputField = GameObject.Find("NameInputField")?.GetComponent<TMP_InputField>();
+        if (readyButton == null)
+            readyButton = GameObject.Find("Button Bereit")?.GetComponent<Button>();
+        if (playerListContainer == null)
+            playerListContainer = GameObject.Find("PlayerListContainer")?.transform;
     }
 
     void Start()
     {
+        Debug.Log($"[LobbyUI] Start – IsListening={NetworkManager.Singleton.IsListening}, IsConnectedClient={NetworkManager.Singleton.IsConnectedClient}, IsHost={NetworkManager.Singleton.IsHost}");
+        Debug.Log($"[LobbyUI] readyButton={readyButton}, nameInputField={nameInputField}");
+
         nameInputField.onEndEdit.AddListener(OnNameChanged);
         readyButton.onClick.AddListener(ToggleReady);
 
@@ -36,13 +46,26 @@ public class LobbyUI_Players : MonoBehaviour
 
     private System.Collections.IEnumerator ResetReadyOnReturn()
     {
-        // Warten bis NGO vollständig stabil ist nach Scene-Reload
-        yield return new WaitUntil(() => 
-            NetworkManager.Singleton != null && 
+        yield return new WaitUntil(() =>
+            NetworkManager.Singleton != null &&
             NetworkManager.Singleton.IsListening &&
             LobbyPlayerManager.Instance != null);
 
+        // Einen extra Frame warten damit AddConnectedPlayersDelayed fertig ist
+        yield return null;
+        yield return null;
+
         LobbyPlayerManager.Instance.SetReadyServerRpc(false);
+
+        // Name und Auto neu senden nach Rückkehr
+        string name = nameInputField.text;
+        if (!string.IsNullOrEmpty(name))
+            LobbyPlayerManager.Instance.SetPlayerNameServerRpc(name);
+
+        CarSelector[] selectors = FindObjectsByType<CarSelector>(FindObjectsSortMode.None);
+        string car = selectors.Length > 0 ? selectors[0].GetSelectedCar() : "Avendator";
+        LobbyPlayerManager.Instance.SetSelectedCarServerRpc(car);
+
         UpdatePlayerList();
     }
 
@@ -76,6 +99,8 @@ public class LobbyUI_Players : MonoBehaviour
 
     void ToggleReady()
     {
+        Debug.Log($"[ToggleReady] IsConnectedClient={NetworkManager.Singleton.IsConnectedClient}");
+        
         if (!NetworkManager.Singleton.IsConnectedClient)
         {
             StartLocalLobby();

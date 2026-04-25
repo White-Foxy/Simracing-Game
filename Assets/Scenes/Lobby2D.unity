@@ -326,7 +326,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 147536921}
+      - m_Target: {fileID: 1987987985}
         m_TargetAssemblyTypeName: CarSelector, Assembly-CSharp
         m_MethodName: CloseCarSelect
         m_Mode: 1
@@ -596,7 +596,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 147536921}
+      - m_Target: {fileID: 1987987985}
         m_TargetAssemblyTypeName: CarSelector, Assembly-CSharp
         m_MethodName: NextCar
         m_Mode: 1
@@ -855,11 +855,8 @@ GameObject:
   m_Component:
   - component: {fileID: 147536918}
   - component: {fileID: 147536916}
-  - component: {fileID: 147536917}
-  - component: {fileID: 147536921}
   - component: {fileID: 147536920}
   - component: {fileID: 147536919}
-  - component: {fileID: 147536922}
   - component: {fileID: 147536923}
   m_Layer: 0
   m_Name: LobbySetup
@@ -893,27 +890,6 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &147536917
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147536915}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52ee2e03c5320f8438df000395e9b6ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MapSelector
-  ShowTopMostFoldoutHeaderGroup: 1
-  forestButton: {fileID: 542162567}
-  cityButton: {fileID: 1264558365}
-  backgroundImage: {fileID: 78973340}
-  mapBackgrounds:
-  - {fileID: 2800000, guid: dd459bc72c75a224faf1c953a096985c, type: 3}
-  - {fileID: 2800000, guid: c55edd5f95d49cd47bf53dc1550c598f, type: 3}
-  selectedColor: {r: 1, g: 0.5, b: 0, a: 1}
-  defaultColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!4 &147536918
 Transform:
   m_ObjectHideFlags: 0
@@ -955,45 +931,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStarter
   ShowTopMostFoldoutHeaderGroup: 1
-  carSelector: {fileID: 147536921}
---- !u!114 &147536921
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147536915}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2bd53898e4531f45968f86afc183fb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSelector
-  carNameText: {fileID: 793927908}
-  selectedCarText: {fileID: 1174924308}
-  carImage: {fileID: 1810711590}
-  carSprites:
-  - {fileID: -2104770073, guid: 66a8a73d7134d1c4ba4c83855d34b252, type: 3}
-  - {fileID: 1717760571, guid: 0f024382479040e4482f71b35e6566f3, type: 3}
-  - {fileID: -1360464245, guid: 2801fbc0029eaad4ba98f151ca36dbca, type: 3}
-  carSelectPanel: {fileID: 870106848}
-  hideOnCarSelect:
-  - {fileID: 1909555255}
---- !u!114 &147536922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147536915}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 667d650c72c003d47a1c3dfb5a5d67b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LobbyUI_Players
-  nameInputField: {fileID: 1323869139}
-  playerListContainer: {fileID: 142379972}
-  playerEntryPrefab: {fileID: 8706004574591137743, guid: c66847acbcc0ed440bed62da3425f63c, type: 3}
-  readyButton: {fileID: 191064804}
+  carSelector: {fileID: 0}
 --- !u!114 &147536923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1100,7 +1038,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 147536921}
+      - m_Target: {fileID: 1987987985}
         m_TargetAssemblyTypeName: CarSelector, Assembly-CSharp
         m_MethodName: SelectCar
         m_Mode: 1
@@ -1112,7 +1050,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 147536921}
+      - m_Target: {fileID: 1987987985}
         m_TargetAssemblyTypeName: CarSelector, Assembly-CSharp
         m_MethodName: CloseCarSelect
         m_Mode: 1
@@ -1945,7 +1883,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 147536921}
+      - m_Target: {fileID: 1987987985}
         m_TargetAssemblyTypeName: CarSelector, Assembly-CSharp
         m_MethodName: PreviousCar
         m_Mode: 1
@@ -2172,7 +2110,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 4.3950195, y: -21.976074}
+  m_AnchoredPosition: {x: 4.3950195, y: -21.97586}
   m_SizeDelta: {x: 278.35, y: 79.11}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &378658026
@@ -3411,7 +3349,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 42.731087, y: -387}
+  m_AnchoredPosition: {x: 42.730957, y: -386.99994}
   m_SizeDelta: {x: -1535.2776, y: -897.2025}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &888309015
@@ -5891,7 +5829,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 147536921}
+      - m_Target: {fileID: 1987987985}
         m_TargetAssemblyTypeName: CarSelector, Assembly-CSharp
         m_MethodName: OpenCarSelect
         m_Mode: 1
@@ -6184,6 +6122,97 @@ MonoBehaviour:
     OldPrefabList: []
   RunInBackground: 1
   LogLevel: 1
+--- !u!1 &1987987982
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1987987984}
+  - component: {fileID: 1987987983}
+  - component: {fileID: 1987987986}
+  - component: {fileID: 1987987985}
+  m_Layer: 0
+  m_Name: UI/Map/Car selector Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1987987983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987987982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667d650c72c003d47a1c3dfb5a5d67b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LobbyUI_Players
+  nameInputField: {fileID: 1323869139}
+  playerListContainer: {fileID: 142379972}
+  playerEntryPrefab: {fileID: 1460359483}
+  readyButton: {fileID: 191064804}
+--- !u!4 &1987987984
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987987982}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 522.92084, y: 212.56903, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1987987985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987987982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2bd53898e4531f45968f86afc183fb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarSelector
+  carNameText: {fileID: 793927908}
+  selectedCarText: {fileID: 1174924308}
+  carImage: {fileID: 1810711590}
+  carSprites:
+  - {fileID: -2104770073, guid: 66a8a73d7134d1c4ba4c83855d34b252, type: 3}
+  - {fileID: 1717760571, guid: 0f024382479040e4482f71b35e6566f3, type: 3}
+  - {fileID: -1360464245, guid: 2801fbc0029eaad4ba98f151ca36dbca, type: 3}
+  carSelectPanel: {fileID: 870106848}
+  hideOnCarSelect: []
+--- !u!114 &1987987986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987987982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52ee2e03c5320f8438df000395e9b6ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapSelector
+  forestButton: {fileID: 542162567}
+  cityButton: {fileID: 1264558365}
+  backgroundImage: {fileID: 78973340}
+  mapBackgrounds:
+  - {fileID: 2800000, guid: dd459bc72c75a224faf1c953a096985c, type: 3}
+  - {fileID: 2800000, guid: c55edd5f95d49cd47bf53dc1550c598f, type: 3}
+  selectedColor: {r: 1, g: 0.5, b: 0, a: 1}
+  defaultColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &2068088886
 GameObject:
   m_ObjectHideFlags: 0
@@ -6733,6 +6762,7 @@ SceneRoots:
   - {fileID: 888193394}
   - {fileID: 396946755}
   - {fileID: 1961450955}
+  - {fileID: 1987987984}
   - {fileID: 147536918}
   - {fileID: 1307384150}
   - {fileID: 323916740}
