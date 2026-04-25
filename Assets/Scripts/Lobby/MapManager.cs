@@ -21,7 +21,14 @@ public class MapManager : NetworkBehaviour
         NetworkVariableWritePermission.Server
     );
 
+    public NetworkVariable<int> SelectedLaps = new NetworkVariable<int>(
+        3,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
     private int _offlineIndex = 0;
+    private int _offlineLaps = 3; // ← Fallback wie bei Map
 
     void Awake()
     {
@@ -30,22 +37,30 @@ public class MapManager : NetworkBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    bool IsNetworked => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
-
-    // Gibt zurück ob der lokale Spieler die Map wechseln darf
-    public bool CanSelectMap()
+    public override void OnNetworkSpawn()
     {
-        if (!IsNetworked) return true; // Offline / Solo → immer erlaubt
-        return IsHost;                 // Online → nur Host
+        // _offlineLaps in NetworkVariable übertragen wenn Host startet
+        if (IsServer)
+        {
+            SelectedLaps.Value = _offlineLaps;
+            _selectedIndex.Value = _offlineIndex;
+        }
+    
     }
 
-    // Von UI-Buttons aufrufen mit dem Index der Map
+    bool IsNetworked => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+
+    public bool CanSelectMap()
+    {
+        if (!IsNetworked) return true;
+        return IsHost;
+    }
+
     public void SelectMap(int index)
     {
         if (!CanSelectMap()) return;
         if (index < 0 || index >= maps.Length) return;
 
-        // Immer in PlayerPrefs sichern als Backup
         PlayerPrefs.SetInt("LastSelectedMapIndex", index);
         PlayerPrefs.Save();
 
@@ -55,11 +70,22 @@ public class MapManager : NetworkBehaviour
             _offlineIndex = index;
     }
 
+    public void SetLaps(int laps)
+    {
+        if (!CanSelectMap()) return;
+        laps = Mathf.Clamp(laps, 1, 20);
+
+        if (IsNetworked && IsServer && IsSpawned)
+            SelectedLaps.Value = laps;
+        else
+            _offlineLaps = laps; // ← kein NetworkVariable schreiben offline
+    }
+
     public int GetSelectedIndex() => IsNetworked ? _selectedIndex.Value : _offlineIndex;
+    public int GetSelectedLaps() => (IsNetworked && IsSpawned) ? SelectedLaps.Value : _offlineLaps;
     public string GetSelectedDisplayName() => maps[GetSelectedIndex()].displayName;
     public string GetSelectedSceneName() => maps[GetSelectedIndex()].sceneName;
 
-    // Vom Host aufrufen wenn das Rennen startet
     public void LoadSelectedMap()
     {
         if (IsNetworked)
@@ -72,24 +98,4 @@ public class MapManager : NetworkBehaviour
             SceneManager.LoadScene(GetSelectedSceneName());
         }
     }
-
-    public NetworkVariable<int> SelectedLaps = new NetworkVariable<int>(
-        3,
-        NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Server
-    );
-
-    public void SetLaps(int laps)
-    {
-        if (!CanSelectMap()) return;
-        laps = Mathf.Clamp(laps, 1, 20);
-    
-        if (IsNetworked && IsServer && IsSpawned)
-            SelectedLaps.Value = laps;
-        else if (!IsNetworked)
-            SelectedLaps.Value = laps;
-    }
-
-    public int GetSelectedLaps() => SelectedLaps.Value;
-
 }

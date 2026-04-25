@@ -21,8 +21,7 @@ public class TrackManager : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
-            totalPlayerCount = NetworkManager.Singleton.ConnectedClientsIds.Count;
-
+        totalPlayerCount = NetworkManager.Singleton.ConnectedClientsIds.Count;
         if (MapManager.Instance != null)
             totalLaps = MapManager.Instance.GetSelectedLaps();
     }
@@ -159,11 +158,24 @@ public class TrackManager : NetworkBehaviour
 
     private IEnumerator ReturnToLobbySolo()
     {
-        // Ready States serverseitig zurücksetzen
+        // Player NetworkObjects despawnen wie im Multiplayer
+        List<NetworkObject> toDestroy = new List<NetworkObject>();
+        foreach (var obj in FindObjectsByType<NetworkObject>(FindObjectsSortMode.None))
+        {
+            if (obj.GetComponent<NetworkManager>() != null) continue;
+            if (obj.IsSceneObject.HasValue && obj.IsSceneObject.Value) continue;
+            toDestroy.Add(obj);
+        }
+
+        foreach (var obj in toDestroy)
+        {
+            if (obj != null && obj.IsSpawned)
+                obj.Despawn(true);
+        }
+
+        yield return new WaitForSeconds(0.1f);
+
         LobbyPlayerManager.Instance?.ResetReadyStates();
-    
-        yield return new WaitForSeconds(0.1f); // sicherstellen dass Reset durch ist
-    
         NetworkManager.Singleton.SceneManager.LoadScene("Lobby2D", LoadSceneMode.Single);
     }
 

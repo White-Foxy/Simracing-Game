@@ -11,6 +11,10 @@ public class RaceTimerUI : MonoBehaviour
 
     void Update()
     {
+        // Prüfen ob cached Timer noch gültig ist
+        if (raceTimer != null && !raceTimer.IsOwner)
+            raceTimer = null;
+
         if (raceTimer == null)
         {
             FindLocalTimer();

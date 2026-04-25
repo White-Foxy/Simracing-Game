@@ -29,6 +29,10 @@ public class MapSelector : MonoBehaviour
     {
         forestButton.onClick.AddListener(() => OnUserSelectMap(0));
         cityButton.onClick.AddListener(() => OnUserSelectMap(1));
+
+        UpdateLapsUI();
+        UpdateUI();
+
         StartCoroutine(Init());
     }
 
@@ -78,10 +82,12 @@ public class MapSelector : MonoBehaviour
 
     void UpdateLapsUI()
     {
-        if (lapsText != null && MapManager.Instance != null)
-            lapsText.text = $"Laps: {MapManager.Instance.GetSelectedLaps()}";
+        if (lapsText != null)
+            lapsText.text = MapManager.Instance != null 
+                ? $"Laps: {MapManager.Instance.GetSelectedLaps()}" 
+                : "Laps: 3"; // Fallback
 
-        bool canSelect = MapManager.Instance != null && MapManager.Instance.CanSelectMap();
+        bool canSelect = MapManager.Instance == null || MapManager.Instance.CanSelectMap();
         if (lapsMinusButton != null) lapsMinusButton.interactable = canSelect;
         if (lapsPlusButton != null) lapsPlusButton.interactable = canSelect;
     }
@@ -90,12 +96,14 @@ public class MapSelector : MonoBehaviour
     {
         if (MapManager.Instance == null || !MapManager.Instance.CanSelectMap()) return;
         MapManager.Instance.SetLaps(MapManager.Instance.GetSelectedLaps() - 1);
+        UpdateLapsUI();
     }
 
     public void OnLapsPlus()
     {
         if (MapManager.Instance == null || !MapManager.Instance.CanSelectMap()) return;
         MapManager.Instance.SetLaps(MapManager.Instance.GetSelectedLaps() + 1);
+        UpdateLapsUI();
     }
 
     private void OnMapIndexChanged(int oldValue, int newValue)
