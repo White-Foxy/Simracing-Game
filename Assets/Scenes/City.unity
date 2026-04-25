@@ -489,6 +489,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaceUI
   lastTimeText: {fileID: 995120668}
+  lapText: {fileID: 0}
   endPanel: {fileID: 2010532567}
   resultListContainer: {fileID: 1977385074}
   resultEntryPrefab: {fileID: 3786183532101180053, guid: c09ccf15b01dfbe47a68ab4d1870c4c7, type: 3}
