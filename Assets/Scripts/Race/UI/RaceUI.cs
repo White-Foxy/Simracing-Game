@@ -8,6 +8,7 @@ public class RaceUI : MonoBehaviour
     public static RaceUI Instance;
 
     public TMP_Text lastTimeText;
+    public TMP_Text lapText;
     public GameObject endPanel;
     public Transform resultListContainer;
     public GameObject resultEntryPrefab;
@@ -66,6 +67,12 @@ public class RaceUI : MonoBehaviour
     {
         if (lastTimeText != null)
             lastTimeText.text = $"Verbleibende Zeit: {secondsLeft}s";
+    }
+
+    public void UpdateLapDisplay(int currentLap, int totalLaps)
+    {
+        if (lapText != null)
+            lapText.text = $"Lap: {currentLap}/{totalLaps}";
     }
 
     public void ShowEndPanelWithoutResults()

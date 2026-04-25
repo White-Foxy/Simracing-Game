@@ -72,4 +72,24 @@ public class MapManager : NetworkBehaviour
             SceneManager.LoadScene(GetSelectedSceneName());
         }
     }
+
+    public NetworkVariable<int> SelectedLaps = new NetworkVariable<int>(
+        3,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    public void SetLaps(int laps)
+    {
+        if (!CanSelectMap()) return;
+        laps = Mathf.Clamp(laps, 1, 20);
+    
+        if (IsNetworked && IsServer && IsSpawned)
+            SelectedLaps.Value = laps;
+        else if (!IsNetworked)
+            SelectedLaps.Value = laps;
+    }
+
+    public int GetSelectedLaps() => SelectedLaps.Value;
+
 }

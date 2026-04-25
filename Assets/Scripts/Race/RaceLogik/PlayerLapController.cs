@@ -35,6 +35,10 @@ public class PlayerLapController : NetworkBehaviour
     private void OnLapChanged(int oldLap, int newLap)
     {
         Debug.Log($"[PlayerLapController] Spieler {OwnerClientId} → Runde {newLap}");
+    
+        // Nur für den lokalen Spieler anzeigen
+        if (IsOwner && trackManager != null)
+            RaceUI.Instance?.UpdateLapDisplay(newLap, trackManager.totalLaps);
     }
 
     public void HandleTriggerEnter(Collider other)
@@ -62,6 +66,7 @@ public class PlayerLapController : NetworkBehaviour
                 lapStarted = true;
                 currentCheckpoint = 0;
                 OnRaceStarted?.Invoke();
+                RaceUI.Instance?.UpdateLapDisplay(0, trackManager.totalLaps);
                 Debug.Log("[PlayerLapController] Start! Runde läuft.");
                 return;
             }

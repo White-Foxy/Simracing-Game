@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using Unity.Netcode;
+using TMPro;
 
 public class MapSelector : MonoBehaviour
 {
@@ -16,6 +17,11 @@ public class MapSelector : MonoBehaviour
     [Header("Farben")]
     public Color selectedColor = new Color(1f, 0.5f, 0f);
     public Color defaultColor = Color.white;
+
+    [Header("Runden")]
+    public Button lapsMinusButton;
+    public Button lapsPlusButton;
+    public TMP_Text lapsText;
 
     private const string PrefKey = "LastSelectedMapIndex";
 
@@ -43,18 +49,53 @@ public class MapSelector : MonoBehaviour
             // Falls _selectedIndex sich nicht ändert (gleicher Wert), manuell updaten
             UpdateUI();
             UpdateBackground(savedIndex);
+            UpdateLapsUI();
         }
         else
         {
             UpdateUI();
             UpdateBackground(MapManager.Instance.GetSelectedIndex());
         }
+
+        MapManager.Instance.SelectedLaps.OnValueChanged += OnLapsChanged;
+        UpdateLapsUI();
+
     }
 
     void OnDestroy()
     {
         if (MapManager.Instance != null)
             MapManager.Instance._selectedIndex.OnValueChanged -= OnMapIndexChanged;
+
+        if (MapManager.Instance != null)
+        MapManager.Instance.SelectedLaps.OnValueChanged -= OnLapsChanged;
+    }
+
+    private void OnLapsChanged(int oldValue, int newValue)
+    {
+        UpdateLapsUI();
+    }
+
+    void UpdateLapsUI()
+    {
+        if (lapsText != null && MapManager.Instance != null)
+            lapsText.text = $"Laps: {MapManager.Instance.GetSelectedLaps()}";
+
+        bool canSelect = MapManager.Instance != null && MapManager.Instance.CanSelectMap();
+        if (lapsMinusButton != null) lapsMinusButton.interactable = canSelect;
+        if (lapsPlusButton != null) lapsPlusButton.interactable = canSelect;
+    }
+
+    public void OnLapsMinus()
+    {
+        if (MapManager.Instance == null || !MapManager.Instance.CanSelectMap()) return;
+        MapManager.Instance.SetLaps(MapManager.Instance.GetSelectedLaps() - 1);
+    }
+
+    public void OnLapsPlus()
+    {
+        if (MapManager.Instance == null || !MapManager.Instance.CanSelectMap()) return;
+        MapManager.Instance.SetLaps(MapManager.Instance.GetSelectedLaps() + 1);
     }
 
     private void OnMapIndexChanged(int oldValue, int newValue)

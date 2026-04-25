@@ -21,7 +21,10 @@ public class TrackManager : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
-        totalPlayerCount = NetworkManager.Singleton.ConnectedClientsIds.Count;
+            totalPlayerCount = NetworkManager.Singleton.ConnectedClientsIds.Count;
+
+        if (MapManager.Instance != null)
+            totalLaps = MapManager.Instance.GetSelectedLaps();
     }
 
     public void PlayerFinished(ulong clientId, float time)
