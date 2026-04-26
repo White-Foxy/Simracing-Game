@@ -81,15 +81,25 @@ public class MapSelector : MonoBehaviour
     }
 
     void UpdateLapsUI()
-    {
+    {  
         if (lapsText != null)
-            lapsText.text = MapManager.Instance != null 
-                ? $"Laps: {MapManager.Instance.GetSelectedLaps()}" 
-                : "Laps: 3"; // Fallback
+            lapsText.text = MapManager.Instance != null
+                ? $"Laps: {MapManager.Instance.GetSelectedLaps()}"
+                : "Laps: 3";
 
-        bool canSelect = MapManager.Instance == null || MapManager.Instance.CanSelectMap();
-        if (lapsMinusButton != null) lapsMinusButton.interactable = canSelect;
-        if (lapsPlusButton != null) lapsPlusButton.interactable = canSelect;
+        bool canSelect = MapManager.Instance != null && MapManager.Instance.CanSelectMap();
+        if (lapsMinusButton != null)
+        {
+            lapsMinusButton.interactable = canSelect;
+            var img = lapsMinusButton.GetComponent<Image>();
+            if (img != null) img.color = canSelect ? defaultColor : new Color(0.5f, 0.5f, 0.5f, 1f);
+        }
+        if (lapsPlusButton != null)
+        {
+            lapsPlusButton.interactable = canSelect;
+            var img = lapsPlusButton.GetComponent<Image>();
+            if (img != null) img.color = canSelect ? defaultColor : new Color(0.5f, 0.5f, 0.5f, 1f);
+        }
     }
 
     public void OnLapsMinus()
@@ -143,7 +153,53 @@ public class MapSelector : MonoBehaviour
 
         var fImg = forestButton.GetComponent<Image>();
         var cImg = cityButton.GetComponent<Image>();
-        if (fImg != null) fImg.color = (selected == 0) ? selectedColor : defaultColor;
-        if (cImg != null) cImg.color = (selected == 1) ? selectedColor : defaultColor;
+        
+        // Setzt Farben
+        if (canSelect)
+        {
+            // Freigeschaltet → Standardfarbe
+            if (fImg != null) fImg.color = (selected == 0) ? selectedColor : defaultColor;
+            if (cImg != null) cImg.color = (selected == 1) ? selectedColor : defaultColor;
+        }
+        else
+        {
+            // Gesperrt → grau
+            Color lockedColor = new Color(0.5f, 0.5f, 0.5f, 1f);
+            if (fImg != null) fImg.color = lockedColor;
+            if (cImg != null) cImg.color = lockedColor;
+        }
+    }
+
+    public void ForceUpdateUI()
+    {
+        if (forestButton != null)
+        {
+            forestButton.interactable = true;
+            var fImg = forestButton.GetComponent<Image>();
+            if (fImg != null) fImg.color = (MapManager.Instance?.GetSelectedIndex() == 0) ? selectedColor : defaultColor;
+        }
+        if (cityButton != null)
+        {
+            cityButton.interactable = true;
+            var cImg = cityButton.GetComponent<Image>();
+            if (cImg != null) cImg.color = (MapManager.Instance?.GetSelectedIndex() == 1) ? selectedColor : defaultColor;
+        }
+        if (lapsMinusButton != null)
+        {
+            lapsMinusButton.interactable = true;
+            var img = lapsMinusButton.GetComponent<Image>();
+            if (img != null) img.color = defaultColor;
+        }
+        if (lapsPlusButton != null)
+        {
+            lapsPlusButton.interactable = true;
+            var img = lapsPlusButton.GetComponent<Image>();
+            if (img != null) img.color = defaultColor;
+        }
+
+        if (lapsText != null)
+            lapsText.text = MapManager.Instance != null
+                ? $"Laps: {MapManager.Instance.GetSelectedLaps()}"
+                : "Laps: 3";
     }
 }

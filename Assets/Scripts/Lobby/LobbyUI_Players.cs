@@ -49,7 +49,9 @@ public class LobbyUI_Players : MonoBehaviour
         yield return new WaitUntil(() =>
             NetworkManager.Singleton != null &&
             NetworkManager.Singleton.IsListening &&
-            LobbyPlayerManager.Instance != null);
+            NetworkManager.Singleton.IsConnectedClient &&
+            LobbyPlayerManager.Instance != null &&
+            LobbyPlayerManager.Instance.IsSpawned);
 
         // Einen extra Frame warten damit AddConnectedPlayersDelayed fertig ist
         yield return null;

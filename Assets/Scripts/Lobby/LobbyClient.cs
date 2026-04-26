@@ -17,9 +17,25 @@ public class LobbyClient : MonoBehaviour
     public GameObject lobbyButtonPrefab;
     public TMP_Text noLobbiesText;
     public GameObject createLobbyButton;
+    private bool _isConnectedToLobby = false;
+
+    void Awake()
+    {
+        if (connectedPanel == null)
+            connectedPanel = GameObject.Find("ConnectedPanel");
+        if (lobbyListContainer == null)
+            lobbyListContainer = GameObject.Find("LobbyListContainer")?.transform;
+        if (noLobbiesText == null)
+            noLobbiesText = GameObject.Find("NoLobbiesText")?.GetComponent<TMPro.TMP_Text>();
+        if (createLobbyButton == null)
+            createLobbyButton = GameObject.Find("CreateLobbyButton");
+    }
 
     void Start()
     {
+        NetworkManager.Singleton.OnClientDisconnectCallback += OnDisconnected;
+        NetworkManager.Singleton.OnClientConnectedCallback += OnConnectedSuccessfully;
+
         if (noLobbiesText != null)
             noLobbiesText.gameObject.SetActive(true);
 
@@ -39,6 +55,52 @@ public class LobbyClient : MonoBehaviour
         {
             Debug.LogError("UDP Fehler: " + e.Message);
         }
+    }
+
+    private void OnConnectedSuccessfully(ulong clientId)
+    {
+        if (clientId == NetworkManager.Singleton.LocalClientId)
+            _isConnectedToLobby = true;
+    }
+
+
+    private void OnDisconnected(ulong clientId)
+    {
+        // Nur für Clients (nicht Host) und nur wenn wir selbst disconnected werden
+        if (NetworkManager.Singleton.IsHost) return;
+        if (clientId != NetworkManager.Singleton.LocalClientId) return;
+        if (!_isConnectedToLobby) return;
+
+        Debug.Log("Host hat Lobby geschlossen – kehre zur Lobby-Liste zurück.");
+
+        // Nach dem Disconnect einen Frame warten damit NGO vollständig heruntergefahren ist
+        StartCoroutine(UnlockUIDelayed());
+        HideConnectedUI();
+        ShowLobbyList();
+
+        if (LobbyUI_Players.Instance != null)
+            LobbyUI_Players.Instance.ResetReady();
+
+        if (createLobbyButton != null)
+            createLobbyButton.SetActive(true);
+
+        MapSelector mapSelector = FindObjectsByType<MapSelector>(FindObjectsSortMode.None)[0];
+        if (mapSelector != null)
+        {
+            // Nach dem Disconnect einen Frame warten damit NGO vollständig heruntergefahren ist
+            StartCoroutine(UnlockUIDelayed());
+            mapSelector.ForceUpdateUI();
+        }
+    }
+
+    private System.Collections.IEnumerator UnlockUIDelayed()
+    {
+        yield return null;
+        yield return null;
+
+        MapSelector[] selectors = FindObjectsByType<MapSelector>(FindObjectsSortMode.None);
+        if (selectors.Length > 0)
+            selectors[0].ForceUpdateUI();
     }
 
     void Receive(System.IAsyncResult ar)
@@ -201,6 +263,12 @@ public class LobbyClient : MonoBehaviour
 
     void OnDestroy()
     {
+        if (NetworkManager.Singleton != null)
+        {
+            NetworkManager.Singleton.OnClientDisconnectCallback -= OnDisconnected;
+            NetworkManager.Singleton.OnClientConnectedCallback -= OnConnectedSuccessfully;
+        }
+
         if (udp != null)
         {
             udp.Close();
