@@ -10,13 +10,11 @@ public class LobbyPlayerManager : NetworkBehaviour
 
     void Awake()
     {
-        // Immer zuerst players initialisieren — BEVOR Singleton-Check
         if (players == null)
             players = new NetworkList<PlayerData>();
 
         if (Instance != null && Instance != this)
         {
-            // Altes Objekt behalten, neues zerstören
             Destroy(gameObject);
             return;
         }
@@ -37,8 +35,6 @@ public class LobbyPlayerManager : NetworkBehaviour
             players.Clear();
             NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
             NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
-
-            // Bereits verbundene Clients manuell hinzufügen (nach Scene-Reload)
             StartCoroutine(AddConnectedPlayersDelayed());
         }
     }
@@ -60,29 +56,36 @@ public class LobbyPlayerManager : NetworkBehaviour
         }
     }
 
-    // Verhindert Duplikate
+    // -------------------------------------------------------
+    // Client Connect / Disconnect
+    // -------------------------------------------------------
+
     void OnClientConnected(ulong clientId)
     {
         if (players == null) return;
 
-        // Bereits in Liste? Überspringen
         foreach (PlayerData p in players)
             if (p.clientId == clientId) return;
 
         string savedName = PlayerPrefs.GetString("PlayerName", "Spieler");
-        string savedCar = PlayerPrefs.GetString("SelectedCar", "Avendator");
+        string savedCar  = PlayerPrefs.GetString("SelectedCar", "Avendator");
 
         players.Add(new PlayerData
         {
-            clientId = clientId,
-            playerName = savedName,
-            isReady = false,
-            selectedCar = savedCar
+            clientId    = clientId,
+            playerName  = savedName,
+            isReady     = false,
+            selectedCar = savedCar,
+            colorR      = 1f,
+            colorG      = 1f,
+            colorB      = 1f,
+            color2R     = 1f,
+            color2G     = 1f,
+            color2B     = 1f,
+            colorsSet   = false
         });
     }
 
-
-    // bereits verbundene Clients nach Scene-Reload eintragen
     private IEnumerator AddConnectedPlayersDelayed()
     {
         yield return null;
@@ -115,17 +118,9 @@ public class LobbyPlayerManager : NetworkBehaviour
         CheckAllReady();
     }
 
-    public void ResetReadyStates()
-    {
-        if (!IsServer || players == null) return;
-
-        for (int i = 0; i < players.Count; i++)
-        {
-            PlayerData data = players[i];
-            data.isReady = false;
-            players[i] = data;
-        }
-    }
+    // -------------------------------------------------------
+    // Server RPCs
+    // -------------------------------------------------------
 
     [Rpc(SendTo.Server)]
     public void SetPlayerNameServerRpc(string name, RpcParams rpcParams = default)
@@ -166,6 +161,35 @@ public class LobbyPlayerManager : NetworkBehaviour
         Debug.LogWarning($"Client {clientId} nicht in der Liste gefunden!");
     }
 
+    // Beide Farben in einem RPC – setzt colorsSet = true
+    [Rpc(SendTo.Server)]
+    public void SetCarColorsServerRpc(float r1, float g1, float b1,
+                                       float r2, float g2, float b2,
+                                       RpcParams rpcParams = default)
+    {
+        if (players == null) return;
+        ulong clientId = rpcParams.Receive.SenderClientId;
+
+        for (int i = 0; i < players.Count; i++)
+        {
+            if (players[i].clientId == clientId)
+            {
+                PlayerData data = players[i];
+                data.colorR    = r1;
+                data.colorG    = g1;
+                data.colorB    = b1;
+                data.color2R   = r2;
+                data.color2G   = g2;
+                data.color2B   = b2;
+                data.colorsSet = true;
+                players[i] = data;
+                Debug.Log($"[Colors] Client {clientId}: ({r1},{g1},{b1}) / ({r2},{g2},{b2})");
+                return;
+            }
+        }
+        Debug.LogWarning($"[Colors] Client {clientId} nicht gefunden!");
+    }
+
     [Rpc(SendTo.Server)]
     public void SetReadyServerRpc(bool ready, RpcParams rpcParams = default)
     {
@@ -181,6 +205,44 @@ public class LobbyPlayerManager : NetworkBehaviour
                 players[i] = data;
                 return;
             }
+        }
+    }
+
+    // -------------------------------------------------------
+    // Helpers
+    // -------------------------------------------------------
+
+    public Color GetColorForClient(ulong clientId)
+    {
+        if (players == null) return Color.white;
+
+        for (int i = 0; i < players.Count; i++)
+            if (players[i].clientId == clientId)
+                return new Color(players[i].colorR, players[i].colorG, players[i].colorB);
+
+        return Color.white;
+    }
+
+    public Color GetColor2ForClient(ulong clientId)
+    {
+        if (players == null) return Color.white;
+
+        for (int i = 0; i < players.Count; i++)
+            if (players[i].clientId == clientId)
+                return new Color(players[i].color2R, players[i].color2G, players[i].color2B);
+
+        return Color.white;
+    }
+
+    public void ResetReadyStates()
+    {
+        if (!IsServer || players == null) return;
+
+        for (int i = 0; i < players.Count; i++)
+        {
+            PlayerData data = players[i];
+            data.isReady = false;
+            players[i] = data;
         }
     }
 

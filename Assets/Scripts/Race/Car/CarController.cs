@@ -25,10 +25,10 @@ public class AdvancedCarController : NetworkBehaviour
     public float maxSteerAngleHighSpeed = 10f;
     public float steerSmoothTime        = 0.08f;
 
-    [Tooltip("Wie schnell der Lenkeingang von 0 auf 1 hochrampt (höher = schneller reagiert).")]
+    [Tooltip("Wie schnell der Lenkeingang von 0 auf 1 hochrampt.")]
     public float steerInputRampSpeed = 3f;
 
-    [Tooltip("Wie schnell der Lenkeingang auf 0 zurückgeht wenn keine Taste gedrückt wird.")]
+    [Tooltip("Wie schnell der Lenkeingang auf 0 zurückgeht.")]
     public float steerInputDecaySpeed = 5f;
 
     [Header("Traction / Stability")]
@@ -38,18 +38,24 @@ public class AdvancedCarController : NetworkBehaviour
     public float antiRoll   = 5000f;
 
     [Header("Feel / Responsiveness")]
-    public float accelResponsiveness   = 6f;
-    public float steerHelperStrength   = 0.6f;
+    public float accelResponsiveness  = 6f;
+    public float steerHelperStrength  = 0.6f;
 
-    // ── Internals ────────────────────────────────────────────────────────────
+    [Header("Car Color Material Indices")]
+    [Tooltip("Material-Index für Farbe 1 (Hauptfarbe)")]
+    public int colorMaterialIndex1 = 0;
+    [Tooltip("Material-Index für Farbe 2 (Akzentfarbe)")]
+    public int colorMaterialIndex2 = 2;
+    [Tooltip("Mirror-Index für Farbe 1 (-1 = kein Mirror)")]
+    public int colorMirrorIndex1 = -1;
+
+    // ── Internals ─────────────────────────────────────────────────────────────
     private Rigidbody rb;
     private Keyboard keyboard;
 
     private float steerVelocity      = 0f;
     private float currentSteerAngle  = 0f;
     private float currentMotorTorque = 0f;
-
-    // Gerampter Lenkeingang: -1 … 0 … 1, wird pro FixedUpdate glatt verschoben
     private float smoothedSteerInput = 0f;
 
     private bool inputEnabled = false;
@@ -78,15 +84,52 @@ public class AdvancedCarController : NetworkBehaviour
             return;
         }
 
-        keyboard      = Keyboard.current;
-        inputEnabled  = true; // temporär – wird vom CountdownManager überschrieben
+        keyboard     = Keyboard.current;
+        inputEnabled = true;
     }
+
+    // ── Direkt vom PlayerSpawner aufgerufen mit den korrekten Farben ──────────
+    public void SetCarColors(Color color1, Color color2)
+    {
+        var renderers = GetComponentsInChildren<MeshRenderer>();
+
+        foreach (var r in renderers)
+        {
+            if (r == null) continue;
+            if (IsWheelRenderer(r)) continue;
+
+            Material[] mats = r.materials;
+
+            if (colorMaterialIndex1 >= 0 && colorMaterialIndex1 < mats.Length)
+                mats[colorMaterialIndex1].color = color1;
+
+            if (colorMaterialIndex2 >= 0 && colorMaterialIndex2 < mats.Length)
+                mats[colorMaterialIndex2].color = color2;
+
+            if (colorMirrorIndex1 >= 0 && colorMirrorIndex1 < mats.Length)
+                mats[colorMirrorIndex1].color = color1;
+
+            r.materials = mats;
+        }
+    }
+
+    bool IsWheelRenderer(MeshRenderer r)
+    {
+        Transform t = r.transform;
+        while (t != null)
+        {
+            if (t.name.ToLower().Contains("wheel")) return true;
+            t = t.parent;
+        }
+        return false;
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
 
     void FixedUpdate()
     {
         if (!IsOwner) return;
 
-        // Räder IMMER synchronisieren – auch während des Countdowns
         UpdateWheelMeshes();
 
         if (!inputEnabled) return;
@@ -94,7 +137,6 @@ public class AdvancedCarController : NetworkBehaviour
         keyboard = Keyboard.current;
         if (keyboard == null) return;
 
-        // ── Roher Lenkeingang (-1 / 0 / 1) ──────────────────────────────────
         float rawSteer = 0f;
         if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)  rawSteer = -1f;
         if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) rawSteer =  1f;
@@ -106,7 +148,6 @@ public class AdvancedCarController : NetworkBehaviour
         bool braking   = keyboard.spaceKey.isPressed;
         bool handbrake = keyboard.leftShiftKey.isPressed;
 
-        // ── Sanfter Lenkeingang ───────────────────────────────────────────────
         smoothedSteerInput = ApplySteerInputRamp(smoothedSteerInput, rawSteer);
 
         ApplySteering(smoothedSteerInput);
@@ -118,23 +159,14 @@ public class AdvancedCarController : NetworkBehaviour
         AntiRollBar(rearLeft,   rearRight);
     }
 
-    // ── Sanfter Lenkeingang-Rampe ─────────────────────────────────────────────
-    // Rampt rawSteer glatt auf das Ziel hoch (rampSpeed) oder zurück auf 0 (decaySpeed).
     float ApplySteerInputRamp(float current, float target)
     {
         if (Mathf.Abs(target) > 0.01f)
-        {
-            // Taste gedrückt → hochrampen
             return Mathf.MoveTowards(current, target, steerInputRampSpeed * Time.fixedDeltaTime);
-        }
         else
-        {
-            // Keine Taste → zurück auf 0
             return Mathf.MoveTowards(current, 0f, steerInputDecaySpeed * Time.fixedDeltaTime);
-        }
     }
 
-    // ── Steering ─────────────────────────────────────────────────────────────
     void ApplySteering(float steerInput)
     {
         float speedKmh = rb.linearVelocity.magnitude * 3.6f;
@@ -149,7 +181,6 @@ public class AdvancedCarController : NetworkBehaviour
         frontRight.steerAngle = currentSteerAngle;
     }
 
-    // ── Motor + Traction Control ──────────────────────────────────────────────
     void ApplyMotorAndTraction(float verticalInput)
     {
         float speedKmh = rb.linearVelocity.magnitude * 3.6f;
@@ -187,7 +218,6 @@ public class AdvancedCarController : NetworkBehaviour
         return (wheel.rpm / 60f) * Mathf.PI * 2f * wheel.radius;
     }
 
-    // ── Brakes & Handbrake ────────────────────────────────────────────────────
     void ApplyBrakes(bool braking, bool handbrake)
     {
         float appliedBrake = braking ? brakeTorque : 0f;
@@ -217,7 +247,6 @@ public class AdvancedCarController : NetworkBehaviour
         }
     }
 
-    // ── SteerHelper ───────────────────────────────────────────────────────────
     void SteerHelper()
     {
         Vector3 localVelocity = transform.InverseTransformDirection(rb.linearVelocity);
@@ -231,7 +260,6 @@ public class AdvancedCarController : NetworkBehaviour
         }
     }
 
-    // ── Downforce & AntiRoll ──────────────────────────────────────────────────
     void ApplyDownforce()
     {
         rb.AddForce(-transform.up * downforce * rb.linearVelocity.magnitude);
@@ -257,7 +285,6 @@ public class AdvancedCarController : NetworkBehaviour
         if (groundedR) rb.AddForceAtPosition(right.transform.up *  antiRollForce, right.transform.position);
     }
 
-    // ── Wheel visuals ─────────────────────────────────────────────────────────
     void UpdateWheelMeshes()
     {
         UpdateWheel(frontLeft,  flMesh);

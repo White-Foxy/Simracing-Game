@@ -683,7 +683,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2385309592
+  GlobalObjectIdHash: 2601758001
   InScenePlacedSourceGlobalObjectIdHash: 2142974076
   DeferredDespawnTick: 0
   Ownership: 1
@@ -1033,6 +1033,10 @@ PrefabInstance:
     - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: accelResponsiveness
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      propertyPath: colorMaterialIndex2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: steerHelperStrength

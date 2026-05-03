@@ -108,6 +108,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5028405368882939159, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
+      propertyPath: colorMirrorIndex1
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5028405368882939159, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
+      propertyPath: colorMaterialIndex1
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5028405368882939159, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
+      propertyPath: colorMaterialIndex2
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5546023640280023975, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 771569841
@@ -118,7 +130,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6166387632553594417, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_Name
-      value: Drift Car Variant
+      value: Drift Car Variant_Forest
       objectReference: {fileID: 0}
     - target: {fileID: 7644789539449008110, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalPosition.x

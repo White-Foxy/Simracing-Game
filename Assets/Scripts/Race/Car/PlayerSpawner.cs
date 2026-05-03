@@ -42,8 +42,10 @@ public class PlayerSpawner : NetworkBehaviour
         if (players.Count == 0) return false;
 
         foreach (PlayerData p in players)
-            if (string.IsNullOrEmpty(p.selectedCar.ToString()))
-                return false;
+        {
+            if (string.IsNullOrEmpty(p.selectedCar.ToString())) return false;
+            if (!p.colorsSet) return false;  // ← Warten bis Farben gesetzt
+        }
 
         return true;
     }
@@ -58,6 +60,8 @@ public class PlayerSpawner : NetworkBehaviour
         foreach (ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
         {
             string carName = "Avendator";
+            Color color1   = Color.white;
+            Color color2   = Color.white;
 
             foreach (PlayerData p in LobbyPlayerManager.Instance.GetPlayers())
             {
@@ -65,6 +69,8 @@ public class PlayerSpawner : NetworkBehaviour
                 {
                     carName = p.selectedCar.ToString();
                     if (string.IsNullOrEmpty(carName)) carName = "Avendator";
+                    color1 = new Color(p.colorR,  p.colorG,  p.colorB);
+                    color2 = new Color(p.color2R, p.color2G, p.color2B);
                     break;
                 }
             }
@@ -85,24 +91,76 @@ public class PlayerSpawner : NetworkBehaviour
                 continue;
             }
 
-            GameObject car = Instantiate(prefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
-            car.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+            GameObject car = Instantiate(
+                prefab,
+                spawnPoint.transform.position,
+                spawnPoint.transform.rotation
+            );
 
-            Debug.Log($"Gespawnt: {carName} ({(isCity ? "City" : "Forest")}) für Client {clientId} auf SP{spawnIndex}");
+            NetworkObject netObj = car.GetComponent<NetworkObject>();
+            netObj.SpawnAsPlayerObject(clientId);
+
+            // Farben direkt nach Spawn setzen (kein RPC-Timing Problem)
+            AdvancedCarController controller = car.GetComponent<AdvancedCarController>();
+            if (controller != null)
+                controller.SetCarColors(color1, color2);
+
+            // Auch alle Clients informieren
+            ApplyColorsClientRpc(netObj.NetworkObjectId, color1.r, color1.g, color1.b,
+                                                         color2.r, color2.g, color2.b);
+
+            Debug.Log($"Gespawnt: {carName} für Client {clientId} | Farbe1: {color1} | Farbe2: {color2}");
             spawnIndex++;
         }
+    }
+
+    [Rpc(SendTo.NotServer)]
+    void ApplyColorsClientRpc(ulong networkObjectId, float r1, float g1, float b1,
+                                                     float r2, float g2, float b2)
+    {
+        // Kurz warten bis das Objekt auf dem Client gespawnt ist
+        StartCoroutine(ApplyColorsDelayed(networkObjectId,
+            new Color(r1, g1, b1),
+            new Color(r2, g2, b2)));
+    }
+
+    IEnumerator ApplyColorsDelayed(ulong networkObjectId, Color color1, Color color2)
+    {
+        // Warten bis NetworkObject auf diesem Client bekannt ist
+        float timeout = 3f;
+        float elapsed = 0f;
+
+        NetworkObject netObj = null;
+        while (elapsed < timeout)
+        {
+            if (NetworkManager.Singleton.SpawnManager.SpawnedObjects
+                .TryGetValue(networkObjectId, out netObj))
+                break;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        if (netObj == null)
+        {
+            Debug.LogWarning($"[PlayerSpawner] NetworkObject {networkObjectId} nicht gefunden!");
+            yield break;
+        }
+
+        AdvancedCarController controller = netObj.GetComponent<AdvancedCarController>();
+        if (controller != null)
+            controller.SetCarColors(color1, color2);
     }
 
     GameObject GetCarPrefab(string name, bool isCity)
     {
         foreach (CarPrefabSet set in carPrefabs)
         {
-            Debug.Log($"Vergleiche: '{set.carName}' mit '{name}' → {set.carName == name}");
             if (set.carName == name)
                 return isCity ? set.cityPrefab : set.forestPrefab;
         }
 
-        Debug.LogWarning($"Fallback! '{name}' nicht gefunden. Verfügbar: {string.Join(", ", System.Array.ConvertAll(carPrefabs, c => c.carName))}");
+        Debug.LogWarning($"Fallback! '{name}' nicht gefunden.");
         return isCity ? carPrefabs[0].cityPrefab : carPrefabs[0].forestPrefab;
     }
 }
