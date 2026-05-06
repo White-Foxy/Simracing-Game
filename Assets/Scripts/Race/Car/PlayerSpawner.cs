@@ -69,8 +69,29 @@ public class PlayerSpawner : NetworkBehaviour
                 {
                     carName = p.selectedCar.ToString();
                     if (string.IsNullOrEmpty(carName)) carName = "Avendator";
-                    color1 = new Color(p.colorR,  p.colorG,  p.colorB);
-                    color2 = new Color(p.color2R, p.color2G, p.color2B);
+
+                    // Farbe aus PlayerData nehmen falls gesetzt, sonst PlayerPrefs
+                    if (p.colorsSet)
+                    {
+                        color1 = new Color(p.colorR,  p.colorG,  p.colorB);
+                        color2 = new Color(p.color2R, p.color2G, p.color2B);
+                    }
+                    else
+                    {
+                        // Direkt aus PlayerPrefs lesen (funktioniert für Host)
+                        int carIdx = GetCarIndex(carName);
+                        color1 = new Color(
+                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color1_R", 1f),
+                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color1_G", 1f),
+                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color1_B", 1f)
+                        );
+                        color2 = new Color(
+                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color2_R", 1f),
+                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color2_G", 1f),
+                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color2_B", 1f)
+                        );
+                        Debug.Log($"[Spawner] Farben aus PlayerPrefs gelesen für {carName}");
+                    }
                     break;
                 }
             }
@@ -100,18 +121,25 @@ public class PlayerSpawner : NetworkBehaviour
             NetworkObject netObj = car.GetComponent<NetworkObject>();
             netObj.SpawnAsPlayerObject(clientId);
 
-            // Farben direkt nach Spawn setzen (kein RPC-Timing Problem)
             AdvancedCarController controller = car.GetComponent<AdvancedCarController>();
             if (controller != null)
                 controller.SetCarColors(color1, color2);
 
-            // Auch alle Clients informieren
-            ApplyColorsClientRpc(netObj.NetworkObjectId, color1.r, color1.g, color1.b,
-                                                         color2.r, color2.g, color2.b);
+            ApplyColorsClientRpc(netObj.NetworkObjectId,
+                color1.r, color1.g, color1.b,
+                color2.r, color2.g, color2.b);
 
             Debug.Log($"Gespawnt: {carName} für Client {clientId} | Farbe1: {color1} | Farbe2: {color2}");
             spawnIndex++;
         }
+    }
+
+    int GetCarIndex(string carName)
+    {
+        string[] names = { "Avendator", "Drift Car", "Formula X Car" };
+        for (int i = 0; i < names.Length; i++)
+            if (names[i] == carName) return i;
+        return 0;
     }
 
     [Rpc(SendTo.NotServer)]
