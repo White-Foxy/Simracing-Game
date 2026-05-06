@@ -67,13 +67,39 @@ public class CarSelector : MonoBehaviour
         RegisterPicker(colorPicker,  1);
         RegisterPicker(colorPicker2, 2);
 
-        StartCoroutine(SendColorsWhenReady());
+        StartCoroutine(SendColorsLoop());
+    }
+
+    IEnumerator SendColorsLoop()
+    {
+        while (true)
+        {
+            if (NetworkManager.Singleton != null &&
+                NetworkManager.Singleton.IsConnectedClient &&
+                LobbyPlayerManager.Instance != null)
+            {
+                Color c1 = GetSelectedColor();
+                Color c2 = GetSelectedColor2();
+
+                LobbyPlayerManager.Instance.SetCarColorsServerRpc(
+                    c1.r, c1.g, c1.b,
+                    c2.r, c2.g, c2.b
+                );
+
+                LobbyPlayerManager.Instance.SetSelectedCarServerRpc(confirmedCar);
+
+                Debug.Log($"[CarSelector LOOP] Farben gesendet: {c1} / {c2}");
+            }
+
+            yield return new WaitForSeconds(0.5f); // 🔁 alle 0.5 Sekunden
+        }
     }
 
     void RegisterPicker(CarColorPicker picker, int pickerIdx)
     {
         if (picker == null) return;
         picker.OnColorChanged += (color) => OnPickerChanged(picker, pickerIdx, color);
+        Debug.Log("[CarSelector] Farbe geändert → sende sofort");
     }
 
     void OnDestroy() { }

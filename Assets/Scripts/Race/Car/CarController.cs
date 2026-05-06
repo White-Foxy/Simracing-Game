@@ -1,6 +1,7 @@
 using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 [RequireComponent(typeof(Rigidbody))]
 public class AdvancedCarController : NetworkBehaviour
@@ -86,10 +87,47 @@ public class AdvancedCarController : NetworkBehaviour
 
         keyboard     = Keyboard.current;
         inputEnabled = true;
+        StartCoroutine(ApplyColorsDelayed());
     }
 
-    // ── Direkt vom PlayerSpawner aufgerufen mit den korrekten Farben ──────────
+    IEnumerator ApplyColorsDelayed()
+    {
+        yield return new WaitForSeconds(0.2f);
+
+        if (colorsApplied)
+        {
+            ApplyColors();
+            Debug.Log("[CarColor] Reapplied after spawn");
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // UNIVERSAL CAR COLOR SYSTEM (Shader-unabhängig)
+    // ─────────────────────────────────────────────────────────────
+
+    Color savedColor1 = Color.white;    
+    Color savedColor2 = Color.white;    
+    bool colorsApplied = false;
+
+    static readonly int[] colorPropertyIds = new int[]
+    {
+        Shader.PropertyToID("_BaseColor"),   // URP / HDRP
+        Shader.PropertyToID("_Color"),       // Standard Shader
+        Shader.PropertyToID("_Tint"),        // Custom Shader
+        Shader.PropertyToID("_TintColor"),
+        Shader.PropertyToID("_AlbedoColor")
+    };
+
     public void SetCarColors(Color color1, Color color2)
+    {
+        savedColor1 = color1;
+        savedColor2 = color2;
+        colorsApplied = true;
+
+        ApplyColors();
+    }
+
+    void ApplyColors()
     {
         var renderers = GetComponentsInChildren<MeshRenderer>();
 
@@ -100,16 +138,41 @@ public class AdvancedCarController : NetworkBehaviour
 
             Material[] mats = r.materials;
 
-            if (colorMaterialIndex1 >= 0 && colorMaterialIndex1 < mats.Length)
-                mats[colorMaterialIndex1].color = color1;
+            ApplyColorToMaterial(mats, colorMaterialIndex1, savedColor1);
+            ApplyColorToMaterial(mats, colorMaterialIndex2, savedColor2);
 
-            if (colorMaterialIndex2 >= 0 && colorMaterialIndex2 < mats.Length)
-                mats[colorMaterialIndex2].color = color2;
-
-            if (colorMirrorIndex1 >= 0 && colorMirrorIndex1 < mats.Length)
-                mats[colorMirrorIndex1].color = color1;
+            if (colorMirrorIndex1 >= 0)
+                ApplyColorToMaterial(mats, colorMirrorIndex1, savedColor1);
 
             r.materials = mats;
+        }
+    }
+
+    void ApplyColorToMaterial(Material[] mats, int index, Color color)
+    {   
+        if (index < 0 || index >= mats.Length) return;
+
+        Material mat = mats[index];
+
+        bool applied = false;
+
+        foreach (int prop in colorPropertyIds)
+        {
+            if (mat.HasProperty(prop))
+            {
+                mat.SetColor(prop, color);
+                applied = true;
+            }
+        }
+
+        // Fallback (falls Shader komplett speziell ist)
+        if (!applied)
+        {
+            try
+            {
+                mat.color = color;
+            }
+            catch { }
         }
     }
 

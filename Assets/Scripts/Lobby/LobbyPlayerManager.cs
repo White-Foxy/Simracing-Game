@@ -67,8 +67,8 @@ public class LobbyPlayerManager : NetworkBehaviour
         foreach (PlayerData p in players)
             if (p.clientId == clientId) return;
 
-        string savedName = PlayerPrefs.GetString("PlayerName", "Spieler");
-        string savedCar  = PlayerPrefs.GetString("SelectedCar", "Avendator");
+        string savedName = $"Player_{clientId}";
+        string savedCar  = "Avendator";
 
         players.Add(new PlayerData
         {
@@ -166,6 +166,7 @@ public class LobbyPlayerManager : NetworkBehaviour
     public void SetCarColorsServerRpc(float r1, float g1, float b1,
                                        float r2, float g2, float b2,
                                        RpcParams rpcParams = default)
+                                       
     {
         if (players == null) return;
         ulong clientId = rpcParams.Receive.SenderClientId;
@@ -188,6 +189,12 @@ public class LobbyPlayerManager : NetworkBehaviour
             }
         }
         Debug.LogWarning($"[Colors] Client {clientId} nicht gefunden!");
+        StartCoroutine(ForceSyncNextFrame());
+    }
+
+    IEnumerator ForceSyncNextFrame()
+    {
+        yield return null;
     }
 
     [Rpc(SendTo.Server)]
@@ -249,8 +256,12 @@ public class LobbyPlayerManager : NetworkBehaviour
     void CheckAllReady()
     {
         if (players == null || players.Count == 0) return;
+        
         foreach (PlayerData p in players)
+        {
             if (!p.isReady) return;
+            if (!p.colorsSet) return;
+        }
 
         Debug.Log("Alle bereit — Spiel wird gestartet!");
         if (IsHost)

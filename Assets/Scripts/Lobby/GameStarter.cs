@@ -10,19 +10,6 @@ public class GameStarter : NetworkBehaviour
     {
         if (!IsHost) return;
 
-        // Automatisch finden falls Referenz verloren
-        if (carSelector == null)
-            carSelector = FindObjectsByType<CarSelector>(FindObjectsSortMode.None)[0];
-
-        if (carSelector == null)
-        {
-            Debug.LogError("CarSelector nicht gefunden!");
-            return;
-        }
-
-        string selectedCar = carSelector.GetSelectedCar();
-        PlayerPrefs.SetString("SelectedCar", selectedCar);
-
         int mapIndex = PlayerPrefs.GetInt("LastSelectedMapIndex", 0);
         string selectedMap = MapManager.Instance.maps[mapIndex].sceneName;
 
@@ -41,6 +28,6 @@ public class GameStarter : NetworkBehaviour
     void NotifyClientsClientRpc(string mapName)
     {
         PlayerPrefs.SetString("SelectedMap", mapName);
-        Debug.Log($"Lade Map: {mapName} mit Auto: {PlayerPrefs.GetString("SelectedCar")}");
+        Debug.Log($"Lade Map: {mapName}");
     }
 }

@@ -71,27 +71,13 @@ public class PlayerSpawner : NetworkBehaviour
                     if (string.IsNullOrEmpty(carName)) carName = "Avendator";
 
                     // Farbe aus PlayerData nehmen falls gesetzt, sonst PlayerPrefs
-                    if (p.colorsSet)
-                    {
-                        color1 = new Color(p.colorR,  p.colorG,  p.colorB);
-                        color2 = new Color(p.color2R, p.color2G, p.color2B);
-                    }
-                    else
-                    {
-                        // Direkt aus PlayerPrefs lesen (funktioniert für Host)
-                        int carIdx = GetCarIndex(carName);
-                        color1 = new Color(
-                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color1_R", 1f),
-                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color1_G", 1f),
-                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color1_B", 1f)
-                        );
-                        color2 = new Color(
-                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color2_R", 1f),
-                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color2_G", 1f),
-                            PlayerPrefs.GetFloat($"Car_{carIdx}_Color2_B", 1f)
-                        );
-                        Debug.Log($"[Spawner] Farben aus PlayerPrefs gelesen für {carName}");
-                    }
+                    // Farben IMMER aus PlayerData nehmen (keine PlayerPrefs im Multiplayer!)
+                    color1 = new Color(p.colorR,  p.colorG,  p.colorB);
+                    color2 = new Color(p.color2R, p.color2G, p.color2B);
+
+                    // Falls noch nicht gesetzt → Fallback auf weiß
+                    if (color1 == default) color1 = Color.white;
+                    if (color2 == default) color2 = Color.white;
                     break;
                 }
             }
