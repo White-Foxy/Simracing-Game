@@ -50,6 +50,13 @@ public class AdvancedCarController : NetworkBehaviour
     [Tooltip("Mirror-Index für Farbe 1 (-1 = kein Mirror)")]
     public int colorMirrorIndex1 = -1;
 
+    [Header("Color Debug")]
+    [Tooltip("Loggt alle gefundenen Renderer und Materialien beim Färben")]
+    public bool debugLogMaterials = true;
+
+    [Tooltip("DEBUG: Färbt ALLE nicht-Wheel-Materialien mit Farbe 1 (Sanity Check)")]
+    public bool forceColorAllMaterials = false;
+
     // ── Internals ─────────────────────────────────────────────────────────────
     private Rigidbody rb;
     private Keyboard keyboard;
@@ -63,6 +70,23 @@ public class AdvancedCarController : NetworkBehaviour
 
     private WheelFrictionCurve rearLeftOriginalFriction;
     private WheelFrictionCurve rearRightOriginalFriction;
+
+    // ─────────────────────────────────────────────────────────────
+    // UNIVERSAL CAR COLOR SYSTEM (Shader-unabhängig)
+    // ─────────────────────────────────────────────────────────────
+
+    Color savedColor1 = Color.white;
+    Color savedColor2 = Color.white;
+    bool colorsApplied = false;
+
+    static readonly int[] colorPropertyIds = new int[]
+    {
+        Shader.PropertyToID("_BaseColor"),
+        Shader.PropertyToID("_Color"),
+        Shader.PropertyToID("_Tint"),
+        Shader.PropertyToID("_TintColor"),
+        Shader.PropertyToID("_AlbedoColor")
+    };
 
     // ─────────────────────────────────────────────────────────────────────────
 
@@ -102,27 +126,17 @@ public class AdvancedCarController : NetworkBehaviour
     }
 
     // ─────────────────────────────────────────────────────────────
-    // UNIVERSAL CAR COLOR SYSTEM (Shader-unabhängig)
+    // Color API
     // ─────────────────────────────────────────────────────────────
-
-    Color savedColor1 = Color.white;    
-    Color savedColor2 = Color.white;    
-    bool colorsApplied = false;
-
-    static readonly int[] colorPropertyIds = new int[]
-    {
-        Shader.PropertyToID("_BaseColor"),   // URP / HDRP
-        Shader.PropertyToID("_Color"),       // Standard Shader
-        Shader.PropertyToID("_Tint"),        // Custom Shader
-        Shader.PropertyToID("_TintColor"),
-        Shader.PropertyToID("_AlbedoColor")
-    };
 
     public void SetCarColors(Color color1, Color color2)
     {
         savedColor1 = color1;
         savedColor2 = color2;
         colorsApplied = true;
+
+        if (debugLogMaterials)
+            Debug.Log($"[CarColor] SetCarColors auf '{gameObject.name}' → c1={color1} c2={color2}");
 
         ApplyColors();
     }
@@ -131,29 +145,60 @@ public class AdvancedCarController : NetworkBehaviour
     {
         var renderers = GetComponentsInChildren<MeshRenderer>();
 
+        if (debugLogMaterials)
+            Debug.Log($"[CarColor] '{gameObject.name}' — {renderers.Length} Renderer gefunden");
+
+        int rendererIdx = 0;
         foreach (var r in renderers)
         {
             if (r == null) continue;
-            if (IsWheelRenderer(r)) continue;
+
+            if (IsWheelRenderer(r))
+            {
+                if (debugLogMaterials)
+                    Debug.Log($"   [WHEEL skip] {r.gameObject.name}");
+                continue;
+            }
 
             Material[] mats = r.materials;
 
-            ApplyColorToMaterial(mats, colorMaterialIndex1, savedColor1);
-            ApplyColorToMaterial(mats, colorMaterialIndex2, savedColor2);
+            if (debugLogMaterials)
+            {
+                string matList = "";
+                for (int i = 0; i < mats.Length; i++)
+                    matList += $"\n     [{i}] {mats[i].name}  (Shader: {mats[i].shader.name})";
+                Debug.Log($"   [BODY] Renderer #{rendererIdx} '{r.gameObject.name}' — {mats.Length} Materialien:{matList}");
+            }
 
-            if (colorMirrorIndex1 >= 0)
-                ApplyColorToMaterial(mats, colorMirrorIndex1, savedColor1);
+            if (forceColorAllMaterials)
+            {
+                for (int i = 0; i < mats.Length; i++)
+                    ApplyColorToMaterial(mats, i, savedColor1);
+            }
+            else
+            {
+                ApplyColorToMaterial(mats, colorMaterialIndex1, savedColor1);
+                ApplyColorToMaterial(mats, colorMaterialIndex2, savedColor2);
+
+                if (colorMirrorIndex1 >= 0)
+                    ApplyColorToMaterial(mats, colorMirrorIndex1, savedColor1);
+            }
 
             r.materials = mats;
+            rendererIdx++;
         }
     }
 
     void ApplyColorToMaterial(Material[] mats, int index, Color color)
-    {   
-        if (index < 0 || index >= mats.Length) return;
+    {
+        if (index < 0 || index >= mats.Length)
+        {
+            if (debugLogMaterials)
+                Debug.LogWarning($"   [INDEX OUT OF RANGE] index={index}, mats.Length={mats.Length}");
+            return;
+        }
 
         Material mat = mats[index];
-
         bool applied = false;
 
         foreach (int prop in colorPropertyIds)
@@ -165,14 +210,11 @@ public class AdvancedCarController : NetworkBehaviour
             }
         }
 
-        // Fallback (falls Shader komplett speziell ist)
         if (!applied)
         {
-            try
-            {
-                mat.color = color;
-            }
-            catch { }
+            if (debugLogMaterials)
+                Debug.LogWarning($"   [NO COLOR PROP] '{mat.name}' Shader '{mat.shader.name}' hat keine bekannte Color-Property — Fallback auf mat.color");
+            try { mat.color = color; } catch { }
         }
     }
 
@@ -187,6 +229,8 @@ public class AdvancedCarController : NetworkBehaviour
         return false;
     }
 
+    // ─────────────────────────────────────────────────────────────────────────
+    // Driving
     // ─────────────────────────────────────────────────────────────────────────
 
     void FixedUpdate()

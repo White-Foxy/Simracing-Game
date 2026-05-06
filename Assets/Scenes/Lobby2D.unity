@@ -3840,7 +3840,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 4.3950195, y: -21.9758}
+  m_AnchoredPosition: {x: 4.3950195, y: -21.975891}
   m_SizeDelta: {x: 278.35, y: 79.11}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &378658026
@@ -4498,7 +4498,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8198473688852759001, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.9
+      value: 2.2
       objectReference: {fileID: 0}
     - target: {fileID: 8198473688852759001, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4506,23 +4506,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8198473688852759001, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.20013522
+      value: -0.20056322
       objectReference: {fileID: 0}
     - target: {fileID: 8198473688852759001, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.019447114
+      value: -0.0143765425
       objectReference: {fileID: 0}
     - target: {fileID: 8198473688852759001, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9749832
+      value: 0.97706836
       objectReference: {fileID: 0}
     - target: {fileID: 8198473688852759001, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.094739005
+      value: -0.07003709
       objectReference: {fileID: 0}
     - target: {fileID: 8198473688852759001, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 11.1
+      value: 8.2
       objectReference: {fileID: 0}
     - target: {fileID: 8198473688852759001, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -7025,7 +7025,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6279547908843906735, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.9
+      value: 2.2
       objectReference: {fileID: 0}
     - target: {fileID: 6279547908843906735, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7033,23 +7033,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6279547908843906735, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.20013522
+      value: -0.20056322
       objectReference: {fileID: 0}
     - target: {fileID: 6279547908843906735, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.019447114
+      value: -0.0143765425
       objectReference: {fileID: 0}
     - target: {fileID: 6279547908843906735, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9749832
+      value: 0.97706836
       objectReference: {fileID: 0}
     - target: {fileID: 6279547908843906735, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.094739005
+      value: -0.07003709
       objectReference: {fileID: 0}
     - target: {fileID: 6279547908843906735, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 11.1
+      value: 8.2
       objectReference: {fileID: 0}
     - target: {fileID: 6279547908843906735, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -7224,15 +7224,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2034135, g: 0.5021227, b: 0.5345911, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -1912324591, guid: c72c9c739c0c11f49bc8288297763628, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -11293,7 +11293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8236727717291580856, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.9
+      value: 2.2
       objectReference: {fileID: 0}
     - target: {fileID: 8236727717291580856, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11301,23 +11301,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8236727717291580856, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.20013522
+      value: -0.20056322
       objectReference: {fileID: 0}
     - target: {fileID: 8236727717291580856, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.019447114
+      value: -0.0143765425
       objectReference: {fileID: 0}
     - target: {fileID: 8236727717291580856, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9749832
+      value: 0.97706836
       objectReference: {fileID: 0}
     - target: {fileID: 8236727717291580856, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.094739005
+      value: -0.07003709
       objectReference: {fileID: 0}
     - target: {fileID: 8236727717291580856, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 11.1
+      value: 8.2
       objectReference: {fileID: 0}
     - target: {fileID: 8236727717291580856, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -13142,7 +13142,7 @@ MonoBehaviour:
   backgroundImage: {fileID: 78973340}
   mapBackgrounds:
   - {fileID: 2800000, guid: dd459bc72c75a224faf1c953a096985c, type: 3}
-  - {fileID: 2800000, guid: c55edd5f95d49cd47bf53dc1550c598f, type: 3}
+  - {fileID: 2800000, guid: 3c7f21cb7498b134ebbc9e39e5e5d7e1, type: 3}
   selectedColor: {r: 1, g: 0.5, b: 0, a: 1}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   lapsMinusButton: {fileID: 257235154}
