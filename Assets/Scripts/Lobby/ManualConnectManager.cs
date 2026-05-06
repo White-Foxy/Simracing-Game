@@ -9,19 +9,20 @@ using UnityEngine.UI;
 public class ManualConnectManager : MonoBehaviour
 {
     [Header("Host-Ansicht: eigene IP")]
-    [SerializeField] private GameObject ownIPGroup;       // Parent-GO mit Text_OwnIP drin
+    [SerializeField] private GameObject ownIPGroup;
     [SerializeField] private TextMeshProUGUI ownIPText;
 
     [Header("Client-Ansicht: manuelle Verbindung")]
-    [SerializeField] private GameObject connectGroup;     // Parent-GO mit InputField + Button + Status drin
+    [SerializeField] private GameObject connectGroup;
     [SerializeField] private IPInputHandler ipInputHandler;
     [SerializeField] private Button connectButton;
     [SerializeField] private TextMeshProUGUI statusText;
 
     [Header("Einstellungen")]
     [SerializeField] private ushort port = 7777;
-    private Coroutine _timeoutCoroutine;
     [SerializeField] private float connectTimeoutSeconds = 5f;
+
+    private Coroutine _timeoutCoroutine;
 
     private void Start()
     {
@@ -32,16 +33,27 @@ public class ManualConnectManager : MonoBehaviour
     private void OnEnable()
     {
         NetworkManager.Singleton.OnServerStarted            += RefreshVisibility;
-        NetworkManager.Singleton.OnClientConnectedCallback  += _ => RefreshVisibility();
-        NetworkManager.Singleton.OnClientDisconnectCallback += _ => RefreshVisibility();
+        NetworkManager.Singleton.OnServerStopped            += OnServerStopped;
+        NetworkManager.Singleton.OnClientConnectedCallback  += OnClientStateChanged;
+        NetworkManager.Singleton.OnClientDisconnectCallback += OnClientStateChanged;
     }
 
     private void OnDisable()
     {
         if (NetworkManager.Singleton == null) return;
         NetworkManager.Singleton.OnServerStarted            -= RefreshVisibility;
-        NetworkManager.Singleton.OnClientConnectedCallback  -= _ => RefreshVisibility();
-        NetworkManager.Singleton.OnClientDisconnectCallback -= _ => RefreshVisibility();
+        NetworkManager.Singleton.OnServerStopped            -= OnServerStopped;
+        NetworkManager.Singleton.OnClientConnectedCallback  -= OnClientStateChanged;
+        NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientStateChanged;
+    }
+
+    private void OnServerStopped(bool _) => StartCoroutine(DelayedRefresh());
+    private void OnClientStateChanged(ulong _) => RefreshVisibility();
+
+    private System.Collections.IEnumerator DelayedRefresh()
+    {
+        yield return null;
+        RefreshVisibility();
     }
 
     private void RefreshVisibility()
@@ -50,15 +62,11 @@ public class ManualConnectManager : MonoBehaviour
         bool isConnected = NetworkManager.Singleton.IsClient || NetworkManager.Singleton.IsServer;
         bool isIdle      = !isConnected;
 
-        // Eigene IP nur sichtbar wenn man hostet
-        if (ownIPGroup != null) ownIPGroup.SetActive(isHost);
+        if (ownIPGroup  != null) ownIPGroup.SetActive(isHost);
         if (isHost && ownIPText != null)
             ownIPText.text = "Deine IP:  " + GetLocalIPv4();
 
-        // Connect-Gruppe nur sichtbar wenn man in keiner Lobby ist
         if (connectGroup != null) connectGroup.SetActive(isIdle);
-
-        // Statustext zurücksetzen wenn wieder idle
         if (isIdle) SetStatus(string.Empty, Color.white);
     }
 
@@ -89,7 +97,6 @@ public class ManualConnectManager : MonoBehaviour
     {
         yield return new WaitForSeconds(connectTimeoutSeconds);
 
-        // Nur auslösen wenn noch nicht verbunden
         if (!NetworkManager.Singleton.IsConnectedClient)
         {
             NetworkManager.Singleton.Shutdown();
