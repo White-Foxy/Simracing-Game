@@ -4456,6 +4456,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 6027616790519524602, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
+      propertyPath: m_Constraints
+      value: 126
+      objectReference: {fileID: 0}
     - target: {fileID: 6166387632553594417, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_Name
       value: CarPreviewDummyAvendator
@@ -7090,6 +7094,10 @@ PrefabInstance:
     - target: {fileID: 8318380564767615303, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450404803449457548, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
+      propertyPath: m_Constraints
+      value: 126
       objectReference: {fileID: 0}
     - target: {fileID: 8709063008543137759, guid: e427beef00a5bbb498f607ab993a7afb, type: 3}
       propertyPath: m_Layer
@@ -11246,6 +11254,10 @@ PrefabInstance:
     - target: {fileID: 5728305239987888070, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 3411637013
+      objectReference: {fileID: 0}
+    - target: {fileID: 5777570563156045979, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
+      propertyPath: m_Constraints
+      value: 126
       objectReference: {fileID: 0}
     - target: {fileID: 6151658746866116303, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
       propertyPath: m_Layer

@@ -80,6 +80,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 5.743
       objectReference: {fileID: 0}
+    - target: {fileID: 2568419162421643768, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
+      propertyPath: m_Size.z
+      value: 2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2568419162421643768, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
+      propertyPath: m_Center.z
+      value: 6.69
+      objectReference: {fileID: 0}
     - target: {fileID: 3973664510111517025, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_LocalPosition.x
       value: -20.2
@@ -178,7 +186,7 @@ PrefabInstance:
       objectReference: {fileID: -8849623128070449534, guid: 81e83db7ddb378c4fb6273af8636958f, type: 3}
     - target: {fileID: 6166387632553594417, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: m_Name
-      value: Formula X Car
+      value: Formula X Car_Forest
       objectReference: {fileID: 0}
     - target: {fileID: 6378490966714233540, guid: a84b34f274d32dd4ab6634943b9c9962, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

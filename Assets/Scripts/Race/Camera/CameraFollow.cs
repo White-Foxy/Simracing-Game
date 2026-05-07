@@ -24,6 +24,13 @@ public class CameraFollow : NetworkBehaviour
     [Range(1f, 20f)]
     public float positionSmoothSpeed = 6f;
 
+    [Tooltip("Wie träge die Kamera vertikal folgt – verhindert Wackeln auf Steigungen")]
+    [Range(0.1f, 20f)]
+    public float verticalSmoothSpeed = 1000f;
+
+    [Tooltip("Kamera folgt der vertikalen Neigung des Autos (z.B. Steigungen)")]
+    public bool followVerticalTilt = false;
+
     [Header("Rotation Settings")]
     [Tooltip("Wie smooth die Kamera rotiert")]
     [Range(1f, 20f)]
@@ -56,19 +63,19 @@ public class CameraFollow : NetworkBehaviour
     private float currentRotationVelocity;
     private float currentFOVVelocity;
     private float smoothedYaw;
+    private float smoothedCameraY;
 
     public override void OnNetworkSpawn()
     {
-        // Fallback falls Target nicht gesetzt
         if (target == null)
             target = this.transform;
 
         carRigidbody = target.GetComponent<Rigidbody>();
         smoothedYaw = target.eulerAngles.y;
+        smoothedCameraY = GetDesiredPosition().y;
 
         if (!IsOwner)
         {
-            // Fremder Spieler → Kamera deaktivieren, Script stoppen
             if (playerCamera != null)
                 playerCamera.gameObject.SetActive(false);
 
@@ -76,7 +83,6 @@ public class CameraFollow : NetworkBehaviour
             return;
         }
 
-        // Eigener Spieler → Kamera aktivieren und initialisieren
         if (playerCamera != null)
         {
             playerCamera.gameObject.SetActive(true);
@@ -103,21 +109,31 @@ public class CameraFollow : NetworkBehaviour
 
     /// <summary>
     /// Bewegt die Kamera smooth zur gewünschten Position hinter dem Auto.
+    /// Vertikale Achse wird separat gedämpft. Bei followVerticalTilt = false
+    /// ignoriert die Kamera die Neigung des Autos auf Steigungen.
     /// </summary>
     void UpdatePosition()
     {
         Vector3 desired = GetDesiredPosition();
+        Vector3 currentPos = playerCamera.transform.position;
 
-        playerCamera.transform.position = Vector3.SmoothDamp(
-            playerCamera.transform.position,
-            desired,
+        Vector3 smoothedHorizontal = Vector3.SmoothDamp(
+            new Vector3(currentPos.x, desired.y, currentPos.z),
+            new Vector3(desired.x, desired.y, desired.z),
             ref currentVelocity,
             1f / positionSmoothSpeed
         );
+
+        // Einfaches einzelnes Lerp – kein doppeltes Dämpfen mehr
+        float speed = followVerticalTilt ? verticalSmoothSpeed : 2f;
+        smoothedCameraY = Mathf.Lerp(smoothedCameraY, desired.y, Time.deltaTime * speed);
+
+        playerCamera.transform.position = new Vector3(smoothedHorizontal.x, smoothedCameraY, smoothedHorizontal.z);
     }
 
     /// <summary>
     /// Rotiert die Kamera smooth in Fahrtrichtung mit leichter Neigung nach unten.
+    /// Nur Yaw (Y-Achse) wird vom Auto übernommen – kein Pitch/Roll-Wackeln.
     /// </summary>
     void UpdateRotation()
     {
@@ -152,7 +168,7 @@ public class CameraFollow : NetworkBehaviour
     }
 
     /// <summary>
-    /// Berechnet die gewünschte Kameraposition hinter dem Auto.
+    /// Berechnet die gewünschte Kameraposition hinter dem Auto (nur Yaw-Rotation).
     /// </summary>
     Vector3 GetDesiredPosition()
     {

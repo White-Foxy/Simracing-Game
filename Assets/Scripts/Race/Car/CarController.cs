@@ -235,6 +235,9 @@ public class AdvancedCarController : NetworkBehaviour
 
     void FixedUpdate()
     {
+        Vector3 euler = rb.rotation.eulerAngles;
+        rb.rotation = Quaternion.Euler(euler.x, euler.y, 0f);
+
         if (!IsOwner) return;
 
         UpdateWheelMeshes();

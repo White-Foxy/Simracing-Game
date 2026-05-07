@@ -489,6 +489,7 @@ MonoBehaviour:
   playerCamera: {fileID: 2852404971329208168}
   offset: {x: -1.19, y: 0.71, z: 1.99}
   positionSmoothSpeed: 20
+  verticalSmoothSpeed: 3
   rotationSmoothSpeed: 10
   pitchAngle: 25.8
   useDynamicFOV: 1
@@ -967,6 +968,10 @@ PrefabInstance:
       value: -1.861
       objectReference: {fileID: 0}
     - target: {fileID: 1262534110270500738, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1262534110270500738, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.7689104
       objectReference: {fileID: 0}
@@ -1016,15 +1021,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3547377204142429523, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_Size.x
-      value: 1.010117
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 3547377204142429523, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_Size.y
-      value: 0.42
+      value: 0.52
       objectReference: {fileID: 0}
     - target: {fileID: 3547377204142429523, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_Size.z
-      value: 2.17
+      value: 2.31
       objectReference: {fileID: 0}
     - target: {fileID: 3547377204142429523, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_Center.x
@@ -1036,11 +1041,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3547377204142429523, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_Center.z
-      value: 6.68
+      value: 6.73
       objectReference: {fileID: 0}
     - target: {fileID: 3646563931621386594, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.914
+      objectReference: {fileID: 0}
+    - target: {fileID: 4699628061301157969, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      propertyPath: m_Constraints
+      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 6293348723060103612, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: slipLimit
@@ -1137,6 +1146,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6630738264940556689, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 503886953074412968}
+    - targetCorrespondingSourceObject: {fileID: 6630738264940556689, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6121798004661701051}
   m_SourcePrefab: {fileID: 100100000, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
 --- !u!4 &223886195421360937 stripped
 Transform:
@@ -1253,6 +1265,21 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &6121798004661701051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5664145185787325754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7a4d01e147ab354697b8d8e6faafb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarRollStabilizer
+  rollStabilizationForce: 100
+  rollDamping: 10
+  maxAllowedRollAngle: 10
 --- !u!146 &6866647654537875924 stripped
 WheelCollider:
   m_CorrespondingSourceObject: {fileID: 5608442728463945087, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
