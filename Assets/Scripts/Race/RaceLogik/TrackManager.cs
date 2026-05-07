@@ -7,7 +7,13 @@ using UnityEngine.SceneManagement;
 public class TrackManager : NetworkBehaviour
 {
     [Header("Renneinstellungen")]
-    public int totalLaps = 3;
+        private NetworkVariable<int> networkTotalLaps = new NetworkVariable<int>(
+        3,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    public int totalLaps => networkTotalLaps.Value;
     public int totalCheckpoints = 5;
 
     [Header("Countdown")]
@@ -23,7 +29,7 @@ public class TrackManager : NetworkBehaviour
         if (!IsServer) return;
         totalPlayerCount = NetworkManager.Singleton.ConnectedClientsIds.Count;
         if (MapManager.Instance != null)
-            totalLaps = MapManager.Instance.GetSelectedLaps();
+            networkTotalLaps.Value = MapManager.Instance.GetSelectedLaps();
     }
 
     public void PlayerFinished(ulong clientId, float time)

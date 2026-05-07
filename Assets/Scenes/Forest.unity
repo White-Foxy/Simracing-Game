@@ -711,6 +711,9 @@ MonoBehaviour:
   - carName: Formula X Car
     forestPrefab: {fileID: 6204553703803572816, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
     cityPrefab: {fileID: 6204553703803572816, guid: af48d4131d7846e4ba3a15f099646953, type: 3}
+  colorRetryCount: 4
+  colorRetryInterval: 0.5
+  postSpawnDelay: 0.3
 --- !u!4 &423197110
 Transform:
   m_ObjectHideFlags: 0
@@ -1603,7 +1606,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrackManager
   ShowTopMostFoldoutHeaderGroup: 1
-  totalLaps: 3
   totalCheckpoints: 5
   countdownDuration: 40
 --- !u!4 &733195308
@@ -2222,7 +2224,7 @@ Transform:
   m_GameObject: {fileID: 1179747529}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.25245, y: 15.02, z: 1.0727501}
+  m_LocalPosition: {x: 14.25245, y: 9.13, z: 1.0727501}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

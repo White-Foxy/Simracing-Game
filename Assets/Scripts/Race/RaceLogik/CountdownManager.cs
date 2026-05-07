@@ -95,6 +95,11 @@ public class CountdownManager : NetworkBehaviour
         {
             if (car.IsOwner)
                 car.SetInputEnabled(enabled);
+
+            // Schwerkraft während Countdown deaktivieren, danach wieder aktivieren
+            Rigidbody rb = car.GetComponentInParent<Rigidbody>();
+            if (rb != null)
+                rb.useGravity = enabled;
         }
     }
 }

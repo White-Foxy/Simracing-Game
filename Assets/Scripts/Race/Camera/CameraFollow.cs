@@ -17,19 +17,19 @@ public class CameraFollow : NetworkBehaviour
     public Camera playerCamera;
 
     [Header("Position Settings")]
-    [Tooltip("Offset hinter und über dem Auto")]
+    [Tooltip("Standard Offset hinter und über dem Auto")]
     public Vector3 offset = new Vector3(0f, 4f, -8f);
 
-    [Tooltip("Wie smooth die Kamera folgt (kleiner = smoother)")]
+    [Tooltip("Wie smooth die Kamera horizontal folgt")]
     [Range(1f, 20f)]
     public float positionSmoothSpeed = 6f;
 
-    [Tooltip("Wie träge die Kamera vertikal folgt – verhindert Wackeln auf Steigungen")]
-    [Range(0.1f, 20f)]
-    public float verticalSmoothSpeed = 1000f;
+    [Tooltip("Vertical Dead Zone: Kamera folgt erst wenn Auto diesen Bereich verlässt (Units)")]
+    public float verticalDeadZone = 1.5f;
 
-    [Tooltip("Kamera folgt der vertikalen Neigung des Autos (z.B. Steigungen)")]
-    public bool followVerticalTilt = false;
+    [Tooltip("Wie schnell die Kamera vertikal folgt wenn ausserhalb der Dead Zone")]
+    [Range(1f, 20f)]
+    public float verticalFollowSpeed = 8f;
 
     [Header("Rotation Settings")]
     [Tooltip("Wie smooth die Kamera rotiert")]
@@ -65,6 +65,11 @@ public class CameraFollow : NetworkBehaviour
     private float smoothedYaw;
     private float smoothedCameraY;
 
+    // Offset-Zonen System
+    private Vector3 currentOffset;
+    private Vector3 targetOffset;
+    private float offsetTransitionSpeed = 3f;
+
     public override void OnNetworkSpawn()
     {
         if (target == null)
@@ -72,6 +77,10 @@ public class CameraFollow : NetworkBehaviour
 
         carRigidbody = target.GetComponent<Rigidbody>();
         smoothedYaw = target.eulerAngles.y;
+
+        currentOffset = offset;
+        targetOffset = offset;
+
         smoothedCameraY = GetDesiredPosition().y;
 
         if (!IsOwner)
@@ -100,6 +109,7 @@ public class CameraFollow : NetworkBehaviour
     {
         if (!IsOwner || target == null || playerCamera == null) return;
 
+        UpdateOffset();
         UpdatePosition();
         UpdateRotation();
 
@@ -108,9 +118,34 @@ public class CameraFollow : NetworkBehaviour
     }
 
     /// <summary>
+    /// Wird von CameraZone aufgerufen wenn das Auto in eine Zone fährt.
+    /// </summary>
+    public void SetOffsetOverride(Vector3 newOffset, float speed)
+    {
+        targetOffset = newOffset;
+        offsetTransitionSpeed = speed;
+    }
+
+    /// <summary>
+    /// Wird von CameraZone aufgerufen wenn das Auto die Zone verlässt.
+    /// </summary>
+    public void ResetOffset(float speed)
+    {
+        targetOffset = offset;
+        offsetTransitionSpeed = speed;
+    }
+
+    /// <summary>
+    /// Lerpt den aktuellen Offset smooth zum Ziel-Offset.
+    /// </summary>
+    void UpdateOffset()
+    {
+        currentOffset = Vector3.Lerp(currentOffset, targetOffset, Time.deltaTime * offsetTransitionSpeed);
+    }
+
+    /// <summary>
     /// Bewegt die Kamera smooth zur gewünschten Position hinter dem Auto.
-    /// Vertikale Achse wird separat gedämpft. Bei followVerticalTilt = false
-    /// ignoriert die Kamera die Neigung des Autos auf Steigungen.
+    /// Vertikale Dead Zone verhindert Wackeln bei kleinen Neigungsänderungen.
     /// </summary>
     void UpdatePosition()
     {
@@ -124,15 +159,18 @@ public class CameraFollow : NetworkBehaviour
             1f / positionSmoothSpeed
         );
 
-        // Einfaches einzelnes Lerp – kein doppeltes Dämpfen mehr
-        float speed = followVerticalTilt ? verticalSmoothSpeed : 2f;
-        smoothedCameraY = Mathf.Lerp(smoothedCameraY, desired.y, Time.deltaTime * speed);
+        float diff = desired.y - smoothedCameraY;
+        if (Mathf.Abs(diff) > verticalDeadZone)
+        {
+            float targetY = desired.y - Mathf.Sign(diff) * verticalDeadZone;
+            smoothedCameraY = Mathf.Lerp(smoothedCameraY, targetY, Time.deltaTime * verticalFollowSpeed);
+        }
 
         playerCamera.transform.position = new Vector3(smoothedHorizontal.x, smoothedCameraY, smoothedHorizontal.z);
     }
 
     /// <summary>
-    /// Rotiert die Kamera smooth in Fahrtrichtung mit leichter Neigung nach unten.
+    /// Rotiert die Kamera smooth in Fahrtrichtung.
     /// Nur Yaw (Y-Achse) wird vom Auto übernommen – kein Pitch/Roll-Wackeln.
     /// </summary>
     void UpdateRotation()
@@ -155,7 +193,7 @@ public class CameraFollow : NetworkBehaviour
         float speed = 0f;
 
         if (carRigidbody != null)
-            speed = carRigidbody.linearVelocity.magnitude * 3.6f; // m/s → km/h
+            speed = carRigidbody.linearVelocity.magnitude * 3.6f;
 
         float targetFOV = baseFOV + Mathf.Clamp01(speed / maxSpeedForFOV) * maxExtraFOV;
 
@@ -168,12 +206,12 @@ public class CameraFollow : NetworkBehaviour
     }
 
     /// <summary>
-    /// Berechnet die gewünschte Kameraposition hinter dem Auto (nur Yaw-Rotation).
+    /// Berechnet die gewünschte Kameraposition mit dem aktuellen (ggf. überschriebenen) Offset.
     /// </summary>
     Vector3 GetDesiredPosition()
     {
         Quaternion yawRotation = Quaternion.Euler(0f, smoothedYaw, 0f);
-        return target.position + yawRotation * offset;
+        return target.position + yawRotation * currentOffset;
     }
 
     void OnDrawGizmosSelected()

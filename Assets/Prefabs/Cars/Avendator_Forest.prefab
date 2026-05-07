@@ -489,7 +489,8 @@ MonoBehaviour:
   playerCamera: {fileID: 2852404971329208168}
   offset: {x: -1.19, y: 0.71, z: 1.99}
   positionSmoothSpeed: 20
-  verticalSmoothSpeed: 3
+  verticalDeadZone: 0
+  verticalFollowSpeed: 8
   rotationSmoothSpeed: 10
   pitchAngle: 25.8
   useDynamicFOV: 1
@@ -1046,6 +1047,10 @@ PrefabInstance:
     - target: {fileID: 3646563931621386594, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.914
+      objectReference: {fileID: 0}
+    - target: {fileID: 4699628061301157969, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4699628061301157969, guid: 575cc885382db7e448dbb43e50ececb0, type: 3}
       propertyPath: m_Constraints

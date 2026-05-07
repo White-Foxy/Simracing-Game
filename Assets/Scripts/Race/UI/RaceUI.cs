@@ -94,8 +94,11 @@ public class RaceUI : MonoBehaviour
         if (resultListContainer != null)
             resultListContainer.gameObject.SetActive(true);
 
-        // Ergebnisse aus RaceResultManager laden
         if (RaceResultManager.Instance == null) return;
+
+        // Einmalig alle alten Einträge löschen
+        foreach (Transform child in resultListContainer)
+            Destroy(child.gameObject);
 
         var results = RaceResultManager.Instance.GetResults();
         for (int i = 0; i < results.Count; i++)
@@ -105,10 +108,6 @@ public class RaceUI : MonoBehaviour
     public void AddResultEntry(int place, string playerName, float time)
     {
         if (resultListContainer == null || resultEntryPrefab == null) return;
-
-        // Alte Eintraege loeschen bevor neue hinzugefuegt werden
-        foreach (Transform child in resultListContainer)
-            Destroy(child.gameObject);
 
         GameObject entry = Instantiate(resultEntryPrefab, resultListContainer);
         TMP_Text[] texts = entry.GetComponentsInChildren<TMP_Text>();

@@ -55,7 +55,9 @@ public class RaceResultManager : NetworkBehaviour
     [ClientRpc]
     void AddResultClientRpc(int place, string playerName, float time)
     {
-        RaceUI.Instance?.AddResultEntry(place, playerName, time);
+        // Clients haben AddResult nicht ausgeführt – Liste hier manuell befüllen
+        if (!IsServer)
+            results.Add(new RaceResult { playerName = playerName, time = time, place = place });
     }
 
     public override void OnDestroy()
