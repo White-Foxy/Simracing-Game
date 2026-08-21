@@ -93,4 +93,4 @@ Issues and pull requests are welcome. For larger changes, please open an issue f
 
 - Website & documentation: [polymotion.ch](https://polymotion.ch/dokumentation.html)
 - Changelog: [polymotion.ch/changelog](https://polymotion.ch/versions.html)
-- Support development: [Ko-fi](https://polymotion.ch/donate.html/)
+- Support development: [Ko-fi](https://polymotion.ch/donate.html)
