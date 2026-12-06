@@ -179,7 +179,7 @@ Assets/
 <b>Elias</b><br>
 <sub>Developer</sub><br>
 <sub>Gameplay · Networking · Publishing · Website</sub><br>
-<a href="https://elias-phy-ja.github.io/Elias-Wyss/">🔗 Website</a>
+<a href="https://elias-wyss.ch">🔗 Website</a>
 </td>
 <td align="center" width="33%">
 <img src="https://polymotion.ch/team2.jpg" width="140" alt="John"><br>
