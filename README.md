@@ -222,11 +222,6 @@ If you enjoy PolyMotion, you can support further development here:
 
 ## License
 
-© 2026 PolyMotion Development Team. All rights reserved.
-See [Legal](https://polymotion.ch/legal.html) for details.
-
-<div align="center">
-
-<sub>Made in Switzerland 🇨🇭</sub>
+This project is licensed under the MIT License, see the [LICENSE](LICENSE) file for details.
 
 </div>
